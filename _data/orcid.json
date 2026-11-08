@@ -1,9 +1,65 @@
 [
   {
+    "title": "Lessons learned from the RAICAM doctoral network research sprints and field demonstrations",
+    "url": "https://doi.org/10.1016/j.robot.2026.105523",
+    "doi": "https://doi.org/10.1016/j.robot.2026.105523",
+    "authors": "Alperen Kenan, Sahar Sadeghi Kordkheili, Juan Jose Garcia Cardenas, Valentina Guidali, Alessandro Melone, Changda Tian, Enes Ulas Dincer, Haichuan Li, Hamidreza Raei, Sasanka Kuruppu Arachchige, Yifeng Tang, Adriana Tapus, Anibal Ollero, Antonio Gonzalez-Morgado, Arash Ajudani, Begoña C. Arrue, Cristina Piazza, Dimitrios Papageorgiou, Gerhard Neumann, Joni-Kristian Kämäräinen, Jukka Heikkonen, Luis Figueredo, Manuel Giuliani, Panos Trahanias, Paul Bremner, Saeed Rafee Nekoo, Simon Watson, Tomi Westerlund",
+    "venue": "Robotics and Autonomous Systems",
+    "year": "2026"
+  },
+  {
+    "title": "Extended Model-Based Learned Inertial Odometry",
+    "url": "https://doi.org/10.1109/ICUAS69441.2026.11598619",
+    "doi": "https://doi.org/10.1109/ICUAS69441.2026.11598619",
+    "authors": "Sasanka Kuruppu Arachchige, Joni Kristian Kämäräinen",
+    "venue": "2026 International Conference on Unmanned Aircraft Systems (ICUAS)",
+    "year": "2026"
+  },
+  {
+    "title": "Data Scaling for Navigation in Unknown Environments",
+    "url": "https://doi.org/10.1109/LRA.2026.3677718",
+    "doi": "https://doi.org/10.1109/LRA.2026.3677718",
+    "authors": "Lauri Suomela, Naoki Takahata, Sasanka Kuruppu Arachchige, Harry Edelman, Joni-Kristian Kämäräinen",
+    "venue": "IEEE Robotics and Automation Letters",
+    "year": "2026"
+  },
+  {
+    "title": "Data Scaling for Navigation in Unknown Environments",
+    "url": "https://doi.org/10.48550/ARXIV.2601.09444",
+    "doi": "https://doi.org/10.48550/ARXIV.2601.09444",
+    "authors": "Lauri Suomela, Naoki Takahata, Sasanka Kuruppu Arachchige, Harry Edelman, Joni-Kristian Kämäräinen",
+    "venue": "",
+    "year": "2026"
+  },
+  {
+    "title": "AgiPIX: Bridging Simulation and Reality in Indoor Aerial Inspection",
+    "url": "https://doi.org/10.48550/ARXIV.2604.08009",
+    "doi": "https://doi.org/10.48550/ARXIV.2604.08009",
+    "authors": "Sasanka Kuruppu Arachchige, Juan Jose Garcia, Changda Tian, Lauri Suomela, Panos Trahanias, Adriana Tapus, Joni-Kristian Kämäräinen",
+    "venue": "",
+    "year": "2026"
+  },
+  {
+    "title": "AgiPIX",
+    "url": "https://doi.org/10.1109/ICUAS69441.2026.11598625",
+    "doi": "https://doi.org/10.1109/ICUAS69441.2026.11598625",
+    "authors": "Sasanka Kuruppu Arachchige, Juan Jose Garcia, Changda Tian, Lauri Suomela, Panos Trahanias, Adriana Tapus, Joni-Kristian Kämäräinen",
+    "venue": "2026 International Conference on Unmanned Aircraft Systems (ICUAS)",
+    "year": "2026"
+  },
+  {
     "title": "Synthetic vs. Real Training Data for Visual Navigation",
     "url": "https://orcid.org/0000-0002-4530-8725/work/192870641",
     "authors": "Suomela, Lauri, Arachchige, Sasanka Kuruppu, Torres, German F, Edelman, Harry, Kämäräinen, Joni-Kristian",
     "venue": "arXiv preprint arXiv:2509.11791",
+    "year": "2025"
+  },
+  {
+    "title": "Low-Cost Rapid-Development Air-Ground Robotic Solution for Nuclear Power Plant Inspection",
+    "url": "https://doi.org/10.1109/SSRR68451.2025.11391258",
+    "doi": "https://doi.org/10.1109/SSRR68451.2025.11391258",
+    "authors": "Changda Tian, Sasanka Kuruppu Arachchige, Haichuan Li, Juan José García Cárdenas, Hamidreza Raei, Enes Dincer, Alperen Kenan, Paul Bremner, Manuel Giuliani, Gerhard Neumann, Arash Ajoudani, Adriana Tapus, Tomi Westerlund, Joni-Kristian Kämäräinen, Luis Figueredo, Simon Watson, Panos Trahanias",
+    "venue": "2025 IEEE International Symposium on Safety Security Rescue Robotics, SSRR 2025",
     "year": "2025"
   },
   {
