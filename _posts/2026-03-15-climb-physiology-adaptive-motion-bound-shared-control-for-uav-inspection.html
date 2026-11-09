@@ -1,0 +1,158 @@
+---
+layout: post
+title: "CLIMB: Physiology-Adaptive Motion-Bound Shared Control for UAV Inspection"
+date: 2026-03-15 12:00:00
+categories: ["Projects: Robotic", "RAICAM"]
+tags: ["Shared Autonomy", "Human-Robot Interaction", "Cognitive Load", "Trust", "UAV Teleoperation", "Physiological Sensing", "LoRA", "ISRR 2026"]
+status: Finished
+visibility: Published
+cover: "/assets/media/2026/03/climb/climb_cover.gif"
+abstract: "A shared-control framework that reads operator cognitive load and trust from physiology and adapts drone motion limits online. In a 21-participant simulation study it cut completion time by 23.6% against direct teleoperation and 50.7% against fixed bounds. Accepted at ISRR 2026."
+thumb: "/assets/thumbs/climb-physiology-adaptive-motion-bound-shared-control-for-uav-inspection.webp"
+thumb_anim: "/assets/thumbs/climb-physiology-adaptive-motion-bound-shared-control-for-uav-inspection.anim.webp"
+---
+{%- assign media = "/assets/media/2026/03/climb/" -%}
+
+<p>
+  <strong>Accepted at ISRR 2026, to appear.</strong> Joint work by Juan Jose Garcia and Sasanka Kuruppu Arachchige (equal contribution),
+  with Joni-Kristian Kämäräinen and Adriana Tapus, between Tampere University and ENSTA, Institut Polytechnique de Paris,
+  within the RAICAM doctoral network.
+</p>
+
+<figure>
+  <img src="{{ media }}climb_overview.webp" width="1491" height="1055" alt="CLIMB pipeline in four stages. Multimodal operator-state sensing (GSR, blink rate, facial temperature, joystick commands and robot logs) feeds a LoRA-adapted transformer that estimates cognitive load and trust indices. A shared-control core uses them to regulate maximum velocity, maximum acceleration, minimum obstacle distance and teleoperation gain. The shaped command flies a UAV through an indoor obstacle-course inspection task in simulation, and three conditions are compared on safety, performance, cognitive load and trust.">
+  <figcaption>CLIMB estimates the operator's cognitive load and trust from physiological, command and task signals, and uses them to adapt the UAV's motion bounds online.</figcaption>
+</figure>
+
+<h2>The problem</h2>
+<p>
+  Inspecting bridges, power lines or nuclear facilities with a drone still needs a human in the loop, because the
+  operator carries the judgement and the accountability. But flying through clutter from a camera view is exhausting, and
+  an overloaded operator produces unstable commands. Full autonomy removes that burden, yet it is hard to trust with
+  incomplete maps and unexpected obstacles.
+</p>
+<p>
+  Shared control sits between the two, and the open question is how much help to give. Fixed assistance can be too weak
+  when the operator is overloaded and too restrictive when they are confident and flying well. CLIMB (Cognitive
+  Load-Infused Model for Motion Bounds) does not switch between manual and autonomous modes. It continuously adjusts how
+  much freedom the operator has, based on how they are doing.
+</p>
+
+<ul class="facts">
+  <li class="fact"><p class="fact__k">Completion time</p><p class="fact__v">−23.6%</p><p class="fact__s">vs direct teleoperation (−50.7% vs fixed bounds)</p></li>
+  <li class="fact"><p class="fact__k">NASA-TLX workload</p><p class="fact__v">−26.95</p><p class="fact__s">vs direct teleoperation (−12.38 vs fixed bounds)</p></li>
+  <li class="fact"><p class="fact__k">User study</p><p class="fact__v">N = 21</p><p class="fact__s">63 trials across three conditions</p></li>
+</ul>
+
+<h2>How it works</h2>
+<ul>
+  <li>
+    <strong>Reading the operator.</strong> Skin conductance, blink rate, facial temperature from a thermal camera, operator
+    commands and task context are synchronised into 10-second windows with 50% overlap. A compact temporal transformer
+    turns each window into two normalised indices: cognitive load and trust.
+  </li>
+  <li>
+    <strong>Little data, small adaptation.</strong> Physiological datasets are small and vary between people, so full fine-tuning
+    is a poor fit. We freeze a backbone pretrained with masked reconstruction and train only low-rank LoRA adapters
+    (rank 8) and two output heads on a participant-disjoint split of the Physio-HRC dataset. On held-out validation
+    participants the estimator reaches an MAE of 0.115 for cognitive load and 0.148 for trust, a 15.8% lower error
+    than a baseline that uses only command and task features. It stays fixed during the trials.
+  </li>
+  <li>
+    <strong>Adapting the motion bounds.</strong> The smoothed indices scale a bound vector made of maximum velocity, maximum
+    acceleration, minimum obstacle distance and teleoperation gain. High trust or low load relaxes the bounds; low trust
+    or high load tightens them. At the neutral state, the adaptive controller matches the fixed-bound baseline exactly.
+  </li>
+  <li>
+    <strong>Safety is shared.</strong> Each operator command is projected onto the closest command that satisfies the active
+    bounds and a first-order obstacle-distance constraint. The obstacle-aware filter is identical in the fixed and adaptive
+    conditions, so differences between them come only from how the bounds are scheduled.
+  </li>
+</ul>
+
+<h2>The simulation</h2>
+<p>
+  The study runs in <a href="https://sasakuruppuarachchi.github.io/agipix/" target="_blank" rel="noopener">AgiPIX</a>, our photorealistic
+  Isaac Sim digital twin connected to a ROS 2 autonomy stack, on a fixed indoor obstacle course inspired by nuclear inspection,
+  with narrow corridors, partial occlusions and clutter near the goal. Because the same stack also runs on the real drone,
+  the framework can move to hardware by changing only the execution platform.
+</p>
+<figure>
+  <video data-lazy data-autoplay muted loop playsinline preload="none" poster="{{ media }}climb_exploration_poster.jpg" aria-label="AgiPIX autonomously building a map of an indoor environment">
+    <source data-src="{{ media }}climb_exploration_loop.mp4" type="video/mp4">
+  </video>
+  <figcaption>AgiPIX, the platform used for the CLIMB study, autonomously mapping an indoor environment (4× speed).</figcaption>
+</figure>
+<p style="text-align:center"><button class="btn btn--plain btn--sm" type="button" data-video="__Awe89ndag" data-title="Autonomous Dynamic Exploration with AGIPIX">Watch the full video</button></p>
+<p>
+  Twenty-one participants, disjoint from the estimator's training data, flew the course once in each of three counterbalanced
+  conditions: direct teleoperation (C1), shared autonomy with fixed motion bounds (C2), and shared autonomy with adaptive bounds (C3).
+</p>
+
+<h2>Results</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Metric</th><th>C1 Direct</th><th>C2 Fixed bounds</th><th>C3 Adaptive</th></tr></thead>
+    <tbody>
+      <tr><td>Completion time (s)</td><td>58.90 ± 7.90</td><td>91.29 ± 12.42</td><td><strong>44.99 ± 7.87</strong></td></tr>
+      <tr><td>Collisions (count)</td><td>2.43 ± 1.66</td><td>0.43 ± 0.75</td><td>0.67 ± 0.73</td></tr>
+      <tr><td>Task success</td><td>71%</td><td>90%</td><td>90%</td></tr>
+      <tr><td>Path length (m)</td><td>52.06 ± 7.32</td><td>46.89 ± 6.28</td><td><strong>34.22 ± 5.85</strong></td></tr>
+      <tr><td>NASA-TLX workload (0–100)</td><td>66.14 ± 8.21</td><td>51.57 ± 9.16</td><td><strong>39.19 ± 8.52</strong></td></tr>
+      <tr><td>Trust (Jian scale, 1–7)</td><td>3.52 ± 0.56</td><td>4.82 ± 0.56</td><td><strong>5.68 ± 0.45</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  Adaptive bounds kept the safety benefit of shared autonomy without its cost in speed. Fixed bounds reduced collisions but were
+  too conservative, taking twice as long as adaptive control. Adaptive control was the fastest and shortest-path condition, and
+  participants found it the least demanding and the most trustworthy.
+</p>
+<figure>
+  <img src="{{ media }}climb_results_performance.webp" width="1458" height="418" alt="Bar charts of completion time, collisions, task success and path length for conditions C1, C2 and C3. C3 has the lowest completion time and shortest path. C2 and C3 both have far fewer collisions than C1.">
+  <figcaption>Task performance by condition. Bars show mean ± SEM, dots show trials.</figcaption>
+</figure>
+<figure>
+  <img src="{{ media }}climb_results_subjective.webp" width="1172" height="407" alt="Box plots of NASA-TLX workload and Jian trust scores. Workload falls and trust rises from C1 through C2 to C3.">
+  <figcaption>Workload falls and trust rises from direct teleoperation to adaptive shared control.</figcaption>
+</figure>
+
+<h3>The body agrees with the questionnaires</h3>
+<p>
+  Physiological markers moved in the same direction as the ratings. Direct teleoperation produced the highest skin conductance
+  and blink rate and the lowest nose-tip temperature, and NASA-TLX correlated with all three across trials
+  (r = 0.51 for skin conductance, r = 0.63 for blink rate, r = −0.73 for nose-tip temperature).
+</p>
+<figure>
+  <img src="{{ media }}climb_results_physiology.webp" width="1458" height="430" alt="Box plots of skin conductance, blink rate and nose-tip temperature by condition. Skin conductance and blink rate are highest in C1, while nose-tip temperature is highest in C3.">
+  <figcaption>Physiological markers by condition.</figcaption>
+</figure>
+<figure>
+  <img src="{{ media }}climb_results_correlation.webp" width="1457" height="459" alt="Scatter plots of skin conductance, blink rate and nose-tip temperature against NASA-TLX for 63 trials, with positive correlations for skin conductance and blink rate and a negative correlation for nose-tip temperature.">
+  <figcaption>Trial-level relation between physiology and subjective cognitive load (n = 63).</figcaption>
+</figure>
+
+<h2>What the results do not show</h2>
+<ul>
+  <li>The safety gain comes from shared bounded control and its obstacle filter. Collisions did not differ significantly between fixed and adaptive bounds (p = 0.24), and task success was not significantly different across conditions (p = 0.14).</li>
+  <li>Skin conductance and blink rate did not differ significantly between the fixed and adaptive conditions, so physiology gives convergent but not definitive evidence of lower workload there.</li>
+  <li>Trust was highest with adaptive bounds, but we do not claim better trust <em>calibration</em>, because late interventions and unnecessary restrictions were not measured directly.</li>
+  <li>This is a simulation study on one fixed indoor course, with no injected latency or packet loss.</li>
+</ul>
+
+<h2>What's next</h2>
+<p>
+  The next steps are deploying CLIMB on a real drone, evaluating sim-to-real transfer, testing online LoRA personalisation for each
+  operator, and extending adaptive motion bounds from a single UAV to multi-robot field operations.
+</p>
+
+<h2>Publication</h2>
+<p>
+  Juan Jose Garcia*, Sasanka Kuruppu Arachchige*, Joni-Kristian Kämäräinen and Adriana Tapus,
+  <em>CLIMB: Physiology-Adaptive Motion-Bound Shared Control for UAV Inspection</em>, accepted at ISRR 2026, to appear. (*Equal contribution.)
+  The DOI and BibTeX will be added here once the paper is published.
+</p>
+<p class="small">
+  This work was supported by the European Commission's Marie Skłodowska-Curie Actions (MSCA) project RAICAM (GA 101072634).
+  The study was conducted in accordance with institutional research-ethics guidelines at ENSTA, IP Paris, with informed consent from all participants.
+</p>

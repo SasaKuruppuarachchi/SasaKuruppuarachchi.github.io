@@ -56,6 +56,15 @@ published:
     video: "https://www.youtube.com/watch?v=IsjZ-TeqXPM"
     post: "extended-model-based-learned-inertial-odometry"
 
+  - title: "CLIMB: Physiology-Adaptive Motion-Bound Shared Control for UAV Inspection"
+    authors: "Juan Jose Garcia, Sasanka Kuruppu Arachchige, Joni-Kristian Kämäräinen, Adriana Tapus"
+    venue: "International Symposium on Robotics Research (ISRR)"
+    venue_detail: "to appear (joint first authors)"
+    year: 2026
+    type: conference
+    status: accepted
+    post: "climb-physiology-adaptive-motion-bound-shared-control-for-uav-inspection"
+
   - title: "Lessons Learned from the RAICAM Doctoral Network Research Sprints and Field Demonstrations"
     authors: "Alperen Kenan, Sahar Sadeghi Kordkheili, Juan Jose Garcia Cardenas, Valentina Guidali, Alessandro Melone, Changda Tian, Enes Ulas Dincer, Haichuan Li, Hamidreza Raei, Sasanka Kuruppu Arachchige, Yifeng Tang, Adriana Tapus, Anibal Ollero, Antonio Gonzalez-Morgado, Arash Ajoudani, Begoña C. Arrue, Cristina Piazza, Dimitrios Papageorgiou, Gerhard Neumann, Joni-Kristian Kämäräinen, Jukka Heikkonen, Luis Figueredo, Manuel Giuliani, Panos Trahanias, Paul Bremner, Saeed Rafee Nekoo, Simon Watson, Tomi Westerlund"
     venue: "Robotics and Autonomous Systems"
