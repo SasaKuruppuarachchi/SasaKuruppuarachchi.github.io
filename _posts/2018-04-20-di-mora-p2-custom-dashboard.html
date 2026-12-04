@@ -1,28 +1,133 @@
 ---
 layout: post
-title: "DI-MORA P2 – Custom Dashboard"
+title: "DI-MORA P2: A Custom CAN Dashboard"
 date: 2018-04-20 11:58:43
 categories: ["Projects: Electronic", "TeamSHARK"]
-tags: ["Custom Dashboard", "Department of Mechanical Engineering", "Sasanka Kuruppuarachchi", "Team Shark Racing", "University of Moratuwa"]
+tags: ["Custom Dashboard", "CAN", "Teensy", "Formula Student", "Team Shark Racing", "Department of Mechanical Engineering", "University of Moratuwa", "Sasanka Kuruppuarachchi"]
 original_url: "https://sasakuruppu.wordpress.com/?p=286"
 cover: "/assets/media/2019/06/picture6.png"
-abstract: "OEM race pack dashboards are not designed for open wheel racing. So it’s heavy, the display is not visible in the daylight and drivers struggle to notice vital information."
+abstract: "OEM race-pack dashboards are not made for open-wheel racing: they are heavy, hard to read in daylight, and drivers miss vital information. For DI-MORA P2 I built a Teensy 3.5 CAN dashboard with shift lights, 7-segment readouts and an OLED."
 status: Finished
 visibility: Published
 thumb: "/assets/thumbs/di-mora-p2-custom-dashboard.webp"
 ---
-<div class="wp-block-image"><figure ><img src="/assets/media/2019/06/picture6.png" alt="" class="wp-image-287" /></figure></div>
+{%- assign media = "/assets/media/2018/04/dashboard/" -%}
+{%- assign repo = "https://github.com/SasaKuruppuarachchi/di-mora-p2" -%}
+<style>
+  .p2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1.6em 0; }
+  .p2-grid figure { margin: 0; }
+  .p2-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 1.2em 0 0; }
+</style>
 
-<p>OEM race pack dashboards are not designed for open wheel racing. So it’s heavy, the display is not visible in the daylight and drivers struggle to notice vital information. The new dashboard will use seven segment displays and LEDs to give vital information that are useful to the driver. </p>
+<figure>
+  <img src="/assets/media/2019/06/picture6.png" width="832" height="393" alt="SolidWorks model of the dash: a curved carbon-fibre panel with displays and switches, mounted on the red front hoop of the chassis behind the steering wheel mount.">
+  <figcaption>The dash on the chassis (SolidWorks).</figcaption>
+</figure>
+<p class="p2-links">
+  <a class="btn btn--primary" href="{{ repo }}/tree/main/cad" target="_blank" rel="noopener">Dash CAD on GitHub</a>
+  <a class="btn btn--plain" href="{% post_url 2018-06-26-di-mora-p2-formula-student-class-1-car-by-team-shark-racing %}">The whole car</a>
+</p>
 
-<p>The Dash is designed as a CAN node which can communicate with the ECUs CAN channel. The device is based on a Teensy 3.5 micro-controller. The PCB is designed using Altium Designer.</p>
+<p>
+  OEM race-pack dashboards are not designed for open-wheel racing. They are heavy, their displays are hard to read in
+  daylight, and drivers struggle to notice vital information. For DI-MORA P2 I designed a dashboard that uses
+  seven-segment displays and LEDs to show the driver only what is useful. The goals were better visibility, CAN
+  connectivity, more driver inputs and lower weight, and the layout was settled with input from our drivers.
+</p>
+<p>
+  The dash is a CAN node built around a Teensy 3.5 micro-controller, on a PCB I designed in Altium Designer.
+</p>
 
-<ul class="wp-block-gallery columns-2 is-cropped"><li class="blocks-gallery-item"><figure><img src="/assets/media/2019/06/picture7.png" alt="" data-id="289" data-link="https://sasakuruppu.wordpress.com/picture7/" class="wp-image-289" /></figure></li><li class="blocks-gallery-item"><figure><img src="/assets/media/2019/06/picture8-1.png" alt="" data-id="290" data-link="https://sasakuruppu.wordpress.com/picture8-1/" class="wp-image-290" /></figure></li></ul>
+<ul class="facts">
+  <li class="fact"><p class="fact__k">Controller</p><p class="fact__v">Teensy 3.5</p><p class="fact__s">120 MHz, 5 V tolerant, one CAN controller</p></li>
+  <li class="fact"><p class="fact__k">Shift lights</p><p class="fact__v">8 LEDs</p><p class="fact__s">addressable RGB strip across the top</p></li>
+  <li class="fact"><p class="fact__k">Network</p><p class="fact__v">CAN 1</p><p class="fact__s">the auxiliary bus, kept apart from the ECU's</p></li>
+</ul>
 
-<p>The design will be
-done on driver input and as a result this will help to improve driver
-performance and will reduce weight. </p>
+<h2>Picking the micro-controller</h2>
+<p>
+  Choosing the micro-controllers for the whole car was a small study of its own. I compared six boards: the Arduino Due,
+  TI's MSP432 and TM4C129, and the Teensy 3.2, 3.5 and 3.6. The Teensy 3.6 went into the main control board, and the
+  Teensy 3.2 and 3.5 into the smaller nodes. The Teensy 3.5 was the natural choice for the dash: at 120 MHz with 512 KB of
+  flash and 192 KB of RAM it has plenty of headroom for the displays and CAN, it has a CAN controller on chip, and it was
+  the only one of the six that is 5 V tolerant, which keeps the LED and display interfaces simple.
+</p>
+<p>
+  The dash sits on the auxiliary CAN bus (CAN 1) together with the electronic throttle controller and the gear
+  controller. The Haltech ECU has its own bus (CAN 0), and the main control board, which is on both, is the hub between
+  them. That way a fault in a non-critical node like the dash cannot spill onto the engine's bus. The
+  <a href="{% post_url 2018-05-17-di-mora-p2-data-acquisition-system %}">DAQ post</a> describes the network in more detail.
+</p>
 
-<div class="wp-block-image"><figure ><img src="/assets/media/2019/06/36224496_1798981896834898_3409324019994853376_n-1.jpg" alt="" class="wp-image-292" /></figure></div>
+<h2>The hardware</h2>
+<p>Everything is mounted on a carbon-fibre panel:</p>
+<ul>
+  <li>a strip of eight addressable RGB LEDs as shift lights</li>
+  <li>a large single 7-segment digit for the gear</li>
+  <li>a 4-digit 7-segment readout for numbers</li>
+  <li>a small OLED for less critical information</li>
+  <li>an E-stop button, a cluster of three switches with indicators, a guarded toggle switch and push-buttons</li>
+</ul>
+<figure>
+  <img src="{{ media }}dash_cad_panel.webp" width="1525" height="739" alt="Render of the dash: a curved carbon-fibre panel with a red E-stop on the right, a green button on the left, a row of LEDs along the top edge, a single 7-segment digit, a 4-digit display and a small OLED.">
+  <figcaption>The carbon-fibre dash panel (render).</figcaption>
+</figure>
+<div class="two-up">
+  <figure><img src="{{ media }}dash_sw_preview.webp" width="520" height="334" alt="SolidWorks preview of the dash assembly from behind, with the E-stop and its cable."><figcaption>The dash assembly, from the January 2018 CAD</figcaption></figure>
+  <figure><img src="{{ media }}switch_panel_sw_preview.webp" width="560" height="537" alt="SolidWorks preview of a small switch panel with three red guarded toggle switches and three red indicator buttons."><figcaption>The switch-and-indicator cluster</figcaption></figure>
+</div>
 
-<div class="wp-block-image"><figure ><img src="/assets/media/2019/06/36227108_1798983373501417_1493018511415443456_n.jpg" alt="" class="wp-image-342" /></figure></div>
+<h2>On the bench</h2>
+<p>
+  The first bench tests ran the shift lights, the gear digit and the 4-digit readout, with engine values listed on the
+  OLED.
+</p>
+<ul class="wp-block-gallery columns-2 is-cropped"><li class="blocks-gallery-item"><figure><img src="/assets/media/2019/06/picture7.png" width="604" height="447" alt="Bench test of the dash: a rainbow of shift LEDs above a green gear digit reading 8, a red 4-digit display and an OLED listing engine information." /></figure></li><li class="blocks-gallery-item"><figure><img src="/assets/media/2019/06/picture8-1.png" width="652" height="495" alt="The same bench test a moment later, with different values on the 4-digit display and the OLED." /></figure></li></ul>
+
+<h2>The steering wheel</h2>
+<p>
+  The dash went together with a new steering wheel. The old one was oversized and heavy because it was made of steel. The
+  new one is carbon fibre, shaped around the drivers' ergonomics and preferences, with the paddle shifters and the clutch
+  built into it along with the other driver inputs (see the
+  <a href="{% post_url 2018-03-23-di-mora-p2-custom-solenoid-for-pedal-shift-transmission %}">solenoid post</a>).
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}steering_wheel_render.webp" width="357" height="252" alt="Render of the carbon-fibre steering wheel with a row of LEDs along the top and eight coloured buttons."><figcaption>A steering-wheel render from my progress review, with an LED bar and buttons</figcaption></figure>
+  <figure><img src="{{ media }}steering_wheel_sw_preview.webp" width="448" height="499" alt="SolidWorks preview of the steering wheel assembly: a black plate with red grips, two green buttons, the quick-release hub and the paddle housings behind."><figcaption>The steering wheel assembly in the January 2018 CAD</figcaption></figure>
+</div>
+
+<h2>In the car</h2>
+<div class="two-up">
+  <figure><img src="{{ media }}cockpit_dash_lit.webp" width="957" height="1280" alt="Looking down into the cockpit at the unveiling: the lit dash with its OLED and 7-segment readouts, and the yellow-gripped steering wheel."><figcaption>The finished dash at the unveiling, June 2018</figcaption></figure>
+  <figure><img src="{{ media }}dash_shift_lights.webp" width="957" height="1280" alt="The steering wheel being fitted in the cockpit while the RGB shift-light bar glows above it."><figcaption>The shift-light bar lit while the wheel is fitted</figcaption></figure>
+</div>
+<figure>
+  <img src="{{ media }}onboard_dash.webp" width="1600" height="900" alt="Onboard camera view over the dash on a test run in daylight, with the shift LEDs and the gear digit visible against the tarmac ahead.">
+  <figcaption>The dash in daylight on a test run, which is what it was designed for. Still: TeamSHARK Racing, <em>The story behind the FIRE DEMON</em>.</figcaption>
+</figure>
+<div class="two-up">
+  <figure><img src="{{ media }}dash_silverstone.webp" width="1280" height="711" alt="The cockpit at Silverstone in full sun, with the dash and the carbon steering wheel in place and the queue for the dynamic events ahead."><figcaption>In the queue at Silverstone, July 2018</figcaption></figure>
+  <figure><img src="{{ media }}dash_installed.webp" width="448" height="448" alt="Close-up of the installed dash: the single gear digit, the 4-digit display, a small display, an orange E-stop and a green button."><figcaption>The installed dash</figcaption></figure>
+</div>
+<div class="two-up">
+  <figure><img src="/assets/media/2019/06/36224496_1798981896834898_3409324019994853376_n-1.jpg" width="960" height="640" alt="A driver in a helmet sitting in the car at the unveiling, with the dash and steering wheel in front of him."><figcaption>Photo: CLiCK</figcaption></figure>
+  <figure><img src="/assets/media/2019/06/36227108_1798983373501417_1493018511415443456_n.jpg" width="960" height="640" alt="The front of the car at the unveiling: the Hoosier tyre, the red front suspension and the nose."><figcaption>Photo: CLiCK</figcaption></figure>
+</div>
+
+<h2>What I learned</h2>
+<ul>
+  <li>For a driver at speed, a bright 7-segment digit and a row of LEDs beat a graphic screen. The OLED is only for things
+    that can wait.</li>
+  <li>Choosing a 5 V-tolerant micro-controller kept the interfaces to the LEDs and displays simple.</li>
+  <li>Keeping the dash off the ECU's bus means that whatever goes wrong with it, the engine keeps running.</li>
+</ul>
+
+<h2>Files and code</h2>
+<ul>
+  <li><a href="{{ repo }}/tree/main/cad" target="_blank" rel="noopener">cad/</a>: meshes of the dash, the switch panel and the steering wheel, recovered from the team's January 2018 SolidWorks assembly</li>
+  <li><a href="{{ repo }}" target="_blank" rel="noopener">di-mora-p2</a>: the repository for the car's electrical system</li>
+</ul>
+<p>
+  The dash's Altium files and firmware were not in the backups I recovered, so only the CAD and the photos are
+  available.
+</p>

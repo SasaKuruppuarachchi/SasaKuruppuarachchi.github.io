@@ -1,31 +1,223 @@
 ---
 layout: post
-title: "DI-MORA P2 - Custom Solenoid For Pedal Shift transmission"
+title: "DI-MORA P2: Custom Solenoid Actuators for the Paddle-Shift Transmission"
 date: 2018-03-23 11:09:13
 categories: ["Projects: Electronic", "Projects: Other", "TeamSHARK"]
-tags: ["Custom solenoid", "Department of Mechanical Engineering", "Formula Student", "Sasanka Kuruppuarachchi", "Solenoid", "Team Shark Racing", "transmission", "University of Moratuwa"]
+tags: ["Custom solenoid", "Solenoid", "Ansoft Maxwell", "FEM", "transmission", "Formula Student", "Team Shark Racing", "Department of Mechanical Engineering", "University of Moratuwa", "Sasanka Kuruppuarachchi"]
 original_url: "https://sasakuruppu.wordpress.com/?p=274"
 cover: "/assets/media/2019/06/picture1.png"
-abstract: "The Engine of the DI-MORA P2 (Yamaha MT07) has a sequential gear box."
+abstract: "Electric actuators for the clutch and sequential gearbox of DI-MORA P2: why I replaced the pneumatics with custom solenoids, the hand calculation, the Ansoft Maxwell optimisation, and the 1.26 kg clutch and 1.1 kg gear actuators that came out of it."
 status: Finished
 visibility: Published
 thumb: "/assets/thumbs/di-mora-p2-custom-solenoid-for-pedal-shift-transmission.webp"
 ---
-<div class="wp-block-image"><figure ><img src="/assets/media/2019/06/picture1.png" alt="" class="wp-image-275" /></figure></div>
+{%- assign media = "/assets/media/2018/03/solenoid/" -%}
+{%- assign repo = "https://github.com/SasaKuruppuarachchi/di-mora-p2" -%}
+<style>
+  .p2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 1.6em 0; }
+  .p2-grid figure { margin: 0; }
+  .p2-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 1.2em 0 0; }
+  .p2-note { margin: 1.6em 0; padding: 14px 18px; border-radius: 14px; background: var(--surface); font-size: 15px; }
+  .p2-note h3 { margin-top: 0.2em; }
+</style>
 
-<p>The Engine of the DI-MORA P2 (Yamaha MT07) has a sequential gear box. </p>
+<figure>
+  <img src="/assets/media/2019/06/picture1.png" width="883" height="614" alt="SolidWorks model of the final gear actuator: a cylindrical double-acting solenoid bolted beside the Yamaha MT-07 engine, its plunger rod linked to the gear shift shaft by a short lever.">
+  <figcaption>The final gear actuator on the MT-07's shift shaft (SolidWorks).</figcaption>
+</figure>
+<p class="p2-links">
+  <a class="btn btn--primary" href="{{ repo }}/tree/main/docs/solenoid" target="_blank" rel="noopener">Solenoid design notes on GitHub</a>
+  <a class="btn btn--plain" href="{% post_url 2018-06-26-di-mora-p2-formula-student-class-1-car-by-team-shark-racing %}">The whole car</a>
+</p>
 
-<p>In need of improving shifting delays and
-assisting driver the conventional sequential gearbox has to be converted to a
-semi-automatic. For better shifting times and to reduce weight the clutch less
-method with Electronic throttle was chosen. </p>
+<p>
+  DI-MORA P2 runs a Yamaha MT-07 engine, which has a sequential gearbox. To cut shift times and take load off the
+  driver, we wanted to turn it into a semi-automatic: paddle shifters on the steering wheel, with the clutch and the gear
+  lever moved by actuators. For the shortest shifts and the lowest weight we went for clutchless shifting, with the
+  electronic throttle providing the cuts and blips (see the
+  <a href="{% post_url 2018-05-17-di-mora-p2-electronic-throttle-control %}">ETC post</a>).
+</p>
+<p>
+  After looking at linear motors and pneumatics, I chose custom-designed solenoids: they were lighter and simpler, and
+  they could be optimised for exactly the loads we had. I modelled them in SolidWorks 2016 and optimised them for force
+  and weight with magnetostatic and magneto-transient simulations in Ansoft Maxwell, and the actuators were made
+  in-house. The coils are wound with aluminium wire to save more weight, and I designed a high-voltage driver for them.
+</p>
 
-<p>After thorough research for the gear actuator, custom designed solenoid was chosen after considering linear motors and pneumatics to reduce weight and complexity and to optimize. The actuator was designed using Solidworks 2016. Then the design was optimized for force and weight reduction by simulating (magneto-static, Magneto-transient) in Ansoft Maxwell software. Then the actuator is manufactured in-house. Aluminum coils were used to further reduce the weight Then a high voltage controller is also designed and manufactured.</p>
+<ul class="facts">
+  <li class="fact"><p class="fact__k">Clutch actuator</p><p class="fact__v">1.26 kg</p><p class="fact__s">about 350–390 N over 1–12 mm of stroke</p></li>
+  <li class="fact"><p class="fact__k">Gear actuator</p><p class="fact__v">1.1 kg</p><p class="fact__s">double-acting, about 215–250 N over ±15 mm</p></li>
+  <li class="fact"><p class="fact__k">Best shift delay</p><p class="fact__v">250 ms</p><p class="fact__s">with the n-MOSFET driver</p></li>
+</ul>
 
-<div class="tiled-gallery__gallery"><div class="tiled-gallery__row"><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="391" data-id="276" data-link="https://sasakuruppu.wordpress.com/picture2/" data-url="/assets/media/2019/06/picture2.png" data-width="816" src="/assets/media/2019/06/picture2.png" /></figure></div></div><div class="tiled-gallery__row"><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="427" data-id="277" data-link="https://sasakuruppu.wordpress.com/picture3/" data-url="/assets/media/2019/06/picture3.png" data-width="646" src="/assets/media/2019/06/picture3.png" /></figure></div><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="568" data-id="278" data-link="https://sasakuruppu.wordpress.com/picture4/" data-url="/assets/media/2019/06/picture4.png" data-width="854" src="/assets/media/2019/06/picture4.png" /></figure></div></div></div>
+<h2>Why not pneumatics, or an actuator off the shelf?</h2>
+<p>
+  Our 2016 car had a manual clutch and a solenoid gear shift. The 2017 car moved both to pneumatics, which had reliability
+  issues, and the clutch still needed a mechanical system for the launch. So I started by measuring what the actuators
+  actually had to do. With a load cell on the gearbox, the gear lever needed about <strong>230 N through a 5 cm lever
+  arm</strong>, and I measured the clutch load and travel the same way.
+</p>
+<p>
+  I then compared ten off-the-shelf electric linear actuators (six Progressive Automations models, the PI L-239, Thomson
+  MX12, SDA263 and RE803), working out each one's effective speed and the total clutch lag it would give. The good
+  candidates were either too slow or too heavy. The short-listed PA-04 (445 N, 50.8 mm stroke, 54.9 mm/s, 2.09 kg) gave
+  about 0.33 s of clutch lag; the fastest option, the SDA263, got that down to about 0.11 s but weighed 4 kg. A
+  morphological analysis of pneumatics, linear actuators and solenoids came out clearly in favour of a custom solenoid.
+</p>
+<figure>
+  <img src="{{ media }}actuator_trade_study.webp" width="1439" height="772" alt="Spreadsheet comparing ten linear actuators by peak load, stroke, speed, weight, length and cost, with rows for effective speed, weight-to-speed ratio and total clutch lag. The PA-04 column is highlighted.">
+  <figcaption>The actuator trade study. The bottom rows are the effective speed and the total clutch lag each actuator would give.</figcaption>
+</figure>
 
-<p>For fast switching of the solenoid n-MosFet driver is used. The best shifting delay achieved was 250ms.</p>
+<h2>First iteration: a hand calculation</h2>
+<p>
+  The first coil was sized by hand in a spreadsheet, with the power loss and the coil's inner radius as the constraints.
+  For 490 W of loss it came out at 760 turns, 45 mm long, about 13.7 layers and 115 m of 0.812 mm wire. That gives
+  3.83 Ω and 78.7 mH, so an electrical time constant L/R of about 20.6 ms, and a predicted force of about 300 N at
+  43.3 V and 11.3 A (8,600 ampere-turns). Those numbers are why the solenoids needed their own high-voltage driver.
+</p>
+<figure>
+  <img src="{{ media }}coil_calc_table.webp" width="860" height="640" alt="Spreadsheet titled coil properties calculation: applied voltage 43.3 V, current 11.3 A, wire diameter 0.812 mm, resistance per metre 0.0333 ohm, inner radius 18.5 mm, outer radius 29.6 mm, 760 turns, 13.7 layers, coil length 45 mm, wire length 114.9 m, power loss 490 W, 8,600 ampere-turns, force 299 N, resistance 3.83 ohm, inductance 78.7 mH and time constant 20.6 ms.">
+  <figcaption>The 2018 coil calculation. Orange cells are inputs; the force and the electrical time constant (T_delay) are outputs.</figcaption>
+</figure>
 
-<div class="wp-block-image"><figure ><img src="/assets/media/2019/06/31179928_2519363641622265_1656957099571150848_n.png" alt="" class="wp-image-279" /></figure></div>
+<div class="p2-note">
+  <h3>Note (2026): copper numbers, aluminium coils</h3>
+  <p>
+    Looking back at the spreadsheet, its wire resistance, R′ = 0.0333 Ω/m, is that of 0.812 mm (AWG 20)
+    <em>copper</em>, so the table above is the copper-based design calculation. The coils we built were aluminium. For
+    the same geometry and the same 760 turns, only the resistance changes:
+  </p>
+  <ul>
+    <li>Resistivity ratio: ρ<sub>Al</sub> / ρ<sub>Cu</sub> ≈ 2.83 × 10⁻⁸ / 1.72 × 10⁻⁸ Ω·m ≈ 1.64 (annealed copper vs. EC-grade aluminium magnet wire, 61 % IACS)</li>
+    <li>R′<sub>Al</sub> ≈ 0.0333 × 1.64 ≈ 0.0546 Ω/m, so R<sub>Al</sub> ≈ 114.9 m × 0.0546 Ω/m ≈ <strong>6.27 Ω</strong> (copper: 3.83 Ω)</li>
+    <li>L depends on the turns and the magnetic circuit, not on the conductor, so it stays at 78.7 mH</li>
+    <li>τ<sub>Al</sub> = L / R ≈ 78.7 mH / 6.27 Ω ≈ <strong>12.5 ms</strong> (copper: 20.6 ms)</li>
+    <li>Wire mass: the 59.5 cm³ of conductor (115 m of 0.812 mm wire) weighs about 533 g in copper (8.96 g/cm³) and
+      about 161 g in aluminium (2.70 g/cm³), roughly 370 g less per coil</li>
+  </ul>
+  <p>
+    The current rises faster in the aluminium coil, but there is less of it. At the same 490 W it drops from 11.3 A to
+    about 8.8 A (at 55 V), and at the same 43.3 V to about 6.9 A. Getting back to the full 8,600 ampere-turns would take
+    11.3 A at about 71 V and 800 W. If the force scales with the square of the ampere-turns, which only holds before the
+    iron saturates, the copper design's 299 N becomes roughly 180 N at the same power (about 110 N at the same 43.3 V). These are rough scalings of the
+    hand calculation, not new simulations (the <a href="https://github.com/SasaKuruppuarachchi/di-mora-p2/tree/main/docs/solenoid">coil calculator</a> in the repo reproduces them); the force curves further down come from the Maxwell models.
+  </p>
+</div>
 
-<figure class="wp-block-embed-facebook aligncenter wp-block-embed is-type-rich">[facebook url="https://www.facebook.com/TeamSHARKRacing/videos/984056065079811/" /]</figure>
+<h2>Optimising in Ansoft Maxwell</h2>
+<p>
+  From the hand calculation I drew the solenoid in SolidWorks and moved to Ansoft Maxwell for magnetostatic analyses with
+  parametric sweeps. The variables I could control were:
+</p>
+<ul>
+  <li><strong>Plunger:</strong> length, radius, end profile and material</li>
+  <li><strong>Outer shield:</strong> thickness and material</li>
+  <li><strong>Coil:</strong> length, layers, turns, wire gauge and material</li>
+</ul>
+<figure>
+  <img src="{{ media }}maxwell_sweeps.webp" width="1270" height="548" alt="Two Ansoft Maxwell parametric-sweep result windows, each with a plot of plunger force against a swept variable.">
+  <figcaption>Parametric sweeps in Maxwell.</figcaption>
+</figure>
+<p>A few useful lessons came out of the sweeps:</p>
+<ul>
+  <li><strong>Plunger material.</strong> I compared about 25 soft-magnetic materials by the energy stored. A
+    high-permeability plunger takes more energy from the field and gives more back. My report names "Vulcoflux 48",
+    which I believe is Vacoflux 48, a cobalt-iron alloy.</li>
+  <li><strong>Plunger length.</strong> Making the plunger longer than the coil added almost no energy, so I set the
+    plunger length equal to the coil length.</li>
+  <li><strong>Plunger radius.</strong> A solid plunger with the smallest possible gap to the coil gave the most output.</li>
+  <li><strong>Shield.</strong> I used 1020 steel for its cost and availability, and over many iterations made it thick
+    only where the flux density is high. A lot of the weight saving came from there.</li>
+</ul>
+<div class="p2-grid">
+  <figure><img src="{{ media }}plunger_material.webp" width="487" height="390" alt="Bar chart of stored energy for about 25 soft-magnetic plunger materials; one bar stands well above the rest."><figcaption>Stored energy by plunger material</figcaption></figure>
+  <figure><img src="{{ media }}plunger_length.webp" width="601" height="340" alt="Plot of energy against plunger length: flat for long plungers, then falling steeply as the plunger gets shorter than the coil."><figcaption>Energy against plunger length</figcaption></figure>
+  <figure><img src="{{ media }}plunger_radii.webp" width="614" height="335" alt="Plot of energy against plunger inner and outer radius: energy rises with the outer radius and falls as the inner bore grows."><figcaption>Energy against plunger inner and outer radius</figcaption></figure>
+  <figure><img src="{{ media }}shield_reluctance.webp" width="491" height="185" alt="Sketch of the coil inside its steel shield next to an equivalent reluctance network of four resistors, R1 to R4."><figcaption>Reluctance model of the shield</figcaption></figure>
+</div>
+
+<h2>The clutch actuator</h2>
+<p>
+  The final clutch solenoid weighs <strong>1258 g</strong>. It holds about 1050 N in the closed position and gives a fairly
+  flat 350–390 N between 1 and 12 mm of stroke, falling to about 305 N at 15 mm.
+</p>
+<figure>
+  <img src="{{ media }}clutch_solenoid_cad.webp" width="1417" height="439" alt="Two renders of the clutch solenoid: the complete cylindrical actuator with its rod, and a section view showing the coil inside the steel shield around the plunger.">
+  <figcaption>The clutch solenoid, whole and in section.</figcaption>
+</figure>
+<div class="two-up">
+  <figure><img src="{{ media }}clutch_solenoid_flux.webp" width="1067" height="505" alt="Maxwell flux-density plot of the clutch solenoid cross-section, with the highest flux in the shield corners and at the plunger face."><figcaption>Flux density in Maxwell</figcaption></figure>
+  <figure><img src="{{ media }}clutch_solenoid_force.webp" width="1131" height="715" alt="Plot titled clutch force with displacement: about 1050 N at zero displacement, then 350 to 390 N from 1 to 12 mm, falling to about 300 N at 15 mm."><figcaption>Clutch force against displacement</figcaption></figure>
+</div>
+
+<h2>The gear actuator</h2>
+<p>
+  The gear actuator is double-acting: two coils on one plunger, one for upshifts and one for downshifts. My first design
+  (1015 g) gave 145–310 N over ±13 mm and allowed clutchless shifting, but it had practical issues. The final version
+  (<strong>1105 g</strong>) was reshaped to give 215–250 N across most of its ±15 mm stroke, rising to about 340 N at the
+  ends. It mounts on the MT-07's shift shaft through a lever.
+</p>
+<div class="p2-grid">
+  <figure><img src="{{ media }}gear_design1_cad.webp" width="552" height="436" alt="Render of the first gear actuator design: a translucent cylinder with two coils and a rod through both ends."><figcaption>Design 1</figcaption></figure>
+  <figure><img src="{{ media }}gear_design1_flux.webp" width="803" height="380" alt="Maxwell flux-density plot of the first gear actuator design with its two coils."><figcaption>Design 1 in Maxwell</figcaption></figure>
+  <figure><img src="{{ media }}gear_design1_force.webp" width="1274" height="669" alt="Force against displacement for design 1: two peaks of about 310 N either side of centre, falling to about 145 N at plus and minus 13 mm."><figcaption>Design 1: force against displacement</figcaption></figure>
+</div>
+<div class="tiled-gallery__gallery"><div class="tiled-gallery__row"><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="Render of the final gear actuator: a translucent cylinder with two coils, the plunger and a rod out of both ends." width="816" height="391" src="/assets/media/2019/06/picture2.png" /></figure></div></div><div class="tiled-gallery__row"><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="Maxwell flux-density plot of the final gear actuator, with the plunger shifted to one side." width="646" height="427" src="/assets/media/2019/06/picture3.png" /></figure></div><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="Plot titled alternative design: force between about 215 and 250 N across most of the plus and minus 15 mm stroke, rising to about 340 N at both ends." width="854" height="568" src="/assets/media/2019/06/picture4.png" /></figure></div></div></div>
+<p class="small">The final gear actuator: CAD, flux density, and force against displacement.</p>
+
+<div class="two-up">
+  <figure><img src="{{ media }}wound_coils.webp" width="557" height="413" alt="Two wound coils on a common bobbin with their leads, next to the machined housing and an end cap."><figcaption>The wound coils and the machined housing</figcaption></figure>
+  <figure><img src="{{ media }}gear_actuator_sw_preview.webp" width="464" height="418" alt="SolidWorks preview of the gear actuator assembly with two coils, plunger, housing, end caps and the shift lever."><figcaption>The gear actuator assembly, recovered from the team's January 2018 CAD</figcaption></figure>
+</div>
+<p>
+  The paddles themselves are simple: each one presses a micro-switch, which signals the gear controller.
+</p>
+<figure>
+  <img src="{{ media }}paddle_shifter_sw_preview.webp" width="401" height="301" alt="SolidWorks preview of a paddle-shifter housing in section, with the lever and a micro-switch inside.">
+  <figcaption>Paddle-shifter housing with its micro-switch (SolidWorks preview).</figcaption>
+</figure>
+
+<h2>Driving the solenoids</h2>
+<p>
+  For fast switching the solenoids are driven by n-MOSFETs. A 500 W boost converter raises the car's 12 V to 48 V (rated
+  at 10 A). Each coil is switched to ground by an IRFZ44N, driven through a 4N35 opto-isolator from the "shift up" or
+  "shift down" signal, and has a diode across it to catch the turn-off spike. The best shifting delay we achieved was
+  <strong>250 ms</strong>.
+</p>
+<figure>
+  <img src="/assets/media/2019/06/31179928_2519363641622265_1656957099571150848_n.png" width="1185" height="752" alt="Schematic of the solenoid driver: Shift UP and Shift DN inputs through 330 ohm resistors into 4N35 opto-isolators, which drive two IRFZ44N MOSFETs; a 500 W, 48 V, 10 A boost converter fed from 12 V supplies the two solenoid coils, each with a flyback diode.">
+  <figcaption>The solenoid driver.</figcaption>
+</figure>
+<p>
+  A side note from the 2026 numbers above: at 48 V, an aluminium coil of the hand-calculated geometry would draw about
+  7.7 A, inside the boost converter's 10 A rating, while the copper version would draw about 12.5 A.
+</p>
+
+<h2>On the car</h2>
+<div class="two-up">
+  <figure><img src="{{ media }}onboard_gear_indicator.webp" width="1600" height="900" alt="Onboard camera view over the dash during a test run, with the gear digit reading 2 and the track ahead."><figcaption>Onboard on a test run, with the gear indicator on the dash. Still: TeamSHARK Racing, <em>The story behind the FIRE DEMON</em>.</figcaption></figure>
+  <figure><img src="{{ media }}engine_bay_unveiling.webp" width="957" height="1280" alt="Rear view of the car at the unveiling: the MT-07 engine in the red space frame, the chain drive, differential and rear suspension rockers."><figcaption>The engine bay at the unveiling, June 2018.</figcaption></figure>
+</div>
+<div class="video-container">
+  <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FTeamSHARKRacing%2Fvideos%2F984056065079811%2F&amp;show_text=false" title="Team SHARK Racing video on Facebook" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+  <p class="small">Team SHARK Racing on Facebook (<a href="https://www.facebook.com/TeamSHARKRacing/videos/984056065079811/" target="_blank" rel="noopener">open the video</a>).</p>
+</div>
+
+<h2>What I learned</h2>
+<ul>
+  <li>Measure the load before choosing the actuator. The 230 N figure ruled out most of the catalogue on its own.</li>
+  <li>A hand calculation gets you into the right region quickly, but write down which conductor it assumes. Mine was for
+    copper and the coils were aluminium, which raises the resistance by about 64 %.</li>
+  <li>In a solenoid, much of the weight saving is in the iron: matching the plunger to the coil length and thinning the
+    shield wherever the flux is low.</li>
+  <li>A good curve in simulation is not the end. Design 1 shifted without the clutch but had practical issues, and the
+    flatter final curve made the better actuator.</li>
+</ul>
+
+<h2>Files and code</h2>
+<ul>
+  <li><a href="{{ repo }}/tree/main/docs/solenoid" target="_blank" rel="noopener">docs/solenoid/</a>: the coil calculation, the actuator trade study and the design notes for the clutch and gear solenoids</li>
+  <li><a href="{{ repo }}/tree/main/cad" target="_blank" rel="noopener">cad/</a>: meshes recovered from the team's January 2018 SolidWorks assembly, including the gear actuator and the paddle shifter</li>
+  <li><a href="{{ repo }}" target="_blank" rel="noopener">di-mora-p2</a>: the repository for the car's electrical system</li>
+</ul>

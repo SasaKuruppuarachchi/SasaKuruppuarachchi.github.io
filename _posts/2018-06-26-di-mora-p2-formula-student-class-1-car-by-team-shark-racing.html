@@ -1,54 +1,293 @@
 ---
 layout: post
-title: "DI - MORA P2 - Formula Student Class 1 Car By Team SHARK Racing"
+title: "DI-MORA P2: Team SHARK Racing's Formula Student Class 1 Car"
 date: 2018-06-26 13:38:45
 categories: ["Projects: Electronic", "Projects: Other", "TeamSHARK"]
-tags: ["Department of Mechanical Engineering", "Formula Student", "Sasanka Kuruppuarachchi", "Team Shark Racing", "University of Moratuwa"]
+tags: ["Formula Student", "FSUK 2018", "Silverstone", "CAN", "Haltech", "Team Shark Racing", "Department of Mechanical Engineering", "University of Moratuwa", "Sasanka Kuruppuarachchi"]
 original_url: "https://sasakuruppu.wordpress.com/?p=321"
 cover: "/assets/media/2019/06/36228167_1798983990168022_6283788332325404672_n.jpg"
-abstract: "Formula Student (FS) is Europe’s most established educational motor-sport competition, run by the Institution of Mechanical Engineers (IMechE)."
+abstract: "DI-MORA P2, the second Formula Student car built by a Sri Lankan team, finished 33rd overall at FSUK 2018 at Silverstone and completed endurance. I was the team's Chief Electrical & Systems Engineer; this is the car, its electrical architecture and a 3D model recovered from the team's CAD."
 status: Finished
 visibility: Published
 thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-racing.webp"
 ---
-<figure class="wp-block-image aligncenter"><img src="/assets/media/2019/06/36228167_1798983990168022_6283788332325404672_n.jpg" alt="" class="wp-image-322" /></figure>
+{%- assign media = "/assets/media/2018/06/di-mora-p2/" -%}
+{%- assign repo = "https://github.com/SasaKuruppuarachchi/di-mora-p2" -%}
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<style>
+  .p2-viewer { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 14px; background: var(--surface); --poster-color: transparent; }
+  .p2-viewer::part(default-progress-bar) { background-color: var(--accent); }
+  .p2-fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .p2-fig svg { display: block; width: 100%; min-width: 620px; height: auto; }
+  .p2-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 1.2em 0 0; }
+  .p2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1.6em 0; }
+  .p2-grid figure { margin: 0; }
+</style>
 
-<p> Formula Student (FS) is Europe’s most established educational motor-sport competition, run by the Institution of Mechanical Engineers (IMechE). Backed by industry and high profile engineers such as our Patron Ross Brawn OBE, the competition aims to inspire and develop enterprising and innovative young engineers. In this competition, teams are required to design and manufacture an open-wheeled and open-cockpit (a formula style body) car.  </p>
+<figure>
+  <img src="/assets/media/2019/06/36228167_1798983990168022_6283788332325404672_n.jpg" width="960" height="640" alt="DI-MORA P2, car 44, in black with orange stripes, on display at its unveiling in front of a banner for the Formula Student competition 2018.">
+  <figcaption>DI-MORA P2 at its unveiling, June 2018. Photo: CLiCK.</figcaption>
+</figure>
 
+<p>
+  Formula Student (FS) is Europe's most established educational motorsport competition, run by the Institution of
+  Mechanical Engineers (IMechE). Backed by industry and by engineers such as its patron Ross Brawn OBE, it aims to inspire
+  and develop enterprising young engineers. Teams design and build an open-wheel, open-cockpit, formula-style car.
+  Undergraduates from all over the world take part: the year before, more than 4,000 students from over 32 countries
+  competed.
+</p>
+<p>
+  DI-MORA P2 is the second Formula Student car developed by a Sri Lankan team, Team SHARK Racing of the University of
+  Moratuwa, sponsored by DIMO. Our first car had won Best Newcomer in Class 1 and the Dedication to Formula Student award
+  at FSUK 2016. P2 was designed, built and finished in ten months, and it was the first of our cars with a custom
+  electrical system. I was the team's <strong>Chief Electrical &amp; Systems Engineer</strong> for 2017–18.
+</p>
 
- <div class="video-container text-width">
+<ul class="facts">
+  <li class="fact"><p class="fact__k">FSUK 2018</p><p class="fact__v">33rd</p><p class="fact__s">overall, and endurance completed</p></li>
+  <li class="fact"><p class="fact__k">Weight at scrutineering</p><p class="fact__v">209 kg</p><p class="fact__s">against a 210 kg target, without driver</p></li>
+  <li class="fact"><p class="fact__k">Engine</p><p class="fact__v">689 cc</p><p class="fact__s">Yamaha MT-07 twin, 65 bhp, 62 Nm</p></li>
+</ul>
+
+<h2>The car in 3D</h2>
+<figure>
+  <model-viewer class="p2-viewer" src="{{ media }}p2_car.glb" poster="{{ media }}p2_car_poster.webp" camera-controls touch-action="pan-y" camera-orbit="-40deg 70deg 3.9m" camera-target="0.416m 0.95m 1.945m" field-of-view="30deg" shadow-intensity="1" environment-image="neutral" interaction-prompt="auto" loading="lazy" reveal="auto" alt="3D model of DI-MORA P2 without its body: the red tubular space frame, the seat, the steering wheel and dash at the front, the pedal box, and the MT-07 engine, drivetrain and solenoid gear actuator at the rear."></model-viewer>
+  <figcaption>
+    Drag to rotate, scroll or pinch to zoom. The model is the team's January 2018 SolidWorks assembly, recovered in 2026
+    from the display meshes SolidWorks caches inside each part: an approximation, not exact geometry. Fasteners, the E-stop
+    and a few small parts are missing, the colours are approximate, and the body panels are not part of the assembly.
+    (<a href="{{ media }}p2_car.glb">Download the GLB</a>, 1.2 MB.)
+  </figcaption>
+</figure>
+
+<h2>The car</h2>
+<p>
+  P2 is built around a naturally aspirated Yamaha MT-07 parallel twin (689 cc, 65 bhp, 62 Nm) with a dry sump, in a
+  4130 steel tubular space frame with a carbon-fibre body. It has a limited-slip differential, an aluminium honeycomb
+  impact attenuator, a six-point harness, and clutchless shifting with paddle shifters on the steering wheel. Our targets
+  were 0–100 km/h in under 3.6 s including the shifts, a limited top speed of 140 km/h, and 210 kg without the driver.
+  The car crossed the scales at Silverstone at 209 kg.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}scrutineering_sticker_209kg.webp" width="690" height="516" alt="The FSUK 2018 scrutineering roundel on the nose, with Tech, Safety, Chassis, Tilt, Brake and Noise segments and 209 kg written in the centre."><figcaption>The scrutineering sticker: 209 kg.</figcaption></figure>
+  <figure><img src="{{ media }}packaging_sw_preview.webp" width="399" height="362" alt="SolidWorks preview of the engine and drivetrain packaging: the MT-07 engine with its intake and air filter, the sprocket and the dry-sump pump."><figcaption>Engine and drivetrain packaging in the January 2018 CAD.</figcaption></figure>
+</div>
+
+<h2>FSUK 2018 results</h2>
+<p>
+  At Formula Student UK 2018 at Silverstone, P2 finished <strong>33rd overall</strong> and completed the endurance
+  event.
+</p>
+<table>
+  <thead><tr><th>Event</th><th>Place</th></tr></thead>
+  <tbody>
+    <tr><td>Overall</td><td>33rd</td></tr>
+    <tr><td>Design</td><td>22nd</td></tr>
+    <tr><td>Endurance</td><td>22nd (completed)</td></tr>
+    <tr><td>Skid pad</td><td>11th</td></tr>
+    <tr><td>Acceleration</td><td>26th</td></tr>
+  </tbody>
+</table>
+
+<h2>My part: the electrical system</h2>
+<p>
+  I was responsible for the car's electrical system and data acquisition, and I was also its engine tuner. I designed and
+  built the <a href="{% post_url 2018-05-17-di-mora-p2-electronic-throttle-control %}">electronic throttle and BSPD</a>, the
+  <a href="{% post_url 2018-03-23-di-mora-p2-custom-solenoid-for-pedal-shift-transmission %}">custom solenoids for the paddle
+  shift</a>, the <a href="{% post_url 2018-05-17-di-mora-p2-data-acquisition-system %}">data acquisition system</a> and the
+  <a href="{% post_url 2018-04-20-di-mora-p2-custom-dashboard %}">custom dashboard</a>. I also designed the wiring harness, and
+  set up and tuned the ECU.
+</p>
+<p>
+  I approached it the way you would a product. I wrote down every function we wanted and ranked each one as required,
+  desirable or barely attainable. I sketched system blocks connecting the functions, grouped them by where they would sit
+  on the car, drew a functional diagram for each, and only then did the schematics and PCBs.
+</p>
+<div class="p2-grid">
+  <figure><img src="{{ media }}development_flow.webp" width="496" height="596" alt="Flowchart: concept development leads to the system block, then the diagram, then three functional blocks, each ending in a PCB."><figcaption>The development flow</figcaption></figure>
+  <figure><img src="{{ media }}system_block_sketch.webp" width="1400" height="980" alt="Hand-drawn system block diagram linking the engine, ECU, control unit, ETC, GPS, telemetry, gear shifting, launch and traction control and auxiliary sensors."><figcaption>System block 1: how the functions connect</figcaption></figure>
+  <figure><img src="{{ media }}physical_placement_sketch.webp" width="1400" height="984" alt="Hand-drawn system block 2: a side outline of the car with groups of functions placed where they sit, such as the dash, the steering wheel and the suspension sensors."><figcaption>System block 2: where they sit on the car</figcaption></figure>
+</div>
+
+<h3>Architecture</h3>
+<p>
+  The result was the first CAN-based electrical architecture on one of our cars, with two independent buses running from
+  my main control board. CAN 0 belongs to the ECU. CAN 1 carries everything else, so a fault in a non-critical node can
+  never reach the engine's bus.
+</p>
+<figure>
+  <div class="p2-fig">
+  <svg viewBox="0 0 780 520" role="img" aria-labelledby="p2-ar-t p2-ar-d" font-family="var(--font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif)">
+    <title id="p2-ar-t">DI-MORA P2 electrical architecture</title>
+    <desc id="p2-ar-d">The main control board, a Teensy 3.6 with GPS, IMU, logging, power management and a 900 MHz XTend telemetry radio, sits in the middle. It is powered by the 12 V lithium battery and alternator. CAN 0 links it to the Haltech Elite 1500 ECU, which runs the engine. Telemetry goes to a pit laptop running the TSR MINI DAQ Logger. CAN 1 links it to the dashboard (Teensy 3.5), the ETC and BSPD unit (Teensy 3.2) driving the Bosch DV-E5 throttle body, the gear controller driving the clutch and gear solenoids, and four wheel nodes (Teensy 3.2) with wheel speed, damper travel, tyre and brake temperature.</desc>
+    <style>
+      .ar-card { fill: var(--surface); stroke: var(--sep); stroke-width: 1; }
+      .ar-k { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; fill: var(--text-3); }
+      .ar-h { font-size: 15px; font-weight: 600; fill: var(--text); }
+      .ar-b { font-size: 12.5px; fill: var(--text-2); }
+      .ar-bus0 { stroke: var(--orange); stroke-width: 3; fill: none; }
+      .ar-bus1 { stroke: var(--accent); stroke-width: 3; fill: none; }
+      .ar-pwr { stroke: var(--green); stroke-width: 2; fill: none; }
+      .ar-rf { stroke: var(--purple); stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+      .ar-l0 { font-size: 12px; font-weight: 600; fill: var(--orange); }
+      .ar-l1 { font-size: 12px; font-weight: 600; fill: var(--accent-text); }
+      .ar-lg { font-size: 12px; font-weight: 600; fill: var(--green); }
+      .ar-lp { font-size: 12px; font-weight: 600; fill: var(--purple); }
+      .ar-bar-o { fill: var(--orange); } .ar-bar-a { fill: var(--accent); } .ar-bar-g { fill: var(--green); } .ar-bar-p { fill: var(--purple); }
+    </style>
+
+    <!-- top row: power, ECU, pits -->
+    <text class="ar-k" x="0" y="12">POWER</text>
+    <rect class="ar-card" x="0" y="22" width="232" height="104" rx="14"/>
+    <rect class="ar-bar-g" x="0" y="34" width="4" height="80" rx="2"/>
+    <text class="ar-h" x="18" y="48">Battery and alternator</text>
+    <text class="ar-b" x="18" y="70">12 V lithium battery</text>
+    <text class="ar-b" x="18" y="88">Alternator current measured</text>
+    <text class="ar-b" x="18" y="106">by the main board</text>
+
+    <text class="ar-k" x="274" y="12">ENGINE · CAN 0</text>
+    <rect class="ar-card" x="274" y="22" width="232" height="104" rx="14"/>
+    <rect class="ar-bar-o" x="274" y="34" width="4" height="80" rx="2"/>
+    <text class="ar-h" x="292" y="48">Haltech Elite 1500 ECU</text>
+    <text class="ar-b" x="292" y="70">Speed-density fuel and ignition</text>
+    <text class="ar-b" x="292" y="88">Dual CAN; tuned on a</text>
+    <text class="ar-b" x="292" y="106">braking dynamometer</text>
+
+    <text class="ar-k" x="548" y="12">PITS</text>
+    <rect class="ar-card" x="548" y="22" width="232" height="104" rx="14"/>
+    <rect class="ar-bar-p" x="548" y="34" width="4" height="80" rx="2"/>
+    <text class="ar-h" x="566" y="48">Pit laptop</text>
+    <text class="ar-b" x="566" y="70">TSR MINI DAQ Logger (C#):</text>
+    <text class="ar-b" x="566" y="88">channels against time, synced</text>
+    <text class="ar-b" x="566" y="106">with the onboard video</text>
+
+    <!-- main board -->
+    <text class="ar-k" x="214" y="190">HUB</text>
+    <rect class="ar-card" x="214" y="200" width="352" height="128" rx="14"/>
+    <rect class="ar-bar-a" x="214" y="212" width="4" height="104" rx="2"/>
+    <text class="ar-h" x="232" y="226">Main control board · Teensy 3.6</text>
+    <text class="ar-b" x="232" y="248">Two native CAN controllers: CAN 0 and CAN 1</text>
+    <text class="ar-b" x="232" y="266">GPS, absolute-orientation IMU, onboard logging</text>
+    <text class="ar-b" x="232" y="284">XTend 900 MHz telemetry radio</text>
+    <text class="ar-b" x="232" y="302">Power: 2 × ACS713, LT3501 buck, LT1084 rails</text>
+
+    <!-- links from top row to hub -->
+    <path class="ar-pwr" d="M116,126 L116,264 L214,264"/>
+    <text class="ar-lg" x="124" y="160">12 V</text>
+    <path class="ar-bus0" d="M390,126 L390,200"/>
+    <text class="ar-l0" x="398" y="168">CAN 0</text>
+    <path class="ar-rf" d="M566,264 L664,264 L664,126"/>
+    <text class="ar-lp" x="672" y="168">900 MHz</text>
+    <text class="ar-lp" x="672" y="184">telemetry</text>
+
+    <!-- CAN 1 bus -->
+    <path class="ar-bus1" d="M390,328 L390,370"/>
+    <path class="ar-bus1" d="M96,370 L684,370"/>
+    <text class="ar-l1" x="398" y="358">CAN 1 · auxiliary</text>
+    <path class="ar-bus1" d="M96,370 L96,392"/>
+    <path class="ar-bus1" d="M292,370 L292,392"/>
+    <path class="ar-bus1" d="M488,370 L488,392"/>
+    <path class="ar-bus1" d="M684,370 L684,392"/>
+
+    <rect class="ar-card" x="0" y="392" width="186" height="120" rx="14"/>
+    <rect class="ar-bar-a" x="0" y="404" width="4" height="96" rx="2"/>
+    <text class="ar-h" x="16" y="418">Dashboard</text>
+    <text class="ar-b" x="16" y="440">Teensy 3.5</text>
+    <text class="ar-b" x="16" y="458">8 shift LEDs, gear digit,</text>
+    <text class="ar-b" x="16" y="476">4-digit readout, OLED,</text>
+    <text class="ar-b" x="16" y="494">switches and E-stop</text>
+
+    <rect class="ar-card" x="198" y="392" width="186" height="120" rx="14"/>
+    <rect class="ar-bar-a" x="198" y="404" width="4" height="96" rx="2"/>
+    <text class="ar-h" x="214" y="418">ETC + BSPD</text>
+    <text class="ar-b" x="214" y="440">Teensy 3.2, pedal and</text>
+    <text class="ar-b" x="214" y="458">throttle sensors</text>
+    <text class="ar-b" x="214" y="476">→ Bosch DV-E5 throttle</text>
+    <text class="ar-b" x="214" y="494">Hard-wired BSPD latch</text>
+
+    <rect class="ar-card" x="396" y="392" width="186" height="120" rx="14"/>
+    <rect class="ar-bar-a" x="396" y="404" width="4" height="96" rx="2"/>
+    <text class="ar-h" x="412" y="418">Gear controller</text>
+    <text class="ar-b" x="412" y="440">Paddle micro-switches</text>
+    <text class="ar-b" x="412" y="458">→ 48 V MOSFET driver</text>
+    <text class="ar-b" x="412" y="476">→ clutch and gear</text>
+    <text class="ar-b" x="412" y="494">solenoids</text>
+
+    <rect class="ar-card" x="594" y="392" width="186" height="120" rx="14"/>
+    <rect class="ar-bar-a" x="594" y="404" width="4" height="96" rx="2"/>
+    <text class="ar-h" x="610" y="418">Wheel nodes × 4</text>
+    <text class="ar-b" x="610" y="440">Teensy 3.2 per upright</text>
+    <text class="ar-b" x="610" y="458">Wheel speed, damper</text>
+    <text class="ar-b" x="610" y="476">travel, tyre (8 × 8 IR)</text>
+    <text class="ar-b" x="610" y="494">and brake temperature</text>
+  </svg>
+  </div>
+  <figcaption>The electrical architecture of DI-MORA P2. Each subsystem has its own post, linked above.</figcaption>
+</figure>
+
+<h3>The ECU</h3>
+<p>
+  The engine runs on a Haltech Elite 1500, which we had already bought for the 2016 car. Compared with MoTeC it was
+  cheaper, with a fast processor, dual CAN, a better user interface, manageable complexity and good online help; its
+  weakness is that it has fewer functions. The engine runs speed-density: the fuel is calculated from manifold pressure,
+  intake air temperature and engine speed, with feedback from a wideband lambda sensor. I tuned it on a braking-type
+  dynamometer.
+</p>
+<figure>
+  <img src="{{ media }}haltech_base_fuel_map.webp" width="1704" height="671" alt="Haltech ESP software showing a base fuel table as a coloured grid of manifold pressure against engine speed, with a 3D surface plot of the same table on the right.">
+  <figcaption>Haltech ESP with a base fuel table, manifold pressure against engine speed. This is a starting map, not the final tune.</figcaption>
+</figure>
+
+<h2>Videos</h2>
+<div class="video-container text-width">
 	<iframe
 		src="https://www.youtube.com/embed/Xer-m29_n-g"
-		title="YouTube video player"
+		title="Official unveiling of DI-MORA P2"
 		frameborder="0"
 		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 		allowfullscreen
 	></iframe>
-	<p class="small" style="margin-top:0.4em; opacity:0.85;">Official Unveiling of the DI - MORA P2</p>
-	<!-- To change the video, replace EMFauA1CU8M with the new YouTube ID. -->
-	<!-- If you prefer privacy-enhanced mode, use: https://www.youtube-nocookie.com/embed/VIDEO_ID -->
+	<p class="small" style="margin-top:0.4em; opacity:0.85;">Official unveiling of DI-MORA P2</p>
 </div>
 <div class="video-container text-width">
 	<iframe
 		src="https://www.youtube.com/embed/vZ0EMY1sksk"
-		title="YouTube video player"
+		title="The story behind the FIRE DEMON"
 		frameborder="0"
 		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 		allowfullscreen
 	></iframe>
-	<p class="small" style="margin-top:0.4em; opacity:0.85;">Story Behind the Fire Deamon</p>
-	<!-- To change the video, replace EMFauA1CU8M with the new YouTube ID. -->
-	<!-- If you prefer privacy-enhanced mode, use: https://www.youtube-nocookie.com/embed/VIDEO_ID -->
+	<p class="small" style="margin-top:0.4em; opacity:0.85;">The story behind the FIRE DEMON</p>
+</div>
+<div class="video-container text-width">
+	<iframe
+		src="https://www.youtube.com/embed/Cff5yLU00vE"
+		title="Team SHARK Racing at FSUK 2018"
+		frameborder="0"
+		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+		allowfullscreen
+	></iframe>
+	<p class="small" style="margin-top:0.4em; opacity:0.85;">Team SHARK Racing at FSUK 2018</p>
 </div>
 
+<h2>Silverstone, July 2018</h2>
+<div class="gallery-grid">
+  <a href="{{ media }}sil_dynamic_area.webp"><img src="{{ media }}sil_dynamic_area_t.webp" width="539" height="720" alt="Car 44 with a driver aboard in the Silverstone dynamic area, showing the shark livery and the scrutineering sticker on the nose"></a>
+  <a href="{{ media }}sil_sticker_nose.webp"><img src="{{ media }}sil_sticker_nose_t.webp" width="720" height="539" alt="The FSUK 2018 scrutineering roundel on the nose of car 44"></a>
+  <a href="{{ media }}sil_queue.webp"><img src="{{ media }}sil_queue_t.webp" width="720" height="477" alt="Car 44 queued at the track with marshals and team members around it"></a>
+  <a href="{{ media }}sil_test_pad.webp"><img src="{{ media }}sil_test_pad_t.webp" width="720" height="539" alt="Car 44 running between the cones on the Silverstone test pad"></a>
+  <a href="{{ media }}sil_paddock_push.webp"><img src="{{ media }}sil_paddock_push_t.webp" width="720" height="539" alt="A team member pushing car 44, with the driver in, along the paddock apron"></a>
+  <a href="{{ media }}sil_garage_7c.webp"><img src="{{ media }}sil_garage_7c_t.webp" width="720" height="540" alt="Car 44 parked outside pit garage 7C with a driver seated"></a>
+</div>
 
-<p>Undergraduates from all over the world take part in this competition. Last year, more than 4,000 students from over 32 countries participated in this competition.</p>
-
-<p><a href="https://www.facebook.com/media/set/?set=a.1800918526641235&type=3" target="_blank" rel="noreferrer noopener">Link to the album</a></p>
-
-<p>DI -MORA P2 is the second Formula student car developed by a Sri Lankan team. I was the Cheif Electrical and Systems Engineer of the 2017-18 team.  I designed</p>
-
-<p> and manufactured The Electronic Throttle, the custom Solenoid for Pedal Shift, The Data Acquisition System and the Custom Dash board. Further I designed the Wire harness of the car and did the ECU setup and tuning. </p>
+<h2>Building it, and the unveiling</h2>
+<div class="gallery-grid">
+  <a href="{{ media }}build_bare_spaceframe.webp"><img src="{{ media }}build_bare_spaceframe_t.webp" width="720" height="405" alt="A bare, unpainted tubular space frame in the workshop, June 2017"></a>
+  <a href="{{ media }}build_seat_fit.webp"><img src="{{ media }}build_seat_fit_t.webp" width="540" height="720" alt="A team member sitting in the bare chassis for a seat fitting, October 2017"></a>
+  <a href="{{ media }}unveil_click_1.webp"><img src="{{ media }}unveil_click_1.webp" width="720" height="479" alt="The car at the unveiling, with a team member leaning into the cockpit. Photo: CLiCK"></a>
+  <a href="{{ media }}unveil_click_2.webp"><img src="{{ media }}unveil_click_2.webp" width="720" height="479" alt="A helmeted driver in the car at the unveiling, beside the University of Moratuwa lettering. Photo: CLiCK"></a>
+</div>
+<p class="small">The two unveiling photos are by CLiCK. <a href="https://www.facebook.com/media/set/?set=a.1800918526641235&amp;type=3" target="_blank" rel="noreferrer noopener">The full album is on Facebook.</a></p>
 
 <h2>Gallery</h2>
 <div class="masonry-gallery text-width">
@@ -96,18 +335,16 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
 	</a>
 </div>
 
-<figure class="wp-block-image aligncenter"><img src="/assets/media/2019/06/30073565_2519332271625402_1187623596880674623_o-1.jpg" alt="" class="wp-image-337" /></figure>
+<figure>
+  <img src="/assets/media/2019/06/30073565_2519332271625402_1187623596880674623_o-1.jpg" width="1860" height="1240" alt="Team SHARK Racing 2017–18 group photo indoors, team members in black team shirts.">
+  <figcaption>Team SHARK Racing, 2017–18.</figcaption>
+</figure>
 
-<div class="video-container text-width">
-	<iframe
-		src="https://www.youtube.com/embed/Cff5yLU00vE"
-		title="YouTube video player"
-		frameborder="0"
-		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-		allowfullscreen
-	></iframe>
-	<p class="small" style="margin-top:0.4em; opacity:0.85;">Team shark at the FDUK 2018</p>
-	<!-- To change the video, replace EMFauA1CU8M with the new YouTube ID. -->
-	<!-- If you prefer privacy-enhanced mode, use: https://www.youtube-nocookie.com/embed/VIDEO_ID -->
-</div>
-
+<h2>Files and code</h2>
+<ul>
+  <li><a href="{{ repo }}/tree/main/cad" target="_blank" rel="noopener">cad/</a>: the car mesh shown above and the subsystem meshes, recovered from the January 2018 SolidWorks assembly</li>
+  <li><a href="{{ repo }}/tree/main/hardware/etc-bspd" target="_blank" rel="noopener">hardware/etc-bspd/</a>: the ETC and BSPD board (Altium original and KiCad conversion)</li>
+  <li><a href="{{ repo }}/tree/main/daq" target="_blank" rel="noopener">daq/</a>: data-acquisition code, starting with the tyre-temperature camera</li>
+  <li><a href="{{ repo }}/tree/main/docs/solenoid" target="_blank" rel="noopener">docs/solenoid/</a>: the solenoid calculations and design notes</li>
+  <li><a href="{{ repo }}" target="_blank" rel="noopener">di-mora-p2</a>: the whole repository</li>
+</ul>

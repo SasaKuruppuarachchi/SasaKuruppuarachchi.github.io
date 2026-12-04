@@ -1,41 +1,200 @@
 ---
 layout: post
-title: "DI - MORA P2 - Electronic Throttle Control"
+title: "DI-MORA P2: Electronic Throttle Control and BSPD"
 date: 2018-05-17 13:05:43
 categories: ["Projects: Electronic", "TeamSHARK"]
-tags: ["Department of Mechanical Engineering", "Electronic Throttle", "ETC", "Team Shark Racing", "University of Moratuwa"]
+tags: ["Electronic Throttle", "ETC", "BSPD", "Teensy", "Altium", "KiCad", "Formula Student", "Team Shark Racing", "Department of Mechanical Engineering", "University of Moratuwa"]
 original_url: "https://sasakuruppu.wordpress.com/?p=308"
 cover: "/assets/media/2019/06/picture15.png"
-abstract: "Clutch less shifting electronic throttle requires to provide fine throttle cuts and blips. After considering a custom throttle body design decision was made to purchase Bosch DVE5 electronic throttle body for improved redundancy and as it adheres with ETC rules."
+abstract: "Clutchless shifting needs an electronic throttle that can make fine cuts and blips. For DI-MORA P2 I designed the controller around a Bosch DV-E5 throttle body and a Teensy 3.2, with a hard-wired, non-programmable Brake System Plausibility Device on the same board."
 status: Finished
 visibility: Published
 thumb: "/assets/thumbs/di-mora-p2-electronic-throttle-control.webp"
 ---
-<div class="wp-block-image"><figure ><img src="/assets/media/2019/06/picture15.png" alt="" class="wp-image-309" /></figure></div>
+{%- assign media = "/assets/media/2018/05/etc-bspd/" -%}
+{%- assign repo = "https://github.com/SasaKuruppuarachchi/di-mora-p2" -%}
+<style>
+  .p2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1.6em 0; }
+  .p2-grid figure { margin: 0; }
+  .p2-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 1.2em 0 0; }
+</style>
 
-<figure class="wp-block-embed-facebook aligncenter wp-block-embed is-type-rich">[facebook url="https://www.facebook.com/TeamSHARKRacing/videos/1837084803014039/" /]</figure>
+<figure>
+  <img src="/assets/media/2019/06/picture15.png" width="1484" height="1054" alt="ETC layout: the pedal box with its Bosch pedal sensor and the brake sensor feed a control unit containing the Teensy 3.2 and the BSPD, with Shutdown and Advanced Shutdown outputs; a motor controller drives the Bosch DV-E5 40 mm throttle body, and the unit links to the main board and the ECU.">
+  <figcaption>The ETC layout.</figcaption>
+</figure>
+<p class="p2-links">
+  <a class="btn btn--primary" href="{{ repo }}/tree/main/hardware/etc-bspd" target="_blank" rel="noopener">ETC + BSPD hardware on GitHub</a>
+  <a class="btn btn--plain" href="{% post_url 2018-06-26-di-mora-p2-formula-student-class-1-car-by-team-shark-racing %}">The whole car</a>
+</p>
 
-<p>Clutch less shifting electronic throttle requires to provide fine throttle cuts and blips. After considering a custom throttle body design decision was made to purchase Bosch DVE5 electronic throttle body for improved redundancy and as it adheres with ETC rules. The controller and BSPD was then designed completely.</p>
+<p>
+  Clutchless shifting needs an electronic throttle that can make fine throttle cuts and blips. I considered designing a
+  custom throttle body, but we decided to buy a Bosch DV-E5 electronic throttle body instead: a purchased unit complies
+  with the rules easily and has better redundancy built in. I then designed the controller and the BSPD.
+</p>
+<p>
+  Our 2016 and 2017 cars had cable-operated throttles; the electronic throttle was one of the developments proposed for
+  2018. With it we aimed to have:
+</p>
+<ul>
+  <li>custom throttle response curves for each driver and for the weather, for example a softer pedal in the wet</li>
+  <li>clutchless shifting, with throttle blips and cuts (see the <a href="{% post_url 2018-03-23-di-mora-p2-custom-solenoid-for-pedal-shift-transmission %}">solenoid post</a>)</li>
+  <li>a basis for launch control and traction control on later cars</li>
+</ul>
 
-<p>In
-2016 and 2017 cars the throttle was cable actuated. But as a development in
-2018 implementation of ETC was proposed. Through ETC we aim to achieve,</p>
+<ul class="facts">
+  <li class="fact"><p class="fact__k">Controller</p><p class="fact__v">Teensy 3.2</p><p class="fact__s">throttle loop, plausibility checks, CAN</p></li>
+  <li class="fact"><p class="fact__k">BSPD</p><p class="fact__v">0 lines of code</p><p class="fact__s">four comparators, three 74LS logic chips</p></li>
+  <li class="fact"><p class="fact__k">Board</p><p class="fact__v">129 × 88 mm</p><p class="fact__s">two layers, ETC and BSPD on one PCB</p></li>
+</ul>
 
-<ul><li>Custom throttle response curves to suite for each
-drivers and for weather conditions.</li><li>To have clutch-less shifting </li><li>Facilitate Launch control and traction control in
-future iterations</li></ul>
+<h2>Starting from the rules</h2>
+<p>
+  Electronic throttles are tightly regulated in Formula Student, so the design started with the Notice of Intent we sent
+  to FSUK rather than with a schematic. It describes three parts:
+</p>
+<ol>
+  <li><strong>A custom pedal box</strong> with two accelerator pedal position sensors (APPS) and a brake sensor (BSE).</li>
+  <li><strong>A Bosch DV-E5 40 mm throttle body</strong>, which has its own two throttle position sensors (TPS).</li>
+  <li><strong>The control unit</strong>, with:
+    <ul>
+      <li>a Teensy 3.2 that runs the ETC plausibility checks, drives the throttle through a motor controller, and talks to
+        the ECU and the main board over CAN;</li>
+      <li>a non-programmable, analogue Brake System Plausibility Device (BSPD) that compares the brake and throttle
+        signals;</li>
+      <li><strong>Shutdown</strong>: if either the micro-controller or the BSPD finds an implausibility, the throttle
+        returns to idle;</li>
+      <li><strong>Advanced Shutdown</strong>: triggered by the BSPD, it cuts the throttle and, through a signal to the
+        ECU, the fuel pump for 1 s.</li>
+    </ul>
+  </li>
+</ol>
+<p class="small">Rules CV1.6.8 (ETC plausibility) and CV1.6.13 (BSPD), as cited in our 2018 Notice of Intent.</p>
 
-<p>Basic
-plausibility checks are performed through a teensy micro controller. As per
-rules implementation of this device is highly regulated. The system must have a
-BSPD, a non-programmable Break System Plausibility Device that acts as a
-fail-safe at a instance where the MCU failure. The redundant system must have
-two functions, Shut down and Advanced Shutdown.</p>
+<h2>The ETC controller</h2>
+<p>
+  The Teensy reads both pedal sensors, the brake sensor and both throttle position sensors. The pedal sets the target,
+  the TPS tracks give the feedback, and the output is a PWM signal to the H-bridge that drives the throttle motor. It also
+  checks that the two pedal sensors agree, that the two TPS tracks agree, and that no sensor is out of range. On a fault it
+  raises <code>SHUTDOWN</code>.
+</p>
+<ul>
+  <li><strong>Motor driver:</strong> an L298N with both bridges in parallel, and eight 1N5820 Schottky diodes clamping the
+    motor's inductive kick. The DV-E5's return spring holds the plate at a "limp-home" opening, so the motor has to be
+    driven both ways.</li>
+  <li><strong>CAN:</strong> an MCP2551 transceiver. The unit is a node on the auxiliary bus, CAN 1.</li>
+  <li><strong>Power:</strong> 12 V arrives with the CAN harness and goes through an LC filter. An LT1084-5 makes 5 V, and
+    every sensor runs from the Teensy's 3.3 V so its signal stays inside the ADC's range.</li>
+</ul>
+<figure>
+  <img src="{{ media }}kicad_etc_main_schematic.webp" width="2339" height="1654" alt="Schematic sheet titled ETC main Board: the Teensy 3.2 in the centre; the L298N H-bridge with eight clamp diodes and the throttle-body connector on the right; APPS and BSE connectors top right; the LT1084-5 regulator, MCP2551 CAN transceiver and the LC input filter along the bottom; the Shutdown connector with diodes D9 and D10 top left.">
+  <figcaption>The ETC main sheet (KiCad conversion of the January 2018 Altium schematic; click to zoom).</figcaption>
+</figure>
 
-<h2> </h2>
+<h2>The BSPD</h2>
+<p>
+  The rules require the BSPD to be completely non-programmable, so it uses no part of the Teensy: just µA741 op-amps used
+  as comparators and 74LS logic, on its own section of the board. It uses the same sensor signals as the Teensy:
+</p>
+<ol>
+  <li><strong>Thresholds.</strong> Three trim-pots set the hard-braking threshold (BSEREF) and two throttle-open thresholds
+    (TPSREF1 and TPSREF2).</li>
+  <li><strong>Hard braking.</strong> The brake signal is halved by a divider and compared with BSEREF.</li>
+  <li><strong>Persistence.</strong> That comparator's output charges an 11 µF capacitor through 100 kΩ, a time constant of
+    about 1.1 s, and a second comparator checks the capacitor voltage against the threshold. A short overlap of brake and
+    throttle, such as a heel-and-toe blip, does not trip it. A Schottky diode empties the capacitor as soon as the brake is
+    released.</li>
+  <li><strong>Throttle open.</strong> The DV-E5's two TPS tracks have opposite slopes, so one comparator checks TPS1 above
+    its threshold and another TPS2 below its own. A 74LS32 ORs them, so either track alone can report "throttle open"
+    if the other fails.</li>
+  <li><strong>Plausibility.</strong> A 74LS08 ANDs "hard braking, persisting" with "throttle open".</li>
+  <li><strong>Latch.</strong> The result clocks a 74LS74 D flip-flop that latches <code>ADVSHUTDOWN</code>. Its preset and
+    clear are tied high, so once it trips only removing power resets it.</li>
+</ol>
+<figure>
+  <img src="{{ media }}kicad_bspd_schematic.webp" width="2339" height="1654" alt="Schematic sheet titled BSPD: four uA741 comparators on the left and top, an RC delay with a Schottky diode between the first two, three 10 kilo-ohm trimmers top right for the thresholds, and a 74LS32 OR gate and 74LS08 AND gate feeding a 74LS74 flip-flop whose output is ADVSHUTDOWN.">
+  <figcaption>The BSPD sheet, revision 0.1, dated 17 January 2018 (KiCad conversion; click to zoom).</figcaption>
+</figure>
+<div class="two-up">
+  <figure><img src="/assets/media/2019/06/picture16.png" width="739" height="494" alt="The ETC main board schematic as drawn in Altium Designer in 2018."><figcaption>ETC main sheet in Altium, 2018</figcaption></figure>
+  <figure><img src="/assets/media/2019/06/picture17.png" width="738" height="493" alt="The BSPD schematic as drawn in Altium Designer in 2018."><figcaption>BSPD sheet in Altium, 2018</figcaption></figure>
+</div>
+<p>
+  The BSPD went through several versions. The first sketch dates from September 2017; in December it used LTC6255
+  rail-to-rail op-amps and a single-gate flip-flop, checking one TPS; in early January it gained the second TPS track; and
+  on 9 January 2018 I redrew it in through-hole DIP parts.
+</p>
 
-<div class="tiled-gallery__gallery"><div class="tiled-gallery__row"><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="431" data-id="311" data-link="https://sasakuruppu.wordpress.com/picture18-1/" data-url="/assets/media/2019/06/picture18-1.png" data-width="506" src="/assets/media/2019/06/picture18-1.png" /></figure></div><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="368" data-id="312" data-link="https://sasakuruppu.wordpress.com/picture19/" data-url="/assets/media/2019/06/picture19.jpg" data-width="654" src="/assets/media/2019/06/picture19.jpg" /></figure><figure class="tiled-gallery__item"><img alt="" data-height="368" data-id="313" data-link="https://sasakuruppu.wordpress.com/picture20/" data-url="/assets/media/2019/06/picture20.jpg" data-width="654" src="/assets/media/2019/06/picture20.jpg" /></figure></div></div></div>
+<h2>Testing and the boards</h2>
+<p>
+  Before laying out a PCB, I built the BSPD on a breadboard and tested it with an oscilloscope.
+</p>
+<div class="two-up">
+  <figure><img src="/assets/media/2019/06/picture19.jpg" width="654" height="368" alt="The BSPD built on a breadboard, with oscilloscope probes and many jumper wires."><figcaption>The BSPD on a breadboard</figcaption></figure>
+  <figure><img src="/assets/media/2019/06/picture20.jpg" width="654" height="368" alt="A Tektronix oscilloscope screen showing square-wave traces from the BSPD test."><figcaption>The scope test</figcaption></figure>
+</div>
+<p>
+  The ETC and the BSPD share one two-layer board, 129 × 88 mm, with the Teensy on the top half and the BSPD in its own
+  area at the bottom. To be clear about what survived: the Altium project I recovered is the version last saved on
+  <strong>11 January 2018</strong>. Its schematic is complete and every part is placed, but the PCB is
+  <strong>not routed</strong> (153 open connections, no tracks). The routed layout exists only as the screenshot below,
+  from my progress review, where it was marked "tested and ready to manufacture".
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}kicad_pcb_3d_top.webp" width="1568" height="1064" alt="KiCad 3D render of the bare, unrouted board: footprints placed, with the Teensy area at the top and a section labelled BSPD at the bottom."><figcaption>The recovered January 2018 revision: placed, not routed (KiCad 3D render)</figcaption></figure>
+  <figure><img src="/assets/media/2019/06/picture18-1.png" width="506" height="431" alt="Screenshot of the routed two-layer PCB layout named TSR_ETCcontrol, with red and blue tracks, the Teensy footprint top left and the BSPD section at the bottom."><figcaption>The routed layout, from the 2018 progress review</figcaption></figure>
+</div>
+<p>
+  The board we had made, <strong>TSR_ETCcontrol</strong>, photographed in April 2018, is a later revision again. The
+  Teensy and the BSPD's trim-pots, op-amps and logic are all there, but the L298N section is gone, and new headers
+  labelled <code>IBT2in</code>, <code>IBT2out</code>, <code>DVE5out</code>, <code>BSPDin</code> and
+  <code>BSPDout</code> appear. That suggests the throttle motor driver moved to an external IBT-2 module. No design files
+  for that revision survived.
+</p>
+<figure>
+  <img src="{{ media }}etc_bspd_board_built.webp" width="1600" height="1200" alt="The manufactured green TSR_ETCcontrol PCB: the Teensy 3.2 at the top, and at the bottom the BSPD with three blue trim-pots, four 8-pin op-amps and three 14-pin logic chips.">
+  <figcaption>The built ETC + BSPD board, April 2018. The BSPD is the lower half.</figcaption>
+</figure>
 
-<div class="tiled-gallery__gallery"><div class="tiled-gallery__row"><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="494" data-id="314" data-link="https://sasakuruppu.wordpress.com/picture16/" data-url="/assets/media/2019/06/picture16.png" data-width="739" src="/assets/media/2019/06/picture16.png" /></figure></div><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="493" data-id="315" data-link="https://sasakuruppu.wordpress.com/picture17/" data-url="/assets/media/2019/06/picture17.png" data-width="738" src="/assets/media/2019/06/picture17.png" /></figure></div></div></div>
+<h2>Looking back</h2>
+<p>
+  Reading the recovered January schematic again in 2026, I found several things I would change. Some may have been fixed
+  on the board we built, but there are no files to check:
+</p>
+<ul>
+  <li><strong>The µA741 is the wrong part for a 5 V comparator.</strong> Its output never gets close to the rails, so its
+    "low" may not reach a 74LS logic low. The December version's rail-to-rail op-amps were better, and LM393/LM339
+    comparators would have been better still.</li>
+  <li><strong>The latch.</strong> D and CLK of the flip-flop are tied together, which is a race, and there is no power-on
+    reset, so it can start in either state.</li>
+  <li><strong>The timing.</strong> Only the brake path is delayed; the delay should be on the combined brake-and-throttle
+    condition, with its own reference.</li>
+  <li><strong>Fail-safe defaults.</strong> The H-bridge enable is pulled up, so it is enabled while the Teensy is in reset.
+    A pull-down would let the DV-E5's spring take the plate to limp-home.</li>
+  <li><strong>CAN pins.</strong> The MCP2551 is wired to the Teensy's UART pins rather than its CAN pins, which carry the
+    H-bridge inputs on this sheet.</li>
+</ul>
+<p>
+  The full list is in the design-review notes in the repository. Please do not build this revision for a car as it is.
+</p>
 
-<p></p>
+<h2>On the car</h2>
+<div class="two-up">
+  <figure><img src="{{ media }}pedal_box.webp" width="1600" height="900" alt="The team's pedal box on a bench: a perforated base plate with the accelerator pedal."><figcaption>The pedal box, designed by the mechanical team. Still: TeamSHARK Racing, <em>The story behind the FIRE DEMON</em>.</figcaption></figure>
+  <figure><img src="{{ media }}chassis_dyno.webp" width="1600" height="900" alt="The car strapped down on a chassis dynamometer in a workshop, with team members around it."><figcaption>On the chassis dynamometer. Still: TeamSHARK Racing, <em>The story behind the FIRE DEMON</em>.</figcaption></figure>
+</div>
+<div class="video-container">
+  <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FTeamSHARKRacing%2Fvideos%2F1837084803014039%2F&amp;show_text=false" title="Team SHARK Racing video on Facebook" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+  <p class="small">Team SHARK Racing on Facebook (<a href="https://www.facebook.com/TeamSHARKRacing/videos/1837084803014039/" target="_blank" rel="noopener">open the video</a>).</p>
+</div>
+
+<h2>Files and code</h2>
+<ul>
+  <li><a href="{{ repo }}/tree/main/hardware/etc-bspd" target="_blank" rel="noopener">hardware/etc-bspd/</a>: the original Altium project (January 2018), a KiCad 9 conversion with a verified netlist, schematic PDF/SVG, PCB renders and the BOM</li>
+  <li><a href="{{ repo }}/tree/main/hardware/etc-bspd/docs" target="_blank" rel="noopener">hardware/etc-bspd/docs/</a>: the circuit description, the reconstructed revision history and the design-review notes</li>
+  <li><a href="{{ repo }}" target="_blank" rel="noopener">di-mora-p2</a>: the repository for the car's electrical system</li>
+</ul>
+<p>
+  The ETC firmware and the files for the routed and built revisions were not in the backups I recovered.
+</p>

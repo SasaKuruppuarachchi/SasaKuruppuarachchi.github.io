@@ -1,40 +1,240 @@
 ---
 layout: post
-title: "DI-MORA P2 - Data Acquisition System"
+title: "DI-MORA P2: Data Acquisition System"
 date: 2018-05-17 12:15:22
 categories: ["Projects: Electronic", "Projects: Other", "TeamSHARK"]
-tags: ["CAN", "DAQ", "Data acquisition System", "Department of Mechanical Engineering", "Sasanka Kuruppuarachchi", "Team Shark Racing", "University of Moratuwa"]
+tags: ["CAN", "DAQ", "Data acquisition System", "Telemetry", "Sensor fusion", "Teensy", "Formula Student", "Team Shark Racing", "Department of Mechanical Engineering", "University of Moratuwa", "Sasanka Kuruppuarachchi"]
 original_url: "https://sasakuruppu.wordpress.com/?p=297"
 cover: "/assets/media/2019/06/picture9.png"
-abstract: "Lack of a custom electrical system and a Data acquisition system in the previous iterations of TSR cars made the designing team lean on results and data to verify their mathematical models and simulation results."
+abstract: "The first data acquisition system on a Team SHARK Racing car: two CAN buses, a Teensy 3.6 main board with GPS, IMU and 900 MHz telemetry, a sensor node on each upright, and a laptop logger that lines the data up with onboard video."
 status: Finished
 visibility: Published
 thumb: "/assets/thumbs/di-mora-p2-data-acquisition-system.webp"
 ---
-<div class="wp-block-image"><figure ><img src="/assets/media/2019/06/picture9.png" alt="" class="wp-image-298" /></figure></div>
+{%- assign media = "/assets/media/2018/05/daq/" -%}
+{%- assign repo = "https://github.com/SasaKuruppuarachchi/di-mora-p2" -%}
+<style>
+  .p2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1.6em 0; }
+  .p2-grid figure { margin: 0; }
+  .p2-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 1.2em 0 0; }
+</style>
 
-<p>Lack of a custom electrical
-system and a Data acquisition system in the previous iterations of TSR cars
-made the designing team lean on results and data to verify their mathematical
-models and simulation results. Not only that but also suspension tuning of the
-car was made very difficult as there was no way to obtain certain important
-dynamic parameters of the vehicle.</p>
+<figure>
+  <img src="/assets/media/2019/06/picture9.png" width="1377" height="1092" alt="High-level layout of the electrical system: the main control board with data logging, GPS and IMU and power management in the centre; CAN 0 to the Haltech ECU; CAN 1 to the dashboard, the gear control unit and the ETC control unit; the battery below and telemetry to a laptop on the right.">
+  <figcaption>The high-level layout: two CAN buses from one main control board.</figcaption>
+</figure>
+<p class="p2-links">
+  <a class="btn btn--primary" href="{{ repo }}/tree/main/daq" target="_blank" rel="noopener">DAQ code on GitHub</a>
+  <a class="btn btn--plain" href="{% post_url 2018-06-26-di-mora-p2-formula-student-class-1-car-by-team-shark-racing %}">The whole car</a>
+</p>
 
-<div class="tiled-gallery__gallery"><div class="tiled-gallery__row"><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="822" data-id="300" data-link="https://sasakuruppu.wordpress.com/picture13/" data-url="/assets/media/2019/06/picture13.png" data-width="641" src="/assets/media/2019/06/picture13.png" /></figure></div><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="555" data-id="301" data-link="https://sasakuruppu.wordpress.com/picture14/" data-url="/assets/media/2019/06/picture14.jpg" data-width="740" src="/assets/media/2019/06/picture14.jpg" /></figure></div></div></div>
+<p>
+  Earlier Team SHARK Racing cars had no custom electrical system and no data acquisition, so the design team had no
+  measured data to check their mathematical models and simulation results against. Suspension tuning was also very
+  difficult, because there was no way to measure some of the most important dynamic parameters of the car.
+</p>
+<p>
+  A data acquisition system senses everything related to the engine, suspension, brakes and chassis, logs it on board, and
+  sends it in real time to a computer in the pits. With it we could measure and tune engine and suspension variables
+  accurately and much faster, and the data would help design the next car and validate our simulations.
+</p>
 
-<p>Data Acquisition
-system does the job of sensing all the data related to Engine, suspension,
-breaks and chassis; Logging them onboard and transmitting them real time to a
-remote computer for further analysis.</p>
+<ul class="facts">
+  <li class="fact"><p class="fact__k">Networks</p><p class="fact__v">2 × CAN</p><p class="fact__s">one for the ECU, one for everything else</p></li>
+  <li class="fact"><p class="fact__k">Wheel nodes</p><p class="fact__v">4</p><p class="fact__s">speed, damper travel, tyre and brake temperature</p></li>
+  <li class="fact"><p class="fact__k">Localisation</p><p class="fact__v">5–8 cm</p><p class="fact__s">GPS, IMU and wheel speeds in a Kalman filter</p></li>
+</ul>
 
-<p>These data will help
-to accurately measure and tune engine and suspension variables. The
-optimization procedure will be much faster and accurate. Further these data
-will help in designing future iterations and will validate simulation results
-to reduce error. </p>
+<h2>Starting from the functions</h2>
+<p>
+  The plan for my part of the project, written up on 30 June 2017, was the DAQ system layout, CAN systems engineering and
+  the basic CAN architecture, tyre behaviour, and choosing the sensors. I started with a long wish-list and sorted it into
+  what the car needs to run, what would really help the engineers, and what was barely attainable in one season:
+</p>
+<ul>
+  <li><strong>Required:</strong> engine management and the semi-automatic gearbox upgrade.</li>
+  <li><strong>Desirable:</strong> suspension and wheel data, onboard logging, GPS and telemetry, the electronic throttle,
+    and CAN connectivity.</li>
+  <li><strong>Barely attainable:</strong> a live telemetry display in the pits, a custom steering wheel, dash and driver
+    interface, and launch and traction control.</li>
+</ul>
+<p>That split decided the order in which the boards were built.</p>
+<figure>
+  <img src="{{ media }}planning_note_2017.webp" width="1600" height="900" alt="Handwritten project-planning note dated 30/06/17 listing Sasanka's tasks: DAQ basic system layout design, CAN systems engineering and CAN basic architecture, tyre behaviour, and peripheral sensor recognition.">
+  <figcaption>Where it started: my tasks on the team's plan, 30 June 2017.</figcaption>
+</figure>
+<div class="two-up">
+  <figure><img src="{{ media }}notebook_functions_sensors.webp" width="1400" height="1183" alt="Notebook page sorting the system's functions into required, desirable and barely attainable columns, with a sensor list underneath."><figcaption>Functions by priority, and the first sensor list</figcaption></figure>
+  <figure><img src="{{ media }}notebook_critical_sensors.webp" width="1200" height="1558" alt="Notebook page listing critical sensors and desirable functionality, such as data logging, telemetry and tyre temperature."><figcaption>Critical sensors against nice-to-haves</figcaption></figure>
+</div>
 
-<p>Firstly the functions of the system were finalized. Then after considering different topologies the decentralized system design was chosen to improve redundancy and simplify the wire harness design. After considering protocols such as Local Interconnect Network (LIN) and CAN (Controller Area Network), MOST (Media Oriented Systems Transport), FlexRay, and Ethernet; for the communication protocol of the system CAN was chosen as it has the highest redundancy, Highest compatibility and it is the most widely used automotive communication protocol with a sufficient bandwidth. There are two separate can networks. One for critical engine management which is paired with ECU and other one for the DAQ and auxiliary electrical systems. The system was designed with different independent nodes with different tasks connected by CAN bus. As an example suspension data such as damper displacement, tyre patch temperature, break temperature and wheel speed are obtained from a node attached to each upright. Further the system has a custom dashboard and a main node with IMU, GPS and data logging functionality. All the other systems are interconnected and communicate through CAN bus.</p>
+<h3>The sensor list</h3>
+<table>
+  <thead><tr><th>Group</th><th>Sensors</th></tr></thead>
+  <tbody>
+    <tr><td>Engine management</td><td>Lambda (λ), throttle position, manifold pressure, crank position (Hall), oil temperature and pressure, coolant temperature, intake air temperature</td></tr>
+    <tr><td>Chassis and suspension</td><td>Wheel speed (Hall or inductive), damper displacement (LVDT), steering position, brake pressure, brake over-travel switch, brake temperature, tyre temperature</td></tr>
+    <tr><td>Vehicle state and links</td><td>IMU, GPS, 900 MHz XTend radio, battery current, fuel flow and level</td></tr>
+    <tr><td>Electronic throttle</td><td>Three throttle position sensors, three pedal position sensors, brake sensor, throttle actuator and the non-programmable BSPD</td></tr>
+  </tbody>
+</table>
+<p class="small">From my 2017 notebook. This is the wish-list, not a record of what was fitted to the 2018 car.</p>
 
-<p>I was able to achieve 5-8 cm accuracy in localization from GPS, IMU and wheel speed sorsor data by using Kalman Sensor fusion.</p>
+<h2>Topology and protocol</h2>
+<p>
+  After comparing topologies I chose a decentralised design to improve redundancy and simplify the wiring harness. For
+  the protocol I considered LIN, CAN, MOST, FlexRay and Ethernet, and chose CAN: it has the best redundancy and
+  compatibility, it is the most widely used automotive protocol, and its bandwidth was enough.
+</p>
+<p>
+  There are two separate CAN networks. <strong>CAN 0</strong> is dedicated to engine management and is paired with the
+  Haltech ECU. <strong>CAN 1</strong> carries the DAQ and the auxiliary systems: the dashboard, the ETC control unit, the
+  gear control unit and the wheel nodes. My notebook put the reason simply: isolate the two buses so non-critical data
+  never propagates to the ECU. Each node has its own task. For example, a node on each upright measures damper
+  displacement, tyre temperature, brake temperature and wheel speed. Every node talks over CAN, and I first ran the
+  end-to-end CAN tests on Arduinos before the real boards existed.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}functional_block_sketch.webp" width="1400" height="987" alt="Hand-drawn functional block diagram: wheel sensors, the steering wheel, the ETC and the ECU connected over CAN to the main board, which links to a transceiver and the pit station."><figcaption>The main functional blocks, sketched in 2017</figcaption></figure>
+  <figure><img src="{{ media }}can_notes.webp" width="1200" height="1714" alt="Handwritten notes on CAN: 2.0A and 2.0B frame formats, bit rates, 120 ohm termination, differential voltage levels, bit stuffing and the frame layout from start-of-frame to end-of-frame."><figcaption>My CAN notes: frame layout, termination, bit stuffing and error types</figcaption></figure>
+</div>
 
-<div class="tiled-gallery__gallery"><div class="tiled-gallery__row"><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="666" data-id="302" data-link="https://sasakuruppu.wordpress.com/31478667_1004577726360978_2498690874078171669_n-1/" data-url="/assets/media/2019/06/31478667_1004577726360978_2498690874078171669_n-1.jpg" data-width="960" src="/assets/media/2019/06/31478667_1004577726360978_2498690874078171669_n-1.jpg" /></figure></div><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="289" data-id="303" data-link="https://sasakuruppu.wordpress.com/picture10/" data-url="/assets/media/2019/06/picture10.jpg" data-width="465" src="/assets/media/2019/06/picture10.jpg" /></figure><figure class="tiled-gallery__item"><img alt="" data-height="296" data-id="304" data-link="https://sasakuruppu.wordpress.com/picture11/" data-url="/assets/media/2019/06/picture11.jpg" data-width="312" src="/assets/media/2019/06/picture11.jpg" /></figure></div></div><div class="tiled-gallery__row"><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="389" data-id="305" data-link="https://sasakuruppu.wordpress.com/picture12/" data-url="/assets/media/2019/06/picture12.jpg" data-width="458" src="/assets/media/2019/06/picture12.jpg" /></figure></div></div></div>
+<h2>The main control board</h2>
+<p>
+  The main control board is the hub of the car. It is built around a <strong>Teensy 3.6</strong> (180 MHz), chosen mainly
+  for its two native CAN controllers: one port connects to the ECU's bus and the other runs the auxiliary network. On the
+  board are a GPS receiver and an absolute-orientation IMU, and a <strong>Digi XTend 900 MHz</strong> radio on a UART
+  sends telemetry to the pits. It was tested with the final components.
+</p>
+<p>
+  The board also handles power. Two ACS713 Hall-effect sensors measure the alternator current and the total circuit
+  current. The 12 V input is LC filtered, an LT3501 dual buck converter makes the 3.3 V and 5 V rails, and LT1084 linear
+  regulators make separate clean rails for the analogue sensors. The plan was to use the current measurements for
+  "intelligent" power management that cuts the alternator load when the engine needs all its power.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}mainboard_sketch.webp" width="1400" height="978" alt="Hand-drawn layout of the main board: the micro-controller in the centre, GPS and IMU on the right, two CAN ports, telemetry, a power section and a note to isolate the two CAN buses."><figcaption>The main board concept</figcaption></figure>
+  <figure><img src="/assets/media/2019/06/picture13.png" width="641" height="822" alt="Schematic of the main control board: the Teensy 3.6 with the XTend radio, the IMU and GPS breakouts and a dual CAN transceiver with CAN0 and CAN1 headers."><figcaption>Main board schematic: Teensy 3.6, XTend radio, IMU, GPS, dual CAN</figcaption></figure>
+</div>
+<figure>
+  <img src="{{ media }}mainboard_power_schematic.webp" width="1263" height="833" alt="Power schematic of the main board: two ACS713 current sensors, an LC-filtered 12 V rail and ECU output, an LT3501 dual buck converter for 3.3 V and 5 V, and LT1084 regulators for the analogue rails.">
+  <figcaption>Main board power, September 2017: current sensing, buck converters and clean analogue rails.</figcaption>
+</figure>
+<p>
+  With the GPS, the IMU and the wheel-speed sensors on one network, I was able to reach 5–8 cm accuracy in localisation by
+  fusing them in a Kalman filter.
+</p>
+
+<h2>The wheel nodes</h2>
+<p>
+  Each upright carries its own small board: a <strong>Teensy 3.2</strong> with an MCP2551 CAN transceiver, an LT1084-5
+  regulator and an LC-filtered 12 V input, with a 7-pin sensor header. Its sensors are:
+</p>
+<ul>
+  <li>a Cherry GS101201 Hall-effect wheel-speed sensor</li>
+  <li>a suspension position sensor on the damper</li>
+  <li>an AMG8833 Grid-EYE, an 8 × 8 infrared array read at 10 Hz, looking at the tyre</li>
+  <li>a TI TMP007 infrared thermopile looking at the brake disc</li>
+</ul>
+<p>
+  Together they show wheel slip, roll and dive, and brake fade, and they give us what we need to tune the suspension and
+  the brake bias. The board sits in a 3D-printed waterproof enclosure on the upright, and was tested and ready to
+  manufacture.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}wheel_board_schematic.webp" width="884" height="584" alt="Schematic of the wheel sensor board: a Teensy 3.2, an MCP2551 CAN transceiver, an LT1084-5 regulator, an input filter and the sensor header."><figcaption>Wheel sensor board schematic, November 2017</figcaption></figure>
+  <figure><img src="/assets/media/2019/06/picture10.jpg" width="465" height="289" alt="PCB layout of TSR_V3_WheelBoard: a red two-layer board with the Teensy footprint, sensor inputs along the top and a CAN connector."><figcaption>The wheel board layout</figcaption></figure>
+</div>
+<div class="p2-grid">
+  <figure><img src="/assets/media/2019/06/31478667_1004577726360978_2498690874078171669_n-1.jpg" width="960" height="666" alt="Prototype sensor hub: a green board with a TMP007 infrared sensor breakout on a bracket and a regulator, on the workshop bench."><figcaption>The sensor hub prototype with the TMP007</figcaption></figure>
+  <figure><img src="/assets/media/2019/06/picture11.jpg" width="312" height="296" alt="Render of the 3D-printed enclosure with the wheel board inside."><figcaption>The waterproof enclosure</figcaption></figure>
+  <figure><img src="/assets/media/2019/06/picture12.jpg" width="458" height="389" alt="Render of the enclosure mounted on the upright inside the wheel rim."><figcaption>Mounted on the upright</figcaption></figure>
+</div>
+
+<h3>Tyre temperature from 64 pixels</h3>
+<p>
+  Sixty-four pixels is not much of a tyre temperature profile, so I up-sampled the Grid-EYE image with bicubic
+  interpolation (and a moving-average filter) in a Processing viewer, after comparing it with nearest-neighbour and
+  bilinear interpolation. The smooth image makes the hot spots across the tread easy to see. The prototype also drove a
+  small OLED with the average temperature.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}grideye_raw.webp" width="469" height="387" alt="The raw 8 by 8 Grid-EYE image as coloured squares with temperatures, and the average temperature, 28 °C, on the right."><figcaption>The raw 8 × 8 image</figcaption></figure>
+  <figure><img src="{{ media }}grideye_bicubic.webp" width="373" height="391" alt="The same thermal image after bicubic up-sampling: a smooth blue and green temperature field."><figcaption>After bicubic up-sampling</figcaption></figure>
+</div>
+
+<h2>The logger</h2>
+<p>
+  On the laptop, a small C# logger, the "TSR MINI DAQ Logger", plots any channel against time: RPM, coolant temperature,
+  oil pressure, the rear wheels, electrical current, lambda and speed. It plays the onboard video next to the plot, in
+  sync, so you can see exactly what the car was doing at each point on the graph.
+</p>
+<figure>
+  <img src="/assets/media/2019/06/picture14.jpg" width="740" height="555" alt="Screenshot of the TSR MINI DAQ Logger: an onboard video frame on the left, a list of channel checkboxes and a time plot of several channels on the right.">
+  <figcaption>The logger with video and data side by side. The window behind it says "VTOL UAV" because I reused the interface from another project.</figcaption>
+</figure>
+
+<h2>On the car</h2>
+<div class="two-up">
+  <figure><img src="{{ media }}front_suspension_silverstone.webp" width="1600" height="1197" alt="Car 44 at Silverstone from the front, with a driver aboard, showing the front pushrod suspension and wheels."><figcaption>The front suspension at Silverstone, July 2018</figcaption></figure>
+  <figure><img src="{{ media }}team_at_laptops.webp" width="1600" height="900" alt="Two team members working at laptops in the workshop."><figcaption>Design and software work. Still: TeamSHARK Racing, <em>The story behind the FIRE DEMON</em>.</figcaption></figure>
+</div>
+
+<h2>2026 reconstruction</h2>
+<p>
+  Most of the DAQ's design files did not survive: the PCBs, the firmware and the C# logger are gone, and what is left is
+  the report, the slides and my notebook. In 2026 I rebuilt the system from those, as a documented reconstruction rather
+  than a copy of the original. Every design decision in it is marked either as taken from a 2018 source (file and page)
+  or as a 2026 assumption, and the drawing errors I found in the 2018 figures (the GPS sharing the radio's serial port,
+  the wheel board's CAN wired to the UART pins, a 1 kΩ resistor where the CAN termination should be 120 Ω) are fixed and
+  listed.
+</p>
+<ul>
+  <li><strong>Hardware:</strong> KiCad 9 schematics for the main control board (Teensy 3.6, two CAN transceivers, XTend
+    radio, GPS, IMU), the wheel sensor board (Teensy 3.2, Hall wheel speed, damper position, AMG8833 tyre camera,
+    brake-disc IR) and the power management board (LT3501 buck, two ACS713 current sensors). All three pass KiCad's
+    electrical rules check; the PCB layouts are not done yet.</li>
+  <li><strong>Firmware:</strong> PlatformIO projects for the main board and the wheel node, built by CI, with the CAN1
+    messages defined in a DBC file and the C code generated from it.</li>
+  <li><strong>Software:</strong> a Python ground station (telemetry receiver, live dashboard, SD log converter) and the
+    GPS + IMU + wheel-speed EKF, with the same filter in the firmware.</li>
+</ul>
+<figure>
+  <img src="{{ media }}recon_wheel_board_sch.webp" width="1800" height="1273" loading="lazy" alt="KiCad schematic of the reconstructed wheel sensor board, in blocks: 12 V protection and LC filter with a 5 V regulator, an MCP2562 CAN transceiver, the Teensy 3.2, a Schmitt-trigger input for the Hall wheel-speed sensor, a filtered damper potentiometer input, and I2C headers for the AMG8833 tyre camera and the brake-disc IR sensor.">
+  <figcaption>The reconstructed wheel sensor board, one per upright (2026, from the 2018 report's figure 19).</figcaption>
+</figure>
+<figure>
+  <img src="{{ media }}recon_main_board_sch.webp" width="1800" height="1273" loading="lazy" alt="KiCad schematic of the reconstructed main control board: a Teensy 3.6 with two SN65HVD230 CAN transceivers for CAN0 and CAN1, headers for the XTend 900 MHz radio, the GPS and the IMU, and the 12 V input protection.">
+  <figcaption>The reconstructed main control board (2026, from the 2018 report's figure 17).</figcaption>
+</figure>
+<figure>
+  <img src="{{ media }}recon_ekf_sim.webp" width="1300" height="1300" loading="lazy" alt="Six plots from a simulated lap: the track map with GPS fixes and the EKF path, position error over time with GPS errors scattered around 1 to 2 m and the EKF error mostly below 0.5 m, speed, yaw error, and the gyro and accelerometer bias estimates converging to their simulated values.">
+  <figcaption>The reconstructed EKF on a simulated lap with noisy GPS. This is synthetic data that checks the code, not a
+    measurement of the car.</figcaption>
+</figure>
+<p>
+  The reconstruction has not run on hardware yet. Everything is in
+  <a href="https://github.com/SasaKuruppuarachchi/di-mora-p2/tree/main/daq">di-mora-p2/daq</a>, together with the
+  original 2018 tyre-temperature code.
+</p>
+
+<h2>What I learned</h2>
+<ul>
+  <li>Sorting the functions into required, desirable and barely attainable was the most useful hour of the project. It
+    told us what to build first when time ran short.</li>
+  <li>Splitting the network in two meant that nothing on the auxiliary side could disturb the ECU, so new nodes could be
+    added and tested without risking the engine.</li>
+  <li>A cheap 8 × 8 thermal array becomes useful once it is interpolated, but the interpolation shows the shape of the
+    temperature field, not more detail than the sensor measured.</li>
+</ul>
+
+<h2>Files and code</h2>
+<ul>
+  <li><a href="{{ repo }}/tree/main/daq" target="_blank" rel="noopener">daq/</a>: the Grid-EYE tyre-temperature firmware and the Processing viewer with the bicubic interpolation</li>
+  <li><a href="{{ repo }}/tree/main/docs" target="_blank" rel="noopener">docs/</a>: the system architecture and notes</li>
+  <li><a href="{{ repo }}" target="_blank" rel="noopener">di-mora-p2</a>: the repository for the car's electrical system</li>
+</ul>
+<p>
+  The design files of the main board and the wheel boards, the node firmware and the logger were not in the backups I
+  recovered; the schematics above survive only as images in my 2018 report.
+</p>
