@@ -53,10 +53,11 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
 <figure>
   <model-viewer class="p2-viewer" src="{{ media }}p2_car.glb" poster="{{ media }}p2_car_poster.webp" camera-controls touch-action="pan-y" camera-orbit="-40deg 70deg 3.9m" camera-target="0.416m 0.95m 1.945m" field-of-view="30deg" shadow-intensity="1" environment-image="neutral" interaction-prompt="auto" loading="lazy" reveal="auto" alt="3D model of DI-MORA P2 without its body: the red tubular space frame, the seat, the steering wheel and dash at the front, the pedal box, and the MT-07 engine, drivetrain and solenoid gear actuator at the rear."></model-viewer>
   <figcaption>
-    Drag to rotate, scroll or pinch to zoom. The model is the team's January 2018 SolidWorks assembly, recovered in 2026
-    from the display meshes SolidWorks caches inside each part: an approximation, not exact geometry. Fasteners, the E-stop
-    and a few small parts are missing, the colours are approximate, and the body panels are not part of the assembly.
-    (<a href="{{ media }}p2_car.glb">Download the GLB</a>, 1.2 MB.)
+    Drag to rotate, scroll or pinch to zoom. The model is the team's January 2018 SolidWorks assembly, recovered in 2026:
+    imported into Onshape, exported as STEP, converted with SolidCraft and simplified for the web. Fasteners and the E-stop
+    did not survive in the archive, the seat and solenoid housings are recoloured grey, and the body panels were never
+    part of this assembly. The full-resolution STEP is in the repo.
+    (<a href="{{ media }}p2_car.glb">Download the GLB</a>, 1.8 MB, Draco-compressed.)
   </figcaption>
 </figure>
 
@@ -342,7 +343,7 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
 
 <h2>Files and code</h2>
 <ul>
-  <li><a href="{{ repo }}/tree/main/cad" target="_blank" rel="noopener">cad/</a>: the car mesh shown above and the subsystem meshes, recovered from the January 2018 SolidWorks assembly</li>
+  <li><a href="{{ repo }}/tree/main/cad" target="_blank" rel="noopener">cad/</a>: the car as STEP (exact geometry) and GLB, plus the subsystem meshes, recovered from the January 2018 SolidWorks assembly</li>
   <li><a href="{{ repo }}/tree/main/hardware/etc-bspd" target="_blank" rel="noopener">hardware/etc-bspd/</a>: the ETC and BSPD board (Altium original and KiCad conversion)</li>
   <li><a href="{{ repo }}/tree/main/daq" target="_blank" rel="noopener">daq/</a>: data-acquisition code, starting with the tyre-temperature camera</li>
   <li><a href="{{ repo }}/tree/main/docs/solenoid" target="_blank" rel="noopener">docs/solenoid/</a>: the solenoid calculations and design notes</li>
