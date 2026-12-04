@@ -1,95 +1,162 @@
 ---
 layout: post
-title: "Solar Water Heating System Using Fresnel Lens with 6-DOF Tracking [Patent 10-2023-0027486]"
+title: "6-DOF Sun Tracking with a Low-Cost Sensor: a Fresnel-Lens Solar Water Heater [Patent 10-2023-0027486]"
 date: 2023-08-30 12:00:00
 categories: ["Projects: Robotic", "ARRF"]
-tags: ["Solar", "Renewable Energy", "Fresnel Lens", "6-DOF Robot", "Robotic Arm", "Embedded Systems", "Control Systems"]
+tags: ["Solar", "Renewable Energy", "Fresnel Lens", "6-DOF Robot", "Robotic Arm", "Sun Sensor", "Embedded Systems", "Control Systems", "Construction Robotics"]
 status: Finished
 visibility: Published
 cover: "/assets/media/2023/08/xarm_cover.gif"
-abstract: "This project demonstrates an integrated solar water-heating prototype that combines a PMMA Fresnel lens with a 6-DOF robotic manipulator for precise solar tracking. The system uses the Solar Position Algorithm (SPA) for coarse alignment and a novel low-cost sun-angle sensor for fine adjustments."
+abstract: "A 6-DOF robot arm carries a PMMA Fresnel lens around a fixed water receiver, pointed by the Solar Position Algorithm and trimmed by a novel low-cost sun sensor: 16 photoresistors in a stepped housing that turns the sun's direction into a shading pattern. A scaled-down prototype was field-tested in 2023; a follow-up study rebuilt its controller, modelled every subsystem and scaled the concept to a construction-site cobot."
 thumb: "/assets/thumbs/solar-water-heating-system-using-fresnel-lens-with-6-dof-tracking.webp"
 thumb_anim: "/assets/thumbs/solar-water-heating-system-using-fresnel-lens-with-6-dof-tracking.anim.webp"
 ---
+{%- assign media = "/assets/media/2023/08/" -%}
+{%- assign solar = "/assets/media/2023/08/solar/" -%}
+<style>
+  .sol-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 1.2em 0 0; }
+</style>
+
+<figure>
+  <video controls playsinline preload="none" poster="{{ solar }}solar_arm_demo_poster.jpg" aria-label="Narrated three-minute project video: prototype footage, the field test, how the arm and sun sensor work, the scaled-up design and the site economics">
+    <source src="{{ solar }}solar_arm_demo.mp4" type="video/mp4">
+  </video>
+  <figcaption>Project video (3 min, narrated): the scaled-down prototype and its field test, how 6-DOF tracking and the sun sensor work, and what the follow-up simulations found.</figcaption>
+</figure>
+<p class="sol-links">
+  <a class="btn btn--plain" href="{{ solar }}solar_arm_demo.mp4" target="_blank" rel="noopener">Open the video</a>
+</p>
+
 <h2>Overview</h2>
-  <p>
-    This project demonstrates an integrated solar water-heating prototype that combines a PMMA Fresnel lens with a 6-DOF robotic manipulator for precise solar tracking. The system uses the Solar Position Algorithm (SPA) for coarse alignment and a novel low-cost sun-angle sensor for fine adjustments.
-  </p>
-  <figure class="wp-block-image aligncenter size-small half-width"><img src="/assets/media/2023/08/xarm_cover.gif?w=1024" alt="" class="wp-image-443" /></figure>
-  <h2>Key Features</h2>
-  <ul>
-    <li><strong>6-DOF Robotic Arm:</strong> Enables precise orientation and translation for optimal focus.</li>
-    <li><strong>Fresnel Lens Concentrator:</strong> Lightweight, cost-effective optical concentration.</li>
-    <li><strong>Low-Cost Sun Sensor:</strong> 4×4 LDR array with polarizer shroud and calibration logic.</li>
-    <li><strong>Thermal Feedback:</strong> Safety mechanism to prevent overheating.</li>
-    <li><strong>Energy Autonomy:</strong> Powered by a 40 Wp solar panel with Li-ion storage.</li>
-  </ul>
+<p>
+  The idea is to let a robot arm be the solar tracker. A 6-DOF arm carries a PMMA Fresnel lens and moves it on a sphere
+  around a fixed, plumbed receiver, so the focal spot stays on the absorber while the water connections never move. The
+  Solar Position Algorithm (SPA) and inverse kinematics do the coarse pointing; a novel low-cost sun-angle sensor on the
+  lens mount trims the remaining error. The design is protected by Korean patent 10-2023-0027486.
+</p>
+<p>
+  We built a scaled-down prototype at Kyungpook National University (KNU) and field-tested it in August 2023.
+  In 2026 we came back to it. The controller software had been lost, so we re-implemented it as open, tested code, built
+  physics-based models of the sensor, optics, kinematics and thermal system, calibrated them on the recovered field data,
+  and used them to ask whether a full-size version makes sense on a construction site. That study is written up in a
+  journal manuscript (in preparation) by Sasanka Kuruppu Arachchige, Kyuman Lee and Dong-Eun Lee.
+</p>
 
-  <h2>System Architecture</h2>
-  <figure class="wp-block-image aligncenter size-small"><img src="/assets/media/2023/08/system_pipeline.jpg?w=1024" alt="" class="wp-image-443" /></figure>
-  <p>
-    The control pipeline integrates SPA-based solar position calculation, inverse kinematics for the robotic arm, and fine steering using the sun sensor. Temperature feedback ensures safe operation.
-  </p>
+<ul class="facts">
+  <li class="fact"><p class="fact__k">Sun sensor</p><p class="fact__v">16 LDRs</p><p class="fact__s">$62–82 in parts, stepped 3D-printed housing</p></li>
+  <li class="fact"><p class="fact__k">Field test, 19 Aug 2023</p><p class="fact__v">57 min</p><p class="fact__s">focus held on the receiver; absorber 27 → 50 °C</p></li>
+  <li class="fact"><p class="fact__k">Refined sensor (simulated)</p><p class="fact__v">0.6°</p><p class="fact__s">mean pointing error, clear to broken-cloud skies</p></li>
+</ul>
 
-  <h2>Hardware Setup</h2>
-  <div class="two-up text-width">
-    <figure class="wp-block-image aligncenter size-small"><img src="/assets/media/2023/08/hardware_overview.jpg?w=1024" alt="" class="wp-image-443" /></figure>
-    <figure class="wp-block-image aligncenter size-small"><img src="/assets/media/2023/08/hardware_overview1.jpg?w=1024" alt="" class="wp-image-443" /></figure>
-  </div>
-  
-  <p>
-    The hardware setup includes the Fresnel lens mounted on the robotic arm, a compact heat exchanger at the focal point, and an embedded controller (Raspberry Pi + Arduino).
-  </p>
+<figure>
+  <img src="{{ solar }}graphical_abstract.webp" alt="Graphical abstract in four panels: a cobot moves a Fresnel lens around a fixed receiver; the stepped LDR sensor turns the sun's tilt into a shadow pattern; the scaled-down prototype in its field test; mean pointing error of 3.0 degrees open loop versus 0.6 degrees with the refined sensor, against a 1.9-degree receiver limit." loading="lazy">
+  <figcaption>The study at a glance.</figcaption>
+</figure>
 
-  <h2>Novel Sun Sensor Design</h2>
-    <figure class="wp-block-image aligncenter size-small"><img src="/assets/media/2023/08/sunsensor_housing.jpg?w=1024" alt="" class="wp-image-443" /></figure>
-  
-  <p>
-    The sun sensor uses a 4×4 LDR array with a polarizer shroud and ultra-black coating to minimize glare. Calibration equalizes sensor response, and a threshold-based algorithm estimates tilt direction.
-  </p>
+<h2>Key features</h2>
+<ul>
+  <li><strong>6-DOF tracking:</strong> the arm sets both the position and the orientation of the lens, so the focus can stay on a receiver that never moves.</li>
+  <li><strong>Fresnel lens concentrator:</strong> a light, cheap PMMA lens (about 200 mm across on the prototype) gives strong point-focus concentration.</li>
+  <li><strong>Low-cost sun sensor:</strong> a 4×4 photoresistor (LDR) array in a stepped, black-coated housing with a polariser cover and per-pixel calibration.</li>
+  <li><strong>Thermal safety:</strong> receiver temperature feedback defocuses the lens before it overheats.</li>
+  <li><strong>Low power:</strong> the whole system draws 6–9 W and was designed to run from a 40 Wp panel and a lithium-polymer battery.</li>
+</ul>
 
-  <div class="highlight">
-    <strong>Algorithm Highlight:</strong> The sensor logic runs at 100 Hz, applying dynamic thresholding and redundancy checks to compute (X,Y) tilt corrections for the robotic arm.
-  </div>
+<h2>System architecture</h2>
+<figure class="wp-block-image aligncenter size-small"><img src="{{ media }}system_pipeline.jpg?w=1024" alt="Control pipeline: SPA, inverse kinematics, sun-sensor fine steering and temperature feedback" /></figure>
+<p>
+  At regular intervals the controller computes the sun's position with SPA and solves inverse kinematics to place the lens
+  on the focal sphere around the receiver. Between these moves the sun sensor steers the lens in small steps, and a
+  temperature loop on the receiver guards against overheating.
+</p>
 
-  <h2>Results</h2>
-  <div class="video-container text-width">
-	<iframe
-		src="https://www.youtube.com/embed/ijN7mE5-AUs"
-		title="YouTube video player"
-		frameborder="0"
-		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-		allowfullscreen
-	></iframe>
-	<p class="small" style="margin-top:0.4em; opacity:0.85;">Solar Water Heating System Using Fresnel Lens with 6-DOF Tracking - Outdoor test</p>
-	<!-- To change the video, replace EMFauA1CU8M with the new YouTube ID. -->
-	<!-- If you prefer privacy-enhanced mode, use: https://www.youtube-nocookie.com/embed/VIDEO_ID -->
+<h2>Hardware</h2>
+<div class="two-up text-width">
+  <figure class="wp-block-image aligncenter size-small"><img src="{{ media }}hardware_overview.jpg?w=1024" alt="Prototype hardware overview" /></figure>
+  <figure class="wp-block-image aligncenter size-small"><img src="{{ media }}hardware_overview1.jpg?w=1024" alt="Prototype on the arm in its operating pose" /></figure>
 </div>
-  <div class="two-up text-width">
-    <figure class="wp-block-image aligncenter size-small"><img src="/assets/media/2023/08/results_graph.png?w=1024" alt="" class="wp-image-443" /></figure>
-    <figure class="wp-block-image aligncenter size-small"><img src="/assets/media/2023/08/results_other.png?w=1024" alt="" class="wp-image-443" /></figure>
-  </div>
+<p>
+  The prototype is a Hiwonder xArm 1S hobby arm with an added sixth wrist joint. It carries the Fresnel lens and the sun
+  sensor; the receiver sits at the focal point on a separate stand. A Raspberry Pi runs the controller, reading a GPS
+  receiver, an attitude and heading sensor and the receiver temperature, while an Arduino streams the sun-sensor frames.
+</p>
 
-  <h2>Thermal Safety</h2>
-  
-  <p>
-    A temperature feedback loop monitors the receiver and triggers defocus/reset when thresholds are exceeded, ensuring safe operation in construction environments.
-  </p>
+<h2>The sun sensor</h2>
+<figure class="wp-block-image aligncenter size-small"><img src="{{ media }}sunsensor_housing.jpg?w=1024" alt="The stepped sun-sensor housing" /></figure>
+<p>
+  The sensor is the project's main novelty. Sixteen cadmium-sulphide photoresistors sit at the bottom of square cells in a
+  26 × 26 mm 3D-printed housing. The twelve outer cells are 10 mm deep; the four centre cells sit in a raised block and are
+  16 mm deep. When the sun moves off-axis, the deep centre cells lose direct light first, and the raised block shades the
+  outer cells on the side away from the sun while the opposite side stays lit. That asymmetric shadow pattern encodes the
+  direction to turn. An ultra-black interior coating and a polariser cover suppress stray light and glare, and a two-point
+  calibration evens out the large gain differences between individual LDRs.
+</p>
+<div class="highlight">
+  <strong>Algorithm highlight:</strong> an Arduino reads all 16 cells through a 16-channel multiplexer at 100 Hz. The
+  controller normalises each pixel, thresholds the frame, and a rule set turns the shadow pattern into (X, Y) tilt
+  corrections for the arm.
+</div>
 
-  <h2>Applications in Construction</h2>
-  <p>
-    This system is ideal for temporary hot-water supply on construction sites, off-grid commissioning, and façade testing. Its modular design and low-cost sensor make it practical for field deployment.
-  </p>
+<h2>Field results</h2>
+<div class="video-container text-width">
+  <iframe
+    src="https://www.youtube.com/embed/ijN7mE5-AUs"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+  ></iframe>
+  <p class="small" style="margin-top:0.4em; opacity:0.85;">Outdoor test of the scaled-down prototype</p>
+</div>
+<div class="two-up text-width">
+  <figure class="wp-block-image aligncenter size-small"><img src="{{ media }}results_graph.png?w=1024" alt="Receiver temperature during the field test" /></figure>
+  <figure class="wp-block-image aligncenter size-small"><img src="{{ media }}results_other.png?w=1024" alt="Further field-test results" /></figure>
+</div>
+<p>
+  On 19 August 2023 the prototype held the focal spot on the receiver through a 57-minute run under a partly cloudy sky on
+  the KNU campus in Daegu, and the logged temperature rose from 27 to 50 °C. The prototype demonstrated concentration and
+  robotic sun tracking end to end.
+</p>
 
-  <div class="video-container text-width">
-	<iframe
-		src="https://www.youtube.com/embed/ABtGRIKqLjQ"
-		title="YouTube video player"
-		frameborder="0"
-		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-		allowfullscreen
-	></iframe>
-	<p class="small" style="margin-top:0.4em; opacity:0.85;">Solar Water Heating System Using Fresnel Lens with 6-DOF Tracking - Outdoor test</p>
-	<!-- To change the video, replace EMFauA1CU8M with the new YouTube ID. -->
-	<!-- If you prefer privacy-enhanced mode, use: https://www.youtube-nocookie.com/embed/VIDEO_ID -->
+<h2>What the follow-up study found</h2>
+<p>
+  The 2026 study modelled every part of the system and checked the models against the field data. The main findings:
+</p>
+<ul>
+  <li><strong>The thermal model fits the field log</strong> to 0.42 °C (RMSE), and shows that the logged temperature was the absorber's. The one-litre reservoir gained under 1 Wh, so the test proved tracking, not useful water heating.</li>
+  <li><strong>The stepped housing works as intended:</strong> its shadow pattern encodes the sun's direction correctly. The limits lay in the electronics and the rules. The 100 kΩ divider saturates in direct sun, and the rule set ignores errors below about 6–9°, so in practice the prototype's pointing came mostly from SPA (an estimated 3° mean error).</li>
+  <li><strong>Minor refinements reach sub-degree tracking</strong> with the same sensor: a neutral-density filter with matched 4.7 kΩ resistors, a continuous (linearised) estimator, and a reprint of the housing with narrower apertures. Simulated 6-DOF tracking then averages about 0.6° under clear, hazy and broken-cloud skies, with a 95th percentile of 1.2° or less.</li>
+  <li><strong>A pointing-tolerance rule:</strong> ray tracing shows that a receiver catching 90 % of the light at a concentration of about 60 must tolerate roughly 1.9° of pointing error, nearly independent of scale. Fixed receivers should be convex, such as a sphere centred on the focus.</li>
+  <li><strong>Scaling up works mechanically:</strong> a counterweighted 0.5 m² lens with a 0.65 m focal length on an xArm 6-class cobot reaches 94 % of the year's sun positions and parks the lens flat above 8 m/s of wind.</li>
+</ul>
+<figure>
+  <img src="{{ solar }}sensor_refined_render.webp" alt="Exploded concept render of the refined sun sensor: polariser cover, neutral-density filter, reprinted black housing with a widened centre block, 16 photoresistors, divider resistors and a 16-channel multiplexer on a circuit board." loading="lazy">
+  <figcaption>Concept render of the refined sensor (exploded view, not yet built). It keeps the prototype's LDRs, multiplexer, coating, polariser and stepped-housing concept; the housing dimensions follow the simulation model, and the board layout is illustrative.</figcaption>
+</figure>
+
+<h2>Thermal safety</h2>
+<p>
+  A temperature feedback loop monitors the receiver and moves the lens off focus, or resets the arm, when a threshold is
+  exceeded. The same arm can also stow the lens against wind and redeploy on its own.
+</p>
+
+<h2>Where it fits in construction</h2>
+<p>
+  Construction sites need hot water, are often off-grid, and increasingly host collaborative robots. The study's
+  techno-economic verdict is clear, though. For every site duty we simulated (wash water, 60 °C storage, concreting water
+  and a winter curing loop), fixed flat-plate or evacuated-tube collectors save as much heat or more at about a quarter
+  of the cost, and the unit's own electricity use (arm, electronics and pump) equals 20–25 % of the heat it saves. A
+  robot-tracked lens makes sense as a side task for a cobot that is already on site and idle, or for loops that must stay
+  above about 57 °C, rather than as a hot-water supply in its own right.
+</p>
+
+<div class="video-container text-width">
+  <iframe
+    src="https://www.youtube.com/embed/ABtGRIKqLjQ"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+  ></iframe>
+  <p class="small" style="margin-top:0.4em; opacity:0.85;">Solar Water Heating System Using Fresnel Lens with 6-DOF Tracking - Outdoor test</p>
 </div>
