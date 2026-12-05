@@ -6,7 +6,7 @@ categories: ["Projects: Other", "Projects: Robotic"]
 tags: ["Sasanka Kuruppuarachchi", "Tracked robot", "Arduino", "Firmware", "CAD", "Laser cutting", "3D printing", "Gripper", "Software-in-the-Loop", "Mobile Robots"]
 original_url: "https://sasakuruppu.wordpress.com/?p=185"
 cover: "/assets/media/2016/11/tracked/tracked_cover.gif"
-abstract: "A compact Arduino tracked robot with a clear perspex chassis, rebuilt as a complete, buildable design the way it was built in 2016: Pololu silicone tracks, two encoder gearmotors coaxial with the drive sprockets at opposite ends, and a servo front gripper. Laser-cut plates and printed parts in parametric CAD, a fastener list counted from the model, generated wiring, firmware with a hardware-independent core, and a terrain simulation in which that firmware drives over bumps, a ramp and rubble."
+abstract: "A compact Arduino tracked robot with a perspex chassis, rebuilt as a complete, buildable design the way it was built in 2016: Pololu silicone tracks, two encoder gearmotors coaxial with the drive sprockets at opposite ends, and a servo front gripper. Laser-cut plates and printed parts in parametric CAD, a fastener list counted from the model, generated wiring, firmware with a hardware-independent core, and a physics simulation in which that firmware drives the robot over 20 and 26 mm bumps, a ramp and loose rubble."
 status: Finished
 visibility: Published
 thumb: "/assets/thumbs/rough-terrain-mini-tracked-robot.webp"
@@ -20,10 +20,10 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
 </style>
 
 <figure>
-  <video controls playsinline preload="none" poster="{{ media }}tracked_demo_poster.jpg" aria-label="Simulated autonomous run of the tracked robot, gripper stowed, over speed bumps, a ramp and a rubble field, with the firmware's live state, sonar range, tilt, track speeds and a course map in a side panel">
+  <video controls playsinline preload="none" poster="{{ media }}tracked_demo_poster.jpg" aria-label="Isaac Sim physics run of the tracked robot, gripper stowed, over speed bumps, a ramp and a field of loose stones, with the firmware's live state, sonar range, tilt, track speeds and a course map in a side panel">
     <source src="{{ media }}tracked_demo.mp4" type="video/mp4">
   </video>
-  <figcaption>The robot's own firmware driving the CAD model over a rough-terrain course: two speed bumps, a 15° ramp, a rubble field, then crates and walls it has to find with its sonar. Right: the firmware's live state, sonar, tilt, track speed loops and a map of the course.</figcaption>
+  <figcaption>The robot's own firmware driving the CAD model in Isaac Sim over a rough-terrain course: two speed bumps 20 and 26 mm high, a 15° ramp, a field of loose stones, then crates and walls it has to find with its sonar. Every plate, track, gripper part and stone has a collider, and the stones are pushed and tipped by the tracks. Right: the firmware's live state, sonar, tilt, track speeds and a map of the course.</figcaption>
 </figure>
 <p class="trk-links">
   <a class="btn btn--primary" href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/cad/tracked_bot" target="_blank" rel="noopener">CAD, fabrication files and docs on GitHub</a>
@@ -47,8 +47,8 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
 
 <ul class="facts">
   <li class="fact"><p class="fact__k">Chassis</p><p class="fact__v">9 plates</p><p class="fact__s">4 mm clear acrylic, tab-and-slot and M3 T-slot joints</p></li>
-  <li class="fact"><p class="fact__k">Mass</p><p class="fact__v">0.66 kg</p><p class="fact__s">CoM 53 mm up, inside the tracks with a 50 g cube in the gripper</p></li>
-  <li class="fact"><p class="fact__k">Simulated run</p><p class="fact__v">9.5 m</p><p class="fact__s">in 75 s over bumps, ramp and rubble, on the robot's firmware</p></li>
+  <li class="fact"><p class="fact__k">Mass</p><p class="fact__v">0.65 kg</p><p class="fact__s">CoM 49 mm up; tips forward only past 32.7° even carrying a 50 g cube</p></li>
+  <li class="fact"><p class="fact__k">Simulated run</p><p class="fact__v">10.96 m</p><p class="fact__s">in 75 s of Isaac Sim physics over 20 and 26 mm bumps, a ramp and loose stones, on the robot's firmware</p></li>
 </ul>
 
 <h2>System overview</h2>
@@ -61,7 +61,7 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
   <div class="trk-fig">
   <svg viewBox="0 0 780 540" role="img" aria-labelledby="trk-ov-t trk-ov-d" font-family="var(--font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif)">
     <title id="trk-ov-t">System overview</title>
-    <desc id="trk-ov-d">Three layers. Design: SolidCraft CAD generated from one Python geometry file, fabrication files (laser-cut DXFs, print-ready PETG parts, a fastener list counted from the CAD), and generated wiring and bill of materials. The firmware core in plain C++11: per-track quadrature encoders and speed PI, IMU heading hold, sonar scan and turn, stall, no-progress and tilt recovery, gripper joints and presets, battery monitor, and a serial and Bluetooth command protocol. The same core runs on four targets: the Arduino Mega on the robot, host unit tests on a 2-D plant, a CPU terrain simulation with a software renderer, and an Isaac Sim model.</desc>
+    <desc id="trk-ov-d">Three layers. Design: SolidCraft CAD generated from one Python geometry file, fabrication files (laser-cut DXFs, print-ready PETG parts, a fastener list counted from the CAD), and generated wiring and bill of materials. The firmware core in plain C++11: per-track quadrature encoders and speed PI, IMU heading hold, sonar scan and turn, stall, no-progress and tilt recovery, gripper joints and presets, battery monitor, and a serial and Bluetooth command protocol. The same core runs on four targets: the Arduino Mega on the robot, host unit tests on a 2-D plant, a fast CPU terrain check, and an Isaac Sim physics model with colliders on every part, which made the video.</desc>
     <style>
       .tk-card { fill: var(--surface); stroke: var(--sep); stroke-width: 1; }
       .tk-k { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; fill: var(--text-3); }
@@ -84,7 +84,7 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
       <rect class="tk-card" x="0" y="22" width="252" height="96" rx="14"/>
       <rect class="tk-bar-p" x="0" y="34" width="4" height="72" rx="2"/>
       <text class="tk-h" x="18" y="46">CAD in SolidCraft</text>
-      <text class="tk-b" x="18" y="68">187 bodies from one Python</text>
+      <text class="tk-b" x="18" y="68">179 bodies from one Python</text>
       <text class="tk-b" x="18" y="86">geometry file; purchased parts</text>
       <text class="tk-b" x="18" y="104">from their datasheets</text>
     </g>
@@ -148,22 +148,22 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
     <g>
       <rect class="tk-card" x="396" y="384" width="186" height="150" rx="14"/>
       <rect class="tk-bar-o" x="396" y="396" width="4" height="126" rx="2"/>
-      <text class="tk-h" x="412" y="408">Terrain simulation</text>
+      <text class="tk-h" x="412" y="408">Terrain check</text>
       <text class="tk-b" x="412" y="430">Height-map course, track</text>
       <text class="tk-b" x="412" y="448">outline from the CAD,</text>
-      <text class="tk-b" x="412" y="466">3-D sonar rays, software</text>
-      <text class="tk-b" x="412" y="484">renderer of the CAD</text>
-      <text class="tk-s" x="412" y="514">the video above</text>
+      <text class="tk-b" x="412" y="466">3-D sonar rays; a run</text>
+      <text class="tk-b" x="412" y="484">in about 4 seconds</text>
+      <text class="tk-s" x="412" y="514">no GPU needed</text>
     </g>
     <g>
       <rect class="tk-card" x="594" y="384" width="186" height="150" rx="14"/>
       <rect class="tk-bar-o" x="594" y="396" width="4" height="126" rx="2"/>
       <text class="tk-h" x="610" y="408">Isaac Sim model</text>
-      <text class="tk-b" x="610" y="430">PhysX articulation,</text>
-      <text class="tk-b" x="610" y="448">7 driven wheels per</text>
-      <text class="tk-b" x="610" y="466">track trace the loop,</text>
+      <text class="tk-b" x="610" y="430">PhysX: colliders on every</text>
+      <text class="tk-b" x="610" y="448">plate, track and gripper</text>
+      <text class="tk-b" x="610" y="466">part, loose stones,</text>
       <text class="tk-b" x="610" y="484">raycast sonar</text>
-      <text class="tk-s" x="610" y="514">ready, not yet run</text>
+      <text class="tk-s" x="610" y="514">the video above</text>
     </g>
   </svg>
   </div>
@@ -179,12 +179,12 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
   the front, so the two motors pass each other between the side panels without colliding.
 </p>
 <div class="two-up">
-  <figure><img src="{{ media }}tracked_cad_front.webp" width="900" height="554" alt="CAD model of the tracked robot from the front right, with see-through acrylic plates: white Pololu tracks, the HC-SR04 sonar on a mast above the Arduino Mega, the shoulder servo on the right side panel and the orange gripper with its two hanging fingers at the front."><figcaption>Front: sonar mast, Mega on top, shoulder servo and gripper</figcaption></figure>
-  <figure><img src="{{ media }}tracked_cad_rear.webp" width="900" height="550" alt="CAD model of the tracked robot from the rear left: the slanted roof bridge with the power switch, start button, LED and buzzer above the Mega's USB port, and the two buck converters on the deck."><figcaption>Rear: roof bridge with switch, button, LED and buzzer</figcaption></figure>
+  <figure><img src="{{ media }}tracked_cad_front.webp" width="900" height="563" alt="CAD model of the tracked robot from the front right, with frosted perspex plates: white Pololu tracks, the buck converters and IMU on the deck over the tracks, the Arduino Mega low between the tall side panels, the HC-SR04 sonar on a mast, the shoulder servo on the right side panel and the orange gripper with its two hanging fingers at the front."><figcaption>Front: sonar mast, Mega low on the deck, shoulder servo and gripper</figcaption></figure>
+  <figure><img src="{{ media }}tracked_cad_rear.webp" width="900" height="562" alt="CAD model of the tracked robot from the rear left: the slanted roof bridge with the power switch, start button, LED and buzzer, the Arduino Mega on standoffs on the deck with its USB port and power jack open at the rear, and a buck converter and the Bluetooth module on the deck wing."><figcaption>Rear: roof bridge, and the Mega's USB and power jack open at the back</figcaption></figure>
 </div>
 <div class="two-up">
-  <figure><img src="{{ media }}tracked_cad_underside.webp" width="900" height="553" alt="Underside of the CAD model: the two silicone tracks, the orange printed motor clamps at opposite ends of the robot, the drive sprockets on the motor shafts and the idlers on their shoulder bolts, and the battery on the belly plate between them."><figcaption>From below: motors at opposite ends, battery between them</figcaption></figure>
-  <figure><img src="{{ media }}tracked_cad_side.webp" width="900" height="480" alt="Side view of the CAD model: the track around a toothed drive sprocket and an idler, the deck just above the track, the stacked perspex levels with the Mega on top, the shoulder servo and the gripper at the front."><figcaption>Side: track, deck, the stacked levels and the gripper</figcaption></figure>
+  <figure><img src="{{ media }}tracked_cad_underside.webp" width="900" height="562" alt="Underside of the CAD model: the two silicone tracks, the orange printed motor clamps at opposite ends of the robot, the drive sprockets on the motor shafts and the idlers on their shoulder bolts, and the battery on the belly plate between them."><figcaption>From below: motors at opposite ends, battery between them</figcaption></figure>
+  <figure><img src="{{ media }}tracked_cad_side.webp" width="900" height="562" alt="Side view of the CAD model: the track around a toothed drive sprocket and an idler, the deck just above the track with the boards on it, the tall perspex side panel, the sonar mast, the shoulder servo and the gripper at the front."><figcaption>Side: track, deck with the electronics, side panel and gripper</figcaption></figure>
 </div>
 <ul>
   <li><strong>The motor.</strong> The Pololu drive sprocket is a press fit on a 3 mm D shaft, which an N20 gearmotor has
@@ -194,8 +194,11 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
     needs to climb a 20° slope and skid-turn, and its encoder gives 2800 counts per sprocket turn.</li>
   <li><strong>Levels.</strong> The battery (3S, 1200 mAh) and a TB6612FNG motor driver sit on the belly plate between the
     motors. The deck covers both tracks, 4 mm above them, and carries the two buck converters (5 V for the logic, 6 V for
-    the servos), the IMU and the Bluetooth module. Tall clear side panels hold the top plate with the Arduino Mega, the
-    slanted roof bridge, and at their front ends the gripper.</li>
+    the servos), the IMU and the Bluetooth module on its wings over the tracks, and between the tall side panels the
+    Arduino Mega on 10 mm standoffs, its USB port and power jack open at the rear. A first version had the Mega on a
+    top plate higher up; moving it down to the deck dropped the centre of mass by 4 mm and made that plate
+    unnecessary, so only a small bridge for the sonar mast and the slanted roof bridge now tie the side panels
+    together.</li>
   <li><strong>Small driver.</strong> The TB6612FNG fits beside the battery, loses about 0.3 V instead of the 2 V of an L298N,
     and handles the N20's 0.8 A stall current.</li>
   <li><strong>Clearance.</strong> The tracks put the axles 19.5 mm above the ground, so the robot clears 11 to 13 mm under its
@@ -212,8 +215,8 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
   object on the ground in front of the tracks.
 </p>
 <div class="two-up">
-  <figure><img src="{{ media }}tracked_cad_grip.webp" width="900" height="542" alt="CAD model with the arm almost level and the two fingers closed on a red 50 mm cube resting on the ground in front of the tracks."><figcaption>Gripping the 50 mm design cube on the ground</figcaption></figure>
-  <figure><img src="{{ media }}tracked_cad_carry.webp" width="900" height="453" alt="Side view of the CAD model carrying the red cube with the arm raised, the cube held clear of the ground in front of the tracks."><figcaption>Carrying it with the arm raised</figcaption></figure>
+  <figure><img src="{{ media }}tracked_cad_grip.webp" width="900" height="562" alt="CAD model with the arm almost level and the two fingers closed on a red 50 mm cube resting on the ground in front of the tracks."><figcaption>Gripping the 50 mm design cube on the ground</figcaption></figure>
+  <figure><img src="{{ media }}tracked_cad_carry.webp" width="900" height="563" alt="Side view of the CAD model carrying the red cube with the arm raised, the cube held clear of the ground in front of the tracks."><figcaption>Carrying it with the arm raised</figcaption></figure>
 </div>
 <ul>
   <li><strong>Joints and stops.</strong> The arm moves from −8° to +40° in the firmware, with hard stops at −12° and +44° from
@@ -221,28 +224,30 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
     (the fingers meet the head) and 74 mm (lugs on the racks reach the ends of their grooves).</li>
   <li><strong>Design payload.</strong> A 50 mm cube of 50 g. The arm needs about 0.23 kg·cm at the servo to hold it, a small
     fraction of what an MG90S gives. With the cube gripped on the ground, the centre of mass moves only 7 mm forward and
-    stays well inside the tracks; the robot would have to tilt more than 30° before it tipped.</li>
+    stays well inside the tracks; the robot would have to tilt more than 32° before it tipped.</li>
   <li><strong>Checked in the CAD.</strong> The arm and fingers were moved to every combination of their hard stops and checked
-    for collisions with the rest of the robot, and none of the moving parts touches anything they shouldn't.</li>
+    for collisions with the rest of the robot, and none of the moving parts touches anything they shouldn't. A plug-sized
+    probe behind the Mega's USB port and power jack checks that both stay reachable.</li>
 </ul>
 
 <h2>Fabrication: laser-cut perspex and printed PETG</h2>
 <p>
   Every plate is drawn once, in a Python geometry file, as an outline with its tabs, slots, T-slots and holes. The same
   outline is written out as the DXF for the laser cutter and inserted into the CAD sketch the plate is extruded from, so
-  the cut parts and the model cannot drift apart. All nine plates nest on one 400 × 248 mm sheet of 4 mm clear acrylic,
-  with 5.9 m of cutting.
+  the cut parts and the model cannot drift apart. All nine plates nest on one 400 × 232 mm sheet of 4 mm clear acrylic,
+  with 5.2 m of cutting. In the renders and the simulation the perspex is drawn frosted, so the parts behind it stay
+  readable.
 </p>
 <figure>
-  <img src="{{ media }}tracked_cut_sheet.webp" width="800" height="496" alt="The laser-cutting layout: two identical side panels, the top plate, roof bridge, belly plate, sonar mast, the deck and the two tall walls, one with the arc slot of the arm stop and one with the window for the shoulder servo, with their slots, tabs, T-slots and holes, nested on one sheet.">
-  <figcaption>The cut sheet: nine plates on one 400 × 248 mm sheet of 4 mm clear acrylic.</figcaption>
+  <img src="{{ media }}tracked_cut_sheet.webp" width="800" height="464" alt="The laser-cutting layout: two identical side panels, the deck with the Mega's standoff holes, the sonar-mast bridge, roof bridge, belly plate, sonar mast, the deck and the two tall walls, one with the arc slot of the arm stop and one with the window for the shoulder servo, with their slots, tabs, T-slots and holes, nested on one sheet.">
+  <figcaption>The cut sheet: nine plates on one 400 × 232 mm sheet of 4 mm clear acrylic.</figcaption>
 </figure>
 <p>
   The T-slots take an M3 × 12 screw and a standard nut, the classic joint the 2016 robot used. Tab slots are drawn 0.2 mm
   oversize for a snug fit with typical laser kerf. The printed parts are PETG: the two motor clamps, the arm with its
-  gear sector and gripper head in one piece, the servo gear, pinion, racks, fingers and a head cover. Altogether that is
-  12 printed parts, about 42 g and 4.5 hours of printing. The fastener list is counted from the screw and nut bodies in
-  the CAD: 51 screws, 30 nuts and nine heat-set inserts.
+  gear sector and gripper head in one piece, the servo gear, pinion, racks, fingers, a head cover and the two arms of
+  the anti-tip tail. Altogether that is 14 printed parts, about 47 g and 5 hours of printing. The fastener list is counted from the screw and nut bodies in
+  the CAD: 51 screws, 30 nuts, four standoffs and nine heat-set inserts.
 </p>
 
 <h2>Wiring</h2>
@@ -278,28 +283,43 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
 
 <h2>The simulation</h2>
 <p>
-  The course has two speed bumps, a 15° ramp, a rubble field, crates and walls. At every step the simulated robot settles
-  onto a 4 mm height map under the real lower outline of its tracks, taken from the CAD, and under its belly plate,
-  motor clamps, side panels and the stowed gripper. So it rocks over the bumps, climbs the ramp, and can be high-centred on
-  a rock. Each track is a model of the N20 motor loaded by the slope, rolling resistance and skid steering. The sonar is
-  three rays traced in 3-D from the mast, so it sees the ground when the robot pitches down. The firmware core runs in
-  the loop exactly as it does on the Mega.
+  The video above is a physics simulation in Isaac Sim. The course has two half-round speed bumps, 20 and 26 mm high, a 15° ramp, a field of 70 loose
+  stones, crates and walls. Every part the camera shows has a collider: each perspex plate, the motors and their clamps,
+  the boards on the deck, the sonar, the stowed gripper, and every bump, ramp face, crate and stone. The stones are free
+  bodies, so the tracks push them aside, tip them and climb over them. Each track is seven wheels of the track's outer
+  radius along the run of the belt, tied together so they all turn with the drive sprocket, the way the belt makes
+  them; the motor model behind the sprocket is the N20's, at full force on whichever wheel is touching. The sonar is
+  three ray casts from the mast, and the firmware core runs in the loop exactly as it does on the Mega.
 </p>
 <figure>
-  <img src="{{ media }}tracked_hud.webp" width="1280" height="720" alt="A frame of the simulation video: the tracked robot crossing the rubble field, with a side panel showing the state CRUISE, the sonar range bar, pitch and roll, both tracks' speeds against their references and PWM, the battery voltage and a top-down course map with the robot's trail.">
-  <figcaption>Crossing the rubble. The panel shows the firmware's state, the sonar range against its slow and stop distances, pitch and roll, each track's measured speed against its reference, and the trail on the course map.</figcaption>
+  <img src="{{ media }}tracked_hud.webp" width="1280" height="720" alt="A frame of the simulation video: the tracked robot in the field of loose stones, some of them pushed aside, with a side panel showing the state CRUISE, the sonar range bar, pitch and roll, both tracks' speeds against their references and PWM, the battery voltage and a top-down course map with the robot's trail.">
+  <figcaption>In the stones. The panel shows the firmware's state, the sonar range against its slow and stop distances, pitch and roll, each track's measured speed against its reference, and the trail on the course map.</figcaption>
 </figure>
 <div class="two-up">
-  <figure><img src="{{ media }}tracked_sim_bumps.webp" width="960" height="720" alt="The tracked robot pitching up as it climbs the second yellow speed bump."><figcaption>Over the second speed bump</figcaption></figure>
-  <figure><img src="{{ media }}tracked_sim_scan.webp" width="960" height="720" alt="The tracked robot stopped in front of a crate, turned to one side as it scans with its sonar."><figcaption>Scanning left and right in front of a crate</figcaption></figure>
+  <figure><img src="{{ media }}tracked_sim_bumps.webp" width="960" height="720" alt="The tracked robot seen from behind on the second, 26 mm speed bump, nose up, with the two yellow arms of the rear anti-tip tail reaching down to the ground."><figcaption>On the 26 mm bump, leaning on the rear tail</figcaption></figure>
+  <figure><img src="{{ media }}tracked_sim_scan.webp" width="960" height="720" alt="The tracked robot stopped in front of a crate, turned to one side as it scans with its sonar, loose stones around it."><figcaption>Scanning left and right in front of a crate</figcaption></figure>
 </div>
 <p>
-  The simulation also showed the cost of the low clearance. On a rubble field of rocks up to 26 mm high, the robot rests on
-  a rock with its tracks barely touching the ground and stays stuck. With rocks up to 16 mm, scaled to what the track set
-  can clear, it crosses the bumps, the ramp and the rubble in the 75-second run, scans five times at crates and walls,
-  and covers 9.5 m without backing off once. An Isaac Sim model of the robot is also in the repository, with each track
-  traced by seven driven wheels of the track's outer radius. The GPU on this machine was unavailable when the video was
-  made, so that model has not been run yet.
+  Before the video was encoded, every recorded frame was checked: each vertex of the robot's model, placed where the
+  simulation put the robot, against the ground, bumps, ramp, crates, walls and every stone where it lay in that frame.
+  Over all 2250 frames nothing goes deeper than 1.9 mm, the contact margin of the physics engine and the
+  small gap between the seven wheels and the real belt outline.
+</p>
+<p>
+  The physics was also less forgiving than my first, simpler terrain model, which let the robot rest on a height map
+  and ignored what its plates and tracks touched. The 2016 course had bumps taller than the track's 19.5 mm axle
+  height, and the first physics runs found two problems. With the motor force split evenly over seven loose wheels,
+  the tracks could not get over even a 12 mm bump; tying the wheels together like a real belt fixed that. Then, with
+  the whole motor pulling on the front of the belt, the nose climbed the bump face and kept going: the robot reared up
+  and flipped over backwards on the 26 mm bump. The fix is on the robot, not in the course. Two small printed arms on
+  the outside of the walls carry a rounded skid behind the tracks, 21 mm off the ground. When the robot rears to 24°,
+  the skid and the back of the track touch the ground together and hold it there, steep enough to put the front over a
+  26 mm bump but short of the 30° at which the firmware gives up and backs off. The tracks keep pulling, the front
+  crests the bump and the nose drops. Raising the front of the track instead would not have worked: the track is a
+  fixed loop, so lifting the front shortens the length on the ground until a carried cube tips the robot forward.
+  In the 75-second run the robot climbs the 20 mm bump with a peak pitch of 26.6° and the 26 mm bump at 28.8°, both on
+  the first try with no back-off, then crosses the ramp and the stones, scans 4 times at crates and walls and covers
+  10.96 m.
 </p>
 
 <h2>The original robot</h2>
@@ -315,5 +335,5 @@ thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
   <li><a href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/cad/tracked_bot" target="_blank" rel="noopener">cad/tracked_bot/</a>: SolidCraft model, STEP, STL and GLB exports, assembly notes, laser-cut DXFs and print-ready STLs</li>
   <li><a href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/hardware" target="_blank" rel="noopener">hardware/</a>: wiring diagram, pin table and the bill of materials (<code>BOM_tracked_bot.md</code>)</li>
   <li><a href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/firmware/tracked_bot" target="_blank" rel="noopener">firmware/tracked_bot/</a>: the core, the Arduino sketch and its build</li>
-  <li><a href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/sim/tracked" target="_blank" rel="noopener">sim/tracked/</a>: unit tests, the terrain simulation and renderer, and the Isaac Sim model</li>
+  <li><a href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/sim/tracked" target="_blank" rel="noopener">sim/tracked/</a>: unit tests, the Isaac Sim model with its contact check and video tools, and the CPU terrain check</li>
 </ul>
