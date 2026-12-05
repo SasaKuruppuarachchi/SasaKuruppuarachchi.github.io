@@ -1,0 +1,108 @@
+---
+layout: post
+title: "Jager: A Forest Field Robot on the AgileX Hunter 2.0 (Teaser)"
+date: 2026-11-30 12:00:00
+categories: ["Projects: Robotic"]
+tags: ["Jager", "Field Robotics", "Forest Robotics", "Ground Robot", "AgileX Hunter 2.0", "Ackermann", "Sensor Suite", "Isaac Sim", "Digital Twin", "ROS 2", "CAN Bus", "CAD", "3D printing", "Sim-to-Real"]
+cover: "/assets/media/2026/11/jager/jager_cover.gif"
+abstract: "Jager is a field robot for forests that I am building on an AgileX Hunter 2.0: a MiniTec aluminium payload rig with two lidars, nine camera streams, seven IMUs, two Jetson AGX Orin and 5G, a standalone CAN and ROS 2 stack, and an Isaac Sim twin that streams every sensor. The design is final and the parts are being ordered."
+status: Ongoing
+visibility: Published
+thumb: "/assets/thumbs/jager-a-forest-field-robot-on-the-agilex-hunter-2-0.webp"
+thumb_anim: "/assets/thumbs/jager-a-forest-field-robot-on-the-agilex-hunter-2-0.anim.webp"
+---
+{%- assign media = "/assets/media/2026/11/jager/" -%}
+
+<figure>
+  <video controls playsinline preload="none" poster="{{ media }}jager_showcase_v3_poster.jpg" aria-label="Showcase of the Jager robot: the payload rig built up on the AgileX Hunter 2.0 in CAD, its battery change, drawer, wiring, sensor head, mast, work lights and roof antenna, then a drive through a simulated pine forest in Isaac Sim with the simulated lidar, camera and IMU streams">
+    <source src="{{ media }}jager_showcase_v3.mp4" type="video/mp4">
+  </video>
+  <figcaption>Jager in 3½ minutes: the rig built up on the Hunter in CAD, the battery change, drawer and wiring, then a drive through a pine forest in Isaac Sim with every sensor simulated.</figcaption>
+</figure>
+
+<h2>Status</h2>
+<p>
+  Ongoing. The mechanical design is final, the frame and machined parts are out for quotation, and the printed parts are
+  sliced and waiting for printer time. The software runs end to end in simulation; the first contact with the real
+  chassis will be listen-only on its CAN bus. This page is a teaser and will grow into a full project write-up as the
+  robot comes together and goes into the forest.
+</p>
+
+<h2>What Jager is</h2>
+<p>
+  Jager is a ground robot for research in forests, outdoors first and then under the canopy. It is built on an
+  <strong>AgileX Hunter 2.0</strong>, an Ackermann-steered base with a payload of about 150 kg that is driven over CAN. On top
+  sits a payload rig I designed around three ideas: carry a dense, well-calibrated sensor suite on a stiff mount, keep
+  every part serviceable in the field, and make the whole robot run in simulation before it runs in the forest.
+</p>
+
+<ul class="facts">
+  <li class="fact"><p class="fact__k">Sensors</p><p class="fact__v">2 + 9 + 7</p><p class="fact__s">lidars, camera streams and IMUs, plus GNSS/INS</p></li>
+  <li class="fact"><p class="fact__k">Payload rig</p><p class="fact__v">64.6 kg</p><p class="fact__s">MiniTec 45-series aluminium, from the CAD</p></li>
+  <li class="fact"><p class="fact__k">Printed parts</p><p class="fact__v">51 plates</p><p class="fact__s">ASA, PETG and TPU, about 311 printer hours</p></li>
+</ul>
+
+<figure>
+  <a href="{{ media }}jager_hero.webp"><img src="{{ media }}jager_hero.webp" width="1236" height="824" loading="lazy" alt="CAD render of Jager: the Hunter 2.0 base with an aluminium profile deck, a tall sensor mast carrying a lidar and cameras on a forward boom, a domed 5G antenna on the deck, a rear post with a GNSS/INS kit, and work lights at the deck corners"></a>
+  <figcaption>The rig on the Hunter 2.0 (CAD). Sensor head on the mast and boom, 5G roof antenna on the deck, GNSS/INS on the rear post.</figcaption>
+</figure>
+
+<h2>The rig</h2>
+<p>
+  The frame is MiniTec 45-series aluminium profile, cut and machined to drawings. A single 45 × 135 profile carries the
+  sensor head; I checked its stiffness with a finite-element model of the frame, and a tap test on the built frame will
+  close the loop. Electronics live in a sealed drawer that slides out under the front of the deck, the battery slides
+  out after one lever and a swing arm, and every cable is routed in the CAD with real bend radii.
+</p>
+<ul>
+  <li><strong>Lidar:</strong> Ouster OS1-64 and Livox Mid-360.</li>
+  <li><strong>Cameras:</strong> two Stereolabs ZED X stereo cameras, three ZED X One 4K, and an Insta360 X6 for 360° video.</li>
+  <li><strong>Inertial and GNSS:</strong> an Xsens Vision Navigator, plus the IMUs built into the cameras and lidars.</li>
+  <li><strong>Compute and link:</strong> two NVIDIA Jetson AGX Orin, a Teltonika 5G router with a combined roof antenna.</li>
+  <li><strong>Field details:</strong> work lights that pan on swivel links, flush rail caps, a front port flap, and room on the deck for a drone landing pad.</li>
+</ul>
+
+<div class="gallery-grid">
+  <a href="{{ media }}jager_sensor_head.webp"><img src="{{ media }}jager_sensor_head_t.webp" width="720" height="405" loading="lazy" alt="Close-up render of the sensor head: the Ouster lidar on top of the boom, a ZED X stereo camera and ZED X One cameras below, the Livox lidar under the boom"></a>
+  <a href="{{ media }}jager_wiring.webp"><img src="{{ media }}jager_wiring_t.webp" width="720" height="471" loading="lazy" alt="X-ray render of the rig with the frame transparent, showing the cable routes in colour from the drawer up the mast to the sensors"></a>
+  <a href="{{ media }}jager_battery.webp"><img src="{{ media }}jager_battery_t.webp" width="720" height="405" loading="lazy" alt="Render of the battery change: the swing arm turned rearward and the battery slid out of the side of the rig"></a>
+  <a href="{{ media }}jager_drawer.webp"><img src="{{ media }}jager_drawer_t.webp" width="720" height="405" loading="lazy" alt="Render of the electronics drawer pulled out from under the front of the deck"></a>
+  <a href="{{ media }}jager_frame.webp"><img src="{{ media }}jager_frame_t.webp" width="720" height="480" loading="lazy" alt="Exploded render of the aluminium profile frame dropping onto the Hunter base"></a>
+  <a href="{{ media }}jager_mast.webp"><img src="{{ media }}jager_mast_t.webp" width="720" height="480" loading="lazy" alt="Render of the sensor mast and its base plate being lowered onto the deck"></a>
+  <a href="{{ media }}jager_antenna.webp"><img src="{{ media }}jager_antenna_t.webp" width="720" height="405" loading="lazy" alt="Render of the domed 5G roof antenna on its riser at the front of the deck"></a>
+  <a href="{{ media }}jager_drone_pad.webp"><img src="{{ media }}jager_drone_pad_t.webp" width="720" height="480" loading="lazy" alt="Top-down render of the deck with the drone landing area highlighted in green"></a>
+</div>
+
+<h2>Software and the digital twin</h2>
+<p>
+  Jager's software is standalone and runs the same way on a laptop, in a container and on the robot:
+</p>
+<ul>
+  <li><strong>CAN SDK.</strong> A C++17 library and command-line tool for the Hunter 2.0 protocol, generated from one protocol
+    description and checked against golden test vectors, plus a Python chassis emulator with a kinematic model.</li>
+  <li><strong>ROS 2 driver.</strong> Ackermann commands in, odometry and chassis state out, with the steering conversion
+    between the bicycle angle on ROS and the inner-wheel angle on the bus kept in one place. It never enables the chassis
+    on its own.</li>
+  <li><strong>Isaac Sim twin.</strong> The rig from the CAD on the Hunter model, driven through the emulated CAN, in a grid
+    world, an outdoor terrain, procedural forests or any USD scene. Every sensor is simulated at its mounted pose and
+    published on ROS 2: 35 topics with lidar, camera, IMU and ground-truth streams.</li>
+</ul>
+
+<div class="gallery-grid">
+  <a href="{{ media }}jager_isaac_forest.webp"><img src="{{ media }}jager_isaac_forest_t.webp" width="720" height="351" loading="lazy" alt="Isaac Sim render of Jager driving between pine trunks on a sunlit forest floor, seen from behind"></a>
+  <a href="{{ media }}jager_isaac_forest_2.webp"><img src="{{ media }}jager_isaac_forest_2_t.webp" width="720" height="351" loading="lazy" alt="Isaac Sim render of Jager in the pine forest, seen from behind and to the left"></a>
+  <a href="{{ media }}jager_sim_lidar.webp"><img src="{{ media }}jager_sim_lidar_t.webp" width="720" height="351" loading="lazy" alt="Simulated lidar point clouds of the forest coloured by height, with tree trunks standing out around the robot"></a>
+  <a href="{{ media }}jager_sim_sensors.webp"><img src="{{ media }}jager_sim_sensors_t.webp" width="720" height="351" loading="lazy" alt="Panel of simulated sensor streams: lidar chase and top views, seven camera images and a 360° panorama of the forest"></a>
+  <a href="{{ media }}jager_sim_imu.webp"><img src="{{ media }}jager_sim_imu_t.webp" width="720" height="351" loading="lazy" alt="Lidar top view next to plots of simulated yaw rate and specific force from the IMUs during an S-turn"></a>
+</div>
+
+<h2>Next</h2>
+<ul>
+  <li>Build the frame, print the parts and wire the robot.</li>
+  <li>First contact with the chassis: listen-only on CAN, then supervised drive tests to confirm the steering conventions.</li>
+  <li>Calibrate the sensor suite, check the mast with a tap test against the model, and take Jager into the forest.</li>
+</ul>
+
+<p class="small">
+  Hunter 2.0 base model in the renders: <code>hunter_description</code> by MYBOTSHOP, used with permission.
+</p>

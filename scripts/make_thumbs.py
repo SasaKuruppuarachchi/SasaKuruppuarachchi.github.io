@@ -93,6 +93,9 @@ def build(job: tuple[str, str, bool]) -> tuple[str, str | None, str | None, str]
                     durations.append(d)
                 else:
                     durations[-1] += d
+            # Pillow 9 copies the GIF's palette-index background into the WebP encoder,
+            # which wants an RGBA tuple; drop it (the frames are RGB anyway).
+            frames[0].info.pop("background", None)
             for q in (60, 48, 38, 30):
                 frames[0].save(anim, "WEBP", save_all=True, append_images=frames[1:],
                                duration=durations, loop=0, quality=q, method=4)
