@@ -114,6 +114,22 @@ thumb: "/assets/thumbs/di-mora-p2-custom-dashboard.webp"
   <figure><img src="/assets/media/2019/06/36227108_1798983373501417_1493018511415443456_n.jpg" width="960" height="640" alt="The front of the car at the unveiling: the Hoosier tyre, the red front suspension and the nose."><figcaption>Photo: CLiCK</figcaption></figure>
 </div>
 
+<h2>2026 rebuild</h2>
+<p>
+  The dash's board files and firmware did not survive, so in 2026 I rebuilt them from the CAD, the photos and the
+  2018 report, as a documented reconstruction rather than a copy of the original. The board keeps the Teensy 3.5 and
+  sits on the auxiliary CAN bus; its outline comes from the recovered dash CAD. It drives the eight shift lights
+  through a level shifter, the 4-digit display and the OLED over I2C, and the gear digit through a driver chip, with
+  a 3 A buck regulator sized for the LEDs at full white. The firmware handles the shift lights (per-gear thresholds,
+  flashing at the limiter), warning priorities (oil pressure, coolant temperature, throttle and BSPD faults),
+  display pages and daylight brightness, and it is tested on a PC before it is built for the Teensy. The board has
+  been routed and passes KiCad's checks, but it has not been made or run.
+</p>
+<figure>
+  <img src="{{ media }}recon_dash_pcb.webp" width="1400" height="843" loading="lazy" alt="KiCad 3D render of the rebuilt dashboard board: a long, narrow two-layer board with the Teensy 3.5, the LED driver, connectors along the edges and mounting holes matching the dash panel.">
+  <figcaption>The rebuilt dashboard board (2026 reconstruction, routed but not built)</figcaption>
+</figure>
+
 <h2>What I learned</h2>
 <ul>
   <li>For a driver at speed, a bright 7-segment digit and a row of LEDs beat a graphic screen. The OLED is only for things
@@ -125,9 +141,11 @@ thumb: "/assets/thumbs/di-mora-p2-custom-dashboard.webp"
 <h2>Files and code</h2>
 <ul>
   <li><a href="{{ repo }}/tree/main/cad" target="_blank" rel="noopener">cad/</a>: meshes of the dash, the switch panel and the steering wheel, recovered from the team's January 2018 SolidWorks assembly</li>
+  <li><a href="{{ repo }}/tree/main/hardware/dashboard" target="_blank" rel="noopener">hardware/dashboard/</a>: the 2026 board (KiCad 9, routed), with Gerbers, the BOM and a table of what came from 2018 and what was assumed</li>
+  <li><a href="{{ repo }}/tree/main/firmware/dashboard" target="_blank" rel="noopener">firmware/dashboard/</a>: the 2026 firmware (PlatformIO) and its tests</li>
   <li><a href="{{ repo }}" target="_blank" rel="noopener">di-mora-p2</a>: the repository for the car's electrical system</li>
 </ul>
 <p>
-  The dash's Altium files and firmware were not in the backups I recovered, so only the CAD and the photos are
-  available.
+  The original Altium files and firmware were not in the backups I recovered; the board and firmware above are 2026
+  reconstructions.
 </p>

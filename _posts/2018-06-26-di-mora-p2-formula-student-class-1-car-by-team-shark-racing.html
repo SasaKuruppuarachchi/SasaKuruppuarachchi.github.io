@@ -239,6 +239,21 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
   <figcaption>Haltech ESP with a base fuel table, manifold pressure against engine speed. This is a starting map, not the final tune.</figcaption>
 </figure>
 
+<h3>Wiring and the shutdown circuit</h3>
+<p>
+  I designed the car's wiring harness in 2018, but the drawings were lost. In 2026 I redrew it as a documented
+  reconstruction: power distribution with the fuse and relay sizing, the two CAN buses, and nine sub-harnesses with
+  wire gauges and lengths taken from the car CAD. The Formula Student shutdown circuit runs in series through the
+  master switch, the side shutdown button, the inertia switch, the cockpit E-stop, the brake over-travel switch and
+  the BSPD relay. Opening any of them drops the main relay and cuts ignition, fuel and the throttle motor. A script
+  checks every harness pin against the boards it connects to. The ECU and engine connector pin numbers still need to
+  be checked against the manufacturers' diagrams.
+</p>
+<figure>
+  <img src="{{ media }}recon_shutdown_circuit.webp" width="1800" height="805" loading="lazy" alt="Block diagram of the shutdown circuit: a fuse, then the side shutdown button, inertia switch, cockpit E-stop, brake over-travel switch and the ETC board's BSPD relay in series, ending at the main relay coil. Below it, the brake-light circuit and the start interlock.">
+  <figcaption>The shutdown circuit, brake light and start interlock, from the 2026 harness reconstruction</figcaption>
+</figure>
+
 <h2>Videos</h2>
 <div class="video-container text-width">
 	<iframe
@@ -344,8 +359,10 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
 <h2>Files and code</h2>
 <ul>
   <li><a href="{{ repo }}/tree/main/cad" target="_blank" rel="noopener">cad/</a>: the car as STEP (exact geometry) and GLB, plus the subsystem meshes, recovered from the January 2018 SolidWorks assembly</li>
-  <li><a href="{{ repo }}/tree/main/hardware/etc-bspd" target="_blank" rel="noopener">hardware/etc-bspd/</a>: the ETC and BSPD board (Altium original and KiCad conversion)</li>
-  <li><a href="{{ repo }}/tree/main/daq" target="_blank" rel="noopener">daq/</a>: data-acquisition code, starting with the tyre-temperature camera</li>
+  <li><a href="{{ repo }}/tree/main/hardware/etc-bspd" target="_blank" rel="noopener">hardware/etc-bspd/</a>: the ETC and BSPD board (Altium original, KiCad conversion and a 2026 revision)</li>
+  <li><a href="{{ repo }}/tree/main/daq" target="_blank" rel="noopener">daq/</a>: the data-acquisition system: the 2018 tyre-temperature code and the 2026 reconstruction (boards, firmware, ground station)</li>
+  <li><a href="{{ repo }}/tree/main/hardware" target="_blank" rel="noopener">hardware/</a> and <a href="{{ repo }}/tree/main/firmware" target="_blank" rel="noopener">firmware/</a>: 2026 reconstructions of the dashboard, the gear controller and a revised ETC and BSPD</li>
+  <li><a href="{{ repo }}/tree/main/harness" target="_blank" rel="noopener">harness/</a>: the 2026 wiring and harness design</li>
   <li><a href="{{ repo }}/tree/main/docs/solenoid" target="_blank" rel="noopener">docs/solenoid/</a>: the solenoid calculations and design notes</li>
   <li><a href="{{ repo }}" target="_blank" rel="noopener">di-mora-p2</a>: the whole repository</li>
 </ul>

@@ -204,6 +204,22 @@ thumb: "/assets/thumbs/di-mora-p2-custom-solenoid-for-pedal-shift-transmission.w
   <p class="small">Team SHARK Racing on Facebook (<a href="https://www.facebook.com/TeamSHARKRacing/videos/984056065079811/" target="_blank" rel="noopener">open the video</a>).</p>
 </div>
 
+<h2>2026 rebuild of the gear controller</h2>
+<p>
+  Only the driver schematic image above survived from the gear controller. In 2026 I rebuilt it as a documented
+  reconstruction: a Teensy 3.2 on the auxiliary CAN bus, four low-side channels (gear up, gear down, and the clutch
+  and a spare, not fitted by default) with 100 V MOSFETs and proper gate drivers in place of the opto-isolator
+  drive, current sensing on each channel, and a fast-decay clamp that lets a coil release in about 12 ms instead of
+  about 50 ms. The 48 V still comes from the external boost converter. The firmware runs the shift sequences:
+  an ignition or throttle cut on upshifts and a throttle blip on downshifts, both requested over CAN, plus gear
+  sensing, over-rev interlocks and a thermal model of the aluminium coils. The board is routed and passes KiCad's
+  checks; it has not been built.
+</p>
+<figure>
+  <img src="{{ media }}recon_gcu_pcb.webp" width="1400" height="1050" loading="lazy" alt="KiCad 3D render of the rebuilt gear controller: a two-layer board with the 48 V input and bulk capacitors along one edge, four MOSFET channels across the middle, the Teensy 3.2 at the back and connectors for the solenoids, paddles and gear sensor.">
+  <figcaption>The rebuilt gear controller (2026 reconstruction, routed but not built)</figcaption>
+</figure>
+
 <h2>What I learned</h2>
 <ul>
   <li>Measure the load before choosing the actuator. The 230 N figure ruled out most of the catalogue on its own.</li>
@@ -219,5 +235,6 @@ thumb: "/assets/thumbs/di-mora-p2-custom-solenoid-for-pedal-shift-transmission.w
 <ul>
   <li><a href="{{ repo }}/tree/main/docs/solenoid" target="_blank" rel="noopener">docs/solenoid/</a>: the coil calculation, the actuator trade study and the design notes for the clutch and gear solenoids</li>
   <li><a href="{{ repo }}/tree/main/cad" target="_blank" rel="noopener">cad/</a>: meshes recovered from the team's January 2018 SolidWorks assembly, including the gear actuator and the paddle shifter</li>
+  <li><a href="{{ repo }}/tree/main/hardware/gear-shift-controller" target="_blank" rel="noopener">hardware/gear-shift-controller/</a> and <a href="{{ repo }}/tree/main/firmware/gear-controller" target="_blank" rel="noopener">firmware/gear-controller/</a>: the 2026 reconstruction of the solenoid driver board and its firmware</li>
   <li><a href="{{ repo }}" target="_blank" rel="noopener">di-mora-p2</a>: the repository for the car's electrical system</li>
 </ul>

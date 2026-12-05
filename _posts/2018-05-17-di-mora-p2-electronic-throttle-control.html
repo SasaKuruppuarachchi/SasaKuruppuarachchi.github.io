@@ -179,6 +179,22 @@ thumb: "/assets/thumbs/di-mora-p2-electronic-throttle-control.webp"
   The full list is in the design-review notes in the repository. Please do not build this revision for a car as it is.
 </p>
 
+<h2>2026 revision</h2>
+<p>
+  In 2026 I drew a new revision that fixes the problems listed above, and rewrote the lost firmware. It keeps the
+  Teensy 3.2 and drives the throttle motor through an external IBT-2 H-bridge, as the built board did. The CAN
+  transceiver is on the real CAN pins. The BSPD is rebuilt with rail-to-rail comparators, an RC timer and a latch
+  with a power-on reset, on its own 5 V supply, so it works without the micro-controller. It opens the shutdown
+  circuit through a relay and also disables the motor bridge. The firmware checks both pedal sensors and both
+  throttle sensors for plausibility, runs a PID position loop with feed-forward for the return spring, and handles
+  the gear controller's blip and cut requests and the limp modes. It is tested on a PC before it is built for the
+  Teensy. The board is routed and passes KiCad's checks; it has not been built.
+</p>
+<figure>
+  <img src="{{ media }}recon_etc_2026_pcb.webp" width="1301" height="926" loading="lazy" alt="KiCad 3D render of the 2026 ETC and BSPD board: a two-layer board with harness connectors along the top edge, two relays on the right, the BSPD comparators and test points in the middle, and the Teensy 3.2 along the bottom.">
+  <figcaption>The 2026 revision of the ETC and BSPD board (routed, not built)</figcaption>
+</figure>
+
 <h2>On the car</h2>
 <div class="two-up">
   <figure><img src="{{ media }}pedal_box.webp" width="1600" height="900" alt="The team's pedal box on a bench: a perforated base plate with the accelerator pedal."><figcaption>The pedal box, designed by the mechanical team. Still: TeamSHARK Racing, <em>The story behind the FIRE DEMON</em>.</figcaption></figure>
@@ -195,6 +211,9 @@ thumb: "/assets/thumbs/di-mora-p2-electronic-throttle-control.webp"
   <li><a href="{{ repo }}/tree/main/hardware/etc-bspd/docs" target="_blank" rel="noopener">hardware/etc-bspd/docs/</a>: the circuit description, the reconstructed revision history and the design-review notes</li>
   <li><a href="{{ repo }}" target="_blank" rel="noopener">di-mora-p2</a>: the repository for the car's electrical system</li>
 </ul>
+<ul>
+  <li><a href="{{ repo }}/tree/main/hardware/etc-bspd/rev-2026" target="_blank" rel="noopener">hardware/etc-bspd/rev-2026/</a> and <a href="{{ repo }}/tree/main/firmware/etc" target="_blank" rel="noopener">firmware/etc/</a>: the 2026 revision and the rewritten firmware</li>
+</ul>
 <p>
-  The ETC firmware and the files for the routed and built revisions were not in the backups I recovered.
+  The 2018 firmware and the files for the routed and built revisions were not in the backups I recovered.
 </p>

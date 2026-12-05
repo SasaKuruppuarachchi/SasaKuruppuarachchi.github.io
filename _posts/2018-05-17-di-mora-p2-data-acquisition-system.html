@@ -192,8 +192,11 @@ thumb: "/assets/thumbs/di-mora-p2-data-acquisition-system.webp"
 <ul>
   <li><strong>Hardware:</strong> KiCad 9 schematics for the main control board (Teensy 3.6, two CAN transceivers, XTend
     radio, GPS, IMU), the wheel sensor board (Teensy 3.2, Hall wheel speed, damper position, AMG8833 tyre camera,
-    brake-disc IR) and the power management board (LT3501 buck, two ACS713 current sensors). All three pass KiCad's
-    electrical rules check; the PCB layouts are not done yet.</li>
+    brake-disc IR) and the power management board (LT3501 buck, two ACS713 current sensors). All three are laid out
+    and routed as two-layer boards, and pass KiCad's electrical and design rules checks.</li>
+  <li><strong>Wiring:</strong> the whole car's harness, drawn as nine sub-harnesses with lengths taken from the car
+    CAD, the two CAN buses with their terminations, and a script that checks every harness pin against the
+    boards.</li>
   <li><strong>Firmware:</strong> PlatformIO projects for the main board and the wheel node, built by CI, with the CAN1
     messages defined in a DBC file and the C code generated from it.</li>
   <li><strong>Software:</strong> a Python ground station (telemetry receiver, live dashboard, SD log converter) and the
@@ -211,6 +214,14 @@ thumb: "/assets/thumbs/di-mora-p2-data-acquisition-system.webp"
   <img src="{{ media }}recon_ekf_sim.webp" width="1300" height="1300" loading="lazy" alt="Six plots from a simulated lap: the track map with GPS fixes and the EKF path, position error over time with GPS errors scattered around 1 to 2 m and the EKF error mostly below 0.5 m, speed, yaw error, and the gyro and accelerometer bias estimates converging to their simulated values.">
   <figcaption>The reconstructed EKF on a simulated lap with noisy GPS. This is synthetic data that checks the code, not a
     measurement of the car.</figcaption>
+</figure>
+<div class="two-up">
+  <figure><img src="{{ media }}recon_main_pcb.webp" width="1176" height="840" loading="lazy" alt="KiCad 3D render of the routed main control board, with the Teensy 3.6 footprint, two CAN transceivers and module headers."><figcaption>Main control board, routed (2026)</figcaption></figure>
+  <figure><img src="{{ media }}recon_wheel_pcb.webp" width="1176" height="840" loading="lazy" alt="KiCad 3D render of the small routed wheel sensor board with the Teensy 3.2 footprint and its connectors."><figcaption>Wheel sensor board, routed (2026)</figcaption></figure>
+</div>
+<figure>
+  <img src="{{ media }}recon_can_topology.webp" width="1800" height="741" loading="lazy" alt="Diagram of the two CAN buses: CAN0 between the Haltech ECU, the main board and the wideband controller, and CAN1 linking the main board, dashboard, ETC, gear controller and the four wheel boards, with a 120 ohm terminator at each end.">
+  <figcaption>The CAN topology from the 2026 harness design</figcaption>
 </figure>
 <p>
   The reconstruction has not run on hardware yet. Everything is in
@@ -232,6 +243,7 @@ thumb: "/assets/thumbs/di-mora-p2-data-acquisition-system.webp"
 <ul>
   <li><a href="{{ repo }}/tree/main/daq" target="_blank" rel="noopener">daq/</a>: the Grid-EYE tyre-temperature firmware and the Processing viewer with the bicubic interpolation</li>
   <li><a href="{{ repo }}/tree/main/docs" target="_blank" rel="noopener">docs/</a>: the system architecture and notes</li>
+  <li><a href="{{ repo }}/tree/main/harness" target="_blank" rel="noopener">harness/</a>: the 2026 wiring and harness design</li>
   <li><a href="{{ repo }}" target="_blank" rel="noopener">di-mora-p2</a>: the repository for the car's electrical system</li>
 </ul>
 <p>
