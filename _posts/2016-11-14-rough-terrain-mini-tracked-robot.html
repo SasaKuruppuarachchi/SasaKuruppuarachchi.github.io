@@ -1,18 +1,319 @@
 ---
 layout: post
-title: "ROUGH TERRAIN MINI TRACKED ROBOT"
+title: "Rough-Terrain Mini Tracked Robot, Rebuilt: Pololu Tracks, a Front Gripper, CAD, Firmware and Simulation"
 date: 2016-11-14 15:34:33
 categories: ["Projects: Other", "Projects: Robotic"]
-tags: ["Sasanka Kuruppuarachchi", "Tracked robot"]
+tags: ["Sasanka Kuruppuarachchi", "Tracked robot", "Arduino", "Firmware", "CAD", "Laser cutting", "3D printing", "Gripper", "Software-in-the-Loop", "Mobile Robots"]
 original_url: "https://sasakuruppu.wordpress.com/?p=185"
-cover: "/assets/media/2019/06/dsc_510171.jpg"
-abstract: "This is a Arduino based tracked robot designed to be as compact as possible. Fully perspex chassis makes it easy to assemble and Rugged."
+cover: "/assets/media/2016/11/tracked/tracked_cover.gif"
+abstract: "A compact Arduino tracked robot with a clear perspex chassis, rebuilt as a complete, buildable design the way it was built in 2016: Pololu silicone tracks, two encoder gearmotors coaxial with the drive sprockets at opposite ends, and a servo front gripper. Laser-cut plates and printed parts in parametric CAD, a fastener list counted from the model, generated wiring, firmware with a hardware-independent core, and a terrain simulation in which that firmware drives over bumps, a ramp and rubble."
 status: Finished
 visibility: Published
 thumb: "/assets/thumbs/rough-terrain-mini-tracked-robot.webp"
+thumb_anim: "/assets/thumbs/rough-terrain-mini-tracked-robot.anim.webp"
 ---
-<div class="wp-block-image"><figure ><img src="/assets/media/2019/06/dsc_510171.jpg" alt="" class="wp-image-186" /></figure></div>
+{%- assign media = "/assets/media/2016/11/tracked/" -%}
+<style>
+  .trk-fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .trk-fig svg { display: block; width: 100%; min-width: 620px; height: auto; }
+  .trk-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 1.2em 0 0; }
+</style>
 
-<p>This is a Arduino based tracked robot designed to be as compact as possible. Fully perspex chassis makes it easy to assemble and Rugged.  Track makes it maneuverable in rough terrains.</p>
+<figure>
+  <video controls playsinline preload="none" poster="{{ media }}tracked_demo_poster.jpg" aria-label="Simulated autonomous run of the tracked robot, gripper stowed, over speed bumps, a ramp and a rubble field, with the firmware's live state, sonar range, tilt, track speeds and a course map in a side panel">
+    <source src="{{ media }}tracked_demo.mp4" type="video/mp4">
+  </video>
+  <figcaption>The robot's own firmware driving the CAD model over a rough-terrain course: two speed bumps, a 15° ramp, a rubble field, then crates and walls it has to find with its sonar. Right: the firmware's live state, sonar, tilt, track speed loops and a map of the course.</figcaption>
+</figure>
+<p class="trk-links">
+  <a class="btn btn--primary" href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/cad/tracked_bot" target="_blank" rel="noopener">CAD, fabrication files and docs on GitHub</a>
+  <a class="btn btn--plain" href="{{ media }}tracked_demo.mp4" target="_blank" rel="noopener">Open the video</a>
+</p>
 
-<div class="tiled-gallery__gallery"><div class="tiled-gallery__row"><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="2160" data-id="187" data-link="https://sasakuruppu.wordpress.com/dsc_5159/" data-url="/assets/media/2019/06/dsc_5159.jpg" data-width="3840" src="/assets/media/2019/06/dsc_5159.jpg" /></figure></div><div class="tiled-gallery__col"><figure class="tiled-gallery__item"><img alt="" data-height="2160" data-id="188" data-link="https://sasakuruppu.wordpress.com/dsc_5160/" data-url="/assets/media/2019/06/dsc_5160.jpg" data-width="3840" src="/assets/media/2019/06/dsc_5160.jpg" /></figure></div></div></div>
+<p>
+  In 2016 I built a small Arduino tracked robot meant to be as compact as possible: a clear perspex chassis that is
+  easy to assemble and rugged, Pololu silicone tracks, two encoder gearmotors sitting right on the drive sprockets,
+  and a small servo gripper at the front. The design files are long gone. What survived are the three photos at the
+  end of this page and my memory of how it was put together.
+</p>
+<p>
+  I rebuilt it, working with Claude Code, as a design anyone can build: parametric CAD with every plate, printed part
+  and screw, laser-cutting and printing files, a fastener list counted from the model, a generated wiring diagram, new
+  Arduino firmware, and a simulation of the robot on rough terrain driven by that same firmware. A first pass worked
+  from the photos alone and guessed timing belts, road wheels and a belt tensioner; this version follows the robot as it
+  was actually built. Purchased parts are modelled from their datasheets and drawings, and the repository marks the
+  numbers that are still estimates.
+</p>
+
+<ul class="facts">
+  <li class="fact"><p class="fact__k">Chassis</p><p class="fact__v">9 plates</p><p class="fact__s">4 mm clear acrylic, tab-and-slot and M3 T-slot joints</p></li>
+  <li class="fact"><p class="fact__k">Mass</p><p class="fact__v">0.66 kg</p><p class="fact__s">CoM 53 mm up, inside the tracks with a 50 g cube in the gripper</p></li>
+  <li class="fact"><p class="fact__k">Simulated run</p><p class="fact__v">9.5 m</p><p class="fact__s">in 75 s over bumps, ramp and rubble, on the robot's firmware</p></li>
+</ul>
+
+<h2>System overview</h2>
+<p>
+  As with my rebuilt SLRC robots, the firmware is split into a hardware-independent <em>core</em> in plain C++11 and a
+  thin Arduino layer that reads the sensors and drives the motors and servos. The core never touches hardware, so the
+  same compiled logic runs on the robot, in host unit tests and in the terrain simulation.
+</p>
+<figure>
+  <div class="trk-fig">
+  <svg viewBox="0 0 780 540" role="img" aria-labelledby="trk-ov-t trk-ov-d" font-family="var(--font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif)">
+    <title id="trk-ov-t">System overview</title>
+    <desc id="trk-ov-d">Three layers. Design: SolidCraft CAD generated from one Python geometry file, fabrication files (laser-cut DXFs, print-ready PETG parts, a fastener list counted from the CAD), and generated wiring and bill of materials. The firmware core in plain C++11: per-track quadrature encoders and speed PI, IMU heading hold, sonar scan and turn, stall, no-progress and tilt recovery, gripper joints and presets, battery monitor, and a serial and Bluetooth command protocol. The same core runs on four targets: the Arduino Mega on the robot, host unit tests on a 2-D plant, a CPU terrain simulation with a software renderer, and an Isaac Sim model.</desc>
+    <style>
+      .tk-card { fill: var(--surface); stroke: var(--sep); stroke-width: 1; }
+      .tk-k { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; fill: var(--text-3); }
+      .tk-h { font-size: 15px; font-weight: 600; fill: var(--text); }
+      .tk-b { font-size: 13px; fill: var(--text-2); }
+      .tk-s { font-size: 13px; font-weight: 600; fill: var(--text); }
+      .tk-chip { fill: var(--accent-tint); }
+      .tk-c { font-size: 12.5px; fill: var(--accent-text); }
+      .tk-arrow { stroke: var(--text-3); stroke-width: 1.5; fill: none; marker-end: url(#trk-ov-ah); }
+      .tk-bar-p { fill: var(--purple); } .tk-bar-a { fill: var(--accent); } .tk-bar-g { fill: var(--green); } .tk-bar-o { fill: var(--orange); }
+    </style>
+    <defs>
+      <marker id="trk-ov-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--text-3)"/>
+      </marker>
+    </defs>
+
+    <text class="tk-k" x="0" y="12">DESIGN</text>
+    <g>
+      <rect class="tk-card" x="0" y="22" width="252" height="96" rx="14"/>
+      <rect class="tk-bar-p" x="0" y="34" width="4" height="72" rx="2"/>
+      <text class="tk-h" x="18" y="46">CAD in SolidCraft</text>
+      <text class="tk-b" x="18" y="68">187 bodies from one Python</text>
+      <text class="tk-b" x="18" y="86">geometry file; purchased parts</text>
+      <text class="tk-b" x="18" y="104">from their datasheets</text>
+    </g>
+    <g>
+      <rect class="tk-card" x="264" y="22" width="252" height="96" rx="14"/>
+      <rect class="tk-bar-p" x="264" y="34" width="4" height="72" rx="2"/>
+      <text class="tk-h" x="282" y="46">Fabrication files</text>
+      <text class="tk-b" x="282" y="68">Laser-cut DXFs (the outlines the</text>
+      <text class="tk-b" x="282" y="86">CAD is built from), PETG parts,</text>
+      <text class="tk-b" x="282" y="104">fasteners counted from the model</text>
+    </g>
+    <g>
+      <rect class="tk-card" x="528" y="22" width="252" height="96" rx="14"/>
+      <rect class="tk-bar-p" x="528" y="34" width="4" height="72" rx="2"/>
+      <text class="tk-h" x="546" y="46">Wiring and parts list</text>
+      <text class="tk-b" x="546" y="68">Diagram and pin table generated</text>
+      <text class="tk-b" x="546" y="86">and checked against the sketch's</text>
+      <text class="tk-b" x="546" y="104">pin constants</text>
+    </g>
+    <path class="tk-arrow" d="M390,122 L390,148"/>
+
+    <text class="tk-k" x="0" y="166">FIRMWARE CORE · PLAIN C++11, NO ARDUINO HEADERS</text>
+    <rect class="tk-card" x="0" y="176" width="780" height="162" rx="14"/>
+    <rect class="tk-bar-a" x="0" y="188" width="4" height="138" rx="2"/>
+    <text class="tk-h" x="18" y="202">tracked_core · skid-steer track drive and front gripper</text>
+    <g>
+      <rect class="tk-chip" x="18" y="216" width="242" height="30" rx="8"/><text class="tk-c" x="30" y="236">4× quadrature, 2800 counts/turn</text>
+      <rect class="tk-chip" x="270" y="216" width="242" height="30" rx="8"/><text class="tk-c" x="282" y="236">Per-track speed PI + feed-forward</text>
+      <rect class="tk-chip" x="522" y="216" width="240" height="30" rx="8"/><text class="tk-c" x="534" y="236">IMU heading hold, tilt limits</text>
+      <rect class="tk-chip" x="18" y="254" width="242" height="30" rx="8"/><text class="tk-c" x="30" y="274">Sonar: slow down, scan, turn</text>
+      <rect class="tk-chip" x="270" y="254" width="242" height="30" rx="8"/><text class="tk-c" x="282" y="274">Stall and no-progress back-off</text>
+      <rect class="tk-chip" x="522" y="254" width="240" height="30" rx="8"/><text class="tk-c" x="534" y="274">Gripper joints, grab and release</text>
+      <rect class="tk-chip" x="18" y="292" width="744" height="30" rx="8"/><text class="tk-c" x="30" y="312">ASCII protocol over USB and Bluetooth: drive, tank, gripper, auto, stop, status stream, gains · watchdog · 3S battery cut-off</text>
+    </g>
+
+    <path class="tk-arrow" d="M93,342 L93,378"/>
+    <path class="tk-arrow" d="M291,342 L291,378"/>
+    <path class="tk-arrow" d="M489,342 L489,378"/>
+    <path class="tk-arrow" d="M687,342 L687,378"/>
+
+    <g>
+      <rect class="tk-card" x="0" y="384" width="186" height="150" rx="14"/>
+      <rect class="tk-bar-g" x="0" y="396" width="4" height="126" rx="2"/>
+      <text class="tk-h" x="16" y="408">The robot</text>
+      <text class="tk-b" x="16" y="430">Arduino Mega HAL:</text>
+      <text class="tk-b" x="16" y="448">encoder ISRs, TB6612,</text>
+      <text class="tk-b" x="16" y="466">two servos, sonar, IMU,</text>
+      <text class="tk-b" x="16" y="484">HC-05, battery sense</text>
+      <text class="tk-s" x="16" y="514">32.2 KB flash</text>
+    </g>
+    <g>
+      <rect class="tk-card" x="198" y="384" width="186" height="150" rx="14"/>
+      <rect class="tk-bar-g" x="198" y="396" width="4" height="126" rx="2"/>
+      <text class="tk-h" x="214" y="408">Unit tests</text>
+      <text class="tk-b" x="214" y="430">Host build via ctypes,</text>
+      <text class="tk-b" x="214" y="448">2-D DC-motor and</text>
+      <text class="tk-b" x="214" y="466">skid-steer plant, joint</text>
+      <text class="tk-b" x="214" y="484">mapping checks</text>
+      <text class="tk-s" x="214" y="514">23 / 23 pass</text>
+    </g>
+    <g>
+      <rect class="tk-card" x="396" y="384" width="186" height="150" rx="14"/>
+      <rect class="tk-bar-o" x="396" y="396" width="4" height="126" rx="2"/>
+      <text class="tk-h" x="412" y="408">Terrain simulation</text>
+      <text class="tk-b" x="412" y="430">Height-map course, track</text>
+      <text class="tk-b" x="412" y="448">outline from the CAD,</text>
+      <text class="tk-b" x="412" y="466">3-D sonar rays, software</text>
+      <text class="tk-b" x="412" y="484">renderer of the CAD</text>
+      <text class="tk-s" x="412" y="514">the video above</text>
+    </g>
+    <g>
+      <rect class="tk-card" x="594" y="384" width="186" height="150" rx="14"/>
+      <rect class="tk-bar-o" x="594" y="396" width="4" height="126" rx="2"/>
+      <text class="tk-h" x="610" y="408">Isaac Sim model</text>
+      <text class="tk-b" x="610" y="430">PhysX articulation,</text>
+      <text class="tk-b" x="610" y="448">7 driven wheels per</text>
+      <text class="tk-b" x="610" y="466">track trace the loop,</text>
+      <text class="tk-b" x="610" y="484">raycast sonar</text>
+      <text class="tk-s" x="610" y="514">ready, not yet run</text>
+    </g>
+  </svg>
+  </div>
+  <figcaption>System overview. The CAD, the cut files and the simulation share one geometry source, and the firmware core that drives the simulation is the one flashed to the robot.</figcaption>
+</figure>
+
+<h2>Hardware, rebuilt in CAD</h2>
+<p>
+  The robot is built around a Pololu 30T track set: per side one white silicone track, a drive sprocket and an idler
+  sprocket, 35 mm across, 85 mm apart. The track is elastic, so there is no tensioner, and the idler simply turns on the
+  Pololu shoulder bolt in the side panel. Each drive sprocket sits directly on the shaft of an N20 encoder gearmotor
+  that runs across the robot. One motor drives the left track from the rear and the other drives the right track from
+  the front, so the two motors pass each other between the side panels without colliding.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}tracked_cad_front.webp" width="900" height="554" alt="CAD model of the tracked robot from the front right, with see-through acrylic plates: white Pololu tracks, the HC-SR04 sonar on a mast above the Arduino Mega, the shoulder servo on the right side panel and the orange gripper with its two hanging fingers at the front."><figcaption>Front: sonar mast, Mega on top, shoulder servo and gripper</figcaption></figure>
+  <figure><img src="{{ media }}tracked_cad_rear.webp" width="900" height="550" alt="CAD model of the tracked robot from the rear left: the slanted roof bridge with the power switch, start button, LED and buzzer above the Mega's USB port, and the two buck converters on the deck."><figcaption>Rear: roof bridge with switch, button, LED and buzzer</figcaption></figure>
+</div>
+<div class="two-up">
+  <figure><img src="{{ media }}tracked_cad_underside.webp" width="900" height="553" alt="Underside of the CAD model: the two silicone tracks, the orange printed motor clamps at opposite ends of the robot, the drive sprockets on the motor shafts and the idlers on their shoulder bolts, and the battery on the belly plate between them."><figcaption>From below: motors at opposite ends, battery between them</figcaption></figure>
+  <figure><img src="{{ media }}tracked_cad_side.webp" width="900" height="480" alt="Side view of the CAD model: the track around a toothed drive sprocket and an idler, the deck just above the track, the stacked perspex levels with the Mega on top, the shoulder servo and the gripper at the front."><figcaption>Side: track, deck, the stacked levels and the gripper</figcaption></figure>
+</div>
+<ul>
+  <li><strong>The motor.</strong> The Pololu drive sprocket is a press fit on a 3 mm D shaft, which an N20 gearmotor has
+    natively. I used the same 12 V, 100:1 N20 with a magnetic encoder as on my rebuilt ATMoBOT. Its gearbox passes through a snug
+    window in the side panel right next to the sprocket, so the track load goes straight into the panel, and a printed
+    two-part clamp holds the motor can. At stall it pushes about 8.7 N at each track, several times what a 0.7 kg robot
+    needs to climb a 20° slope and skid-turn, and its encoder gives 2800 counts per sprocket turn.</li>
+  <li><strong>Levels.</strong> The battery (3S, 1200 mAh) and a TB6612FNG motor driver sit on the belly plate between the
+    motors. The deck covers both tracks, 4 mm above them, and carries the two buck converters (5 V for the logic, 6 V for
+    the servos), the IMU and the Bluetooth module. Tall clear side panels hold the top plate with the Arduino Mega, the
+    slanted roof bridge, and at their front ends the gripper.</li>
+  <li><strong>Small driver.</strong> The TB6612FNG fits beside the battery, loses about 0.3 V instead of the 2 V of an L298N,
+    and handles the N20's 0.8 A stall current.</li>
+  <li><strong>Clearance.</strong> The tracks put the axles 19.5 mm above the ground, so the robot clears 11 to 13 mm under its
+    side panels, motor clamps and belly. That sets how rough the ground can be.</li>
+</ul>
+
+<h2>The front gripper</h2>
+<p>
+  The gripper reuses the mechanism of the ATMoBOT gripper, scaled down. The arm pivots between the front ends of the two
+  tall side panels on a pair of 623 bearings. An MG90S servo set into the right panel drives a 24-tooth sector on the arm
+  hub through a 16-tooth gear, so the arm turns two-thirds of the servo angle with 1.5 times the torque. In the head, an
+  SG90 turns a pinion between two racks, and each rack carries one finger, so the two fingers always move apart or
+  together by the same amount. The fingers hang below the head, which lets the arm stay almost level while it grips an
+  object on the ground in front of the tracks.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}tracked_cad_grip.webp" width="900" height="542" alt="CAD model with the arm almost level and the two fingers closed on a red 50 mm cube resting on the ground in front of the tracks."><figcaption>Gripping the 50 mm design cube on the ground</figcaption></figure>
+  <figure><img src="{{ media }}tracked_cad_carry.webp" width="900" height="453" alt="Side view of the CAD model carrying the red cube with the arm raised, the cube held clear of the ground in front of the tracks."><figcaption>Carrying it with the arm raised</figcaption></figure>
+</div>
+<ul>
+  <li><strong>Joints and stops.</strong> The arm moves from −8° to +40° in the firmware, with hard stops at −12° and +44° from
+    a pin that runs in an arc slot cut into the left panel. The fingers open from 44 to 72 mm, with hard stops at 41 mm
+    (the fingers meet the head) and 74 mm (lugs on the racks reach the ends of their grooves).</li>
+  <li><strong>Design payload.</strong> A 50 mm cube of 50 g. The arm needs about 0.23 kg·cm at the servo to hold it, a small
+    fraction of what an MG90S gives. With the cube gripped on the ground, the centre of mass moves only 7 mm forward and
+    stays well inside the tracks; the robot would have to tilt more than 30° before it tipped.</li>
+  <li><strong>Checked in the CAD.</strong> The arm and fingers were moved to every combination of their hard stops and checked
+    for collisions with the rest of the robot, and none of the moving parts touches anything they shouldn't.</li>
+</ul>
+
+<h2>Fabrication: laser-cut perspex and printed PETG</h2>
+<p>
+  Every plate is drawn once, in a Python geometry file, as an outline with its tabs, slots, T-slots and holes. The same
+  outline is written out as the DXF for the laser cutter and inserted into the CAD sketch the plate is extruded from, so
+  the cut parts and the model cannot drift apart. All nine plates nest on one 400 × 248 mm sheet of 4 mm clear acrylic,
+  with 5.9 m of cutting.
+</p>
+<figure>
+  <img src="{{ media }}tracked_cut_sheet.webp" width="800" height="496" alt="The laser-cutting layout: two identical side panels, the top plate, roof bridge, belly plate, sonar mast, the deck and the two tall walls, one with the arc slot of the arm stop and one with the window for the shoulder servo, with their slots, tabs, T-slots and holes, nested on one sheet.">
+  <figcaption>The cut sheet: nine plates on one 400 × 248 mm sheet of 4 mm clear acrylic.</figcaption>
+</figure>
+<p>
+  The T-slots take an M3 × 12 screw and a standard nut, the classic joint the 2016 robot used. Tab slots are drawn 0.2 mm
+  oversize for a snug fit with typical laser kerf. The printed parts are PETG: the two motor clamps, the arm with its
+  gear sector and gripper head in one piece, the servo gear, pinion, racks, fingers and a head cover. Altogether that is
+  12 printed parts, about 42 g and 4.5 hours of printing. The fastener list is counted from the screw and nut bodies in
+  the CAD: 51 screws, 30 nuts and nine heat-set inserts.
+</p>
+
+<h2>Wiring</h2>
+<p>
+  The wiring diagram and pin table are generated from a netlist, and the generator fails if a pin constant in the
+  Arduino sketch disagrees with it. Both channels of both encoders sit on external-interrupt pins for full quadrature
+  decoding, which is why the Bluetooth module moved to the Mega's second serial port. The motor PWM runs on one timer
+  and the two servos on another, so they never interfere.
+</p>
+<figure>
+  <img src="{{ media }}tracked_wiring.svg" width="1560" height="1760" alt="Wiring diagram of the tracked robot: the Arduino Mega 2560 in the centre connected to both N20 motor encoders, the TB6612FNG driver, the HC-SR04 sonar, MPU-6050 IMU, HC-05 Bluetooth module, shoulder and gripper servos, start button, status LED, buzzer and battery divider, with the power distribution from the 3S LiPo through a switch and fuse to the 5 V and 6 V buck converters below.">
+  <figcaption>Wiring and power distribution, generated and checked against the firmware's pin constants (click to zoom).</figcaption>
+</figure>
+
+<h2>Firmware</h2>
+<ul>
+  <li><strong>Track speed control.</strong> Each track has a feed-forward motor model plus a PI loop on its quadrature encoder.
+    In the unit tests, a 1.5 N drag on one track and a 15 % weaker motor on the other leave at most 12 mm/s of error with
+    the loop, against more than 40 mm/s with feed-forward alone.</li>
+  <li><strong>Exploring on its own.</strong> It cruises at 220 mm/s holding its heading with the gyro, slows down as the sonar
+    range closes, and at 250 mm stops, looks 60° left and right, and turns towards the open side, or turns around.</li>
+  <li><strong>Rough ground.</strong> It slows down on slopes, backs off and turns away beyond 30° of pitch or 28° of roll, and
+    cuts the motors if it ends up on its side.</li>
+  <li><strong>Getting unstuck.</strong> A stalled track, or tracks that keep turning while the sonar picture does not change,
+    makes it back off and turn.</li>
+  <li><strong>The gripper.</strong> The core commands the arm angle and the finger gap, and the Arduino layer turns them into
+    servo pulses through the gear and rack ratios of the CAD, using the same small joint library as the ATMoBOT. One command
+    readies the gripper, one grabs and lifts, one lowers and releases. While it drives on its own, the arm stays stowed above
+    the ground, or raised if it is holding something. Bench commands set and store each servo's trim.</li>
+  <li><strong>Battery and links.</strong> It warns at 3.6 V per cell, stops at 3.4 V, and takes commands over USB or
+    Bluetooth, with a watchdog that stops the tracks if the link goes quiet.</li>
+</ul>
+
+<h2>The simulation</h2>
+<p>
+  The course has two speed bumps, a 15° ramp, a rubble field, crates and walls. At every step the simulated robot settles
+  onto a 4 mm height map under the real lower outline of its tracks, taken from the CAD, and under its belly plate,
+  motor clamps, side panels and the stowed gripper. So it rocks over the bumps, climbs the ramp, and can be high-centred on
+  a rock. Each track is a model of the N20 motor loaded by the slope, rolling resistance and skid steering. The sonar is
+  three rays traced in 3-D from the mast, so it sees the ground when the robot pitches down. The firmware core runs in
+  the loop exactly as it does on the Mega.
+</p>
+<figure>
+  <img src="{{ media }}tracked_hud.webp" width="1280" height="720" alt="A frame of the simulation video: the tracked robot crossing the rubble field, with a side panel showing the state CRUISE, the sonar range bar, pitch and roll, both tracks' speeds against their references and PWM, the battery voltage and a top-down course map with the robot's trail.">
+  <figcaption>Crossing the rubble. The panel shows the firmware's state, the sonar range against its slow and stop distances, pitch and roll, each track's measured speed against its reference, and the trail on the course map.</figcaption>
+</figure>
+<div class="two-up">
+  <figure><img src="{{ media }}tracked_sim_bumps.webp" width="960" height="720" alt="The tracked robot pitching up as it climbs the second yellow speed bump."><figcaption>Over the second speed bump</figcaption></figure>
+  <figure><img src="{{ media }}tracked_sim_scan.webp" width="960" height="720" alt="The tracked robot stopped in front of a crate, turned to one side as it scans with its sonar."><figcaption>Scanning left and right in front of a crate</figcaption></figure>
+</div>
+<p>
+  The simulation also showed the cost of the low clearance. On a rubble field of rocks up to 26 mm high, the robot rests on
+  a rock with its tracks barely touching the ground and stays stuck. With rocks up to 16 mm, scaled to what the track set
+  can clear, it crosses the bumps, the ramp and the rubble in the 75-second run, scans five times at crates and walls,
+  and covers 9.5 m without backing off once. An Isaac Sim model of the robot is also in the repository, with each track
+  traced by seven driven wheels of the track's outer radius. The GPU on this machine was unavailable when the video was
+  made, so that model has not been run yet.
+</p>
+
+<h2>The original robot</h2>
+<p>Three photos of the 2016 robot.</p>
+<div class="gallery-grid">
+  <a href="/assets/media/2019/06/dsc_510171.jpg"><img src="{{ media }}photo_510171.webp" width="750" height="745" alt="The 2016 tracked robot on a desk: a clear perspex chassis with the Arduino Mega on the top plate under a slanted perspex roof, jumper wires, and rubber tracks with white sprockets and wheels."></a>
+  <a href="/assets/media/2019/06/dsc_5159.jpg"><img src="{{ media }}photo_5159.webp" width="1280" height="720" alt="Low view of the robot's end: the left track with a white toothed sprocket and a large white wheel, and a barrel gearmotor with a black encoder disc mounted across the chassis under the perspex deck, held with a cable tie."></a>
+  <a href="/assets/media/2019/06/dsc_5160.jpg"><img src="{{ media }}photo_5160.webp" width="1280" height="720" alt="The robot from a front corner on a tiled floor: perspex side walls with M3 screws and nuts, the red motor driver board under the deck, and the transverse gearmotor driving the far track's sprocket."></a>
+</div>
+
+<h2>In the repository</h2>
+<ul>
+  <li><a href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/cad/tracked_bot" target="_blank" rel="noopener">cad/tracked_bot/</a>: SolidCraft model, STEP, STL and GLB exports, assembly notes, laser-cut DXFs and print-ready STLs</li>
+  <li><a href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/hardware" target="_blank" rel="noopener">hardware/</a>: wiring diagram, pin table and the bill of materials (<code>BOM_tracked_bot.md</code>)</li>
+  <li><a href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/firmware/tracked_bot" target="_blank" rel="noopener">firmware/tracked_bot/</a>: the core, the Arduino sketch and its build</li>
+  <li><a href="https://github.com/SasaKuruppuarachchi/slrc2016-avengers/tree/main/sim/tracked" target="_blank" rel="noopener">sim/tracked/</a>: unit tests, the terrain simulation and renderer, and the Isaac Sim model</li>
+</ul>
