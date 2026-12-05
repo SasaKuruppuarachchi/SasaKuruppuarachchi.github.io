@@ -9,6 +9,10 @@ For each post in _posts/ with a `cover:` (or an inferred first image) this write
 
 and records them in the post's front matter as `thumb:` and `thumb_anim:`.
 
+The static poster is a frame of the cover. To use a different still for it, set
+`thumb_src: "/assets/..."` in the post's front matter (the animated preview still
+comes from the cover GIF).
+
 Run it after adding a post or changing a cover:
 
   python3 scripts/make_thumbs.py            # only missing / outdated thumbs
@@ -60,23 +64,29 @@ def resize(im: Image.Image, width: int) -> Image.Image:
     return im.resize((width, h), Image.LANCZOS)
 
 
-def build(job: tuple[str, str, bool]) -> tuple[str, str | None, str | None, str]:
-    slug, src, force = job
+def build(job: tuple[str, str, bool, str | None]) -> tuple[str, str | None, str | None, str]:
+    slug, src, force, still = job
     src_path = ROOT / src
     poster = OUT / f"{slug}.webp"
     anim = OUT / f"{slug}.anim.webp"
     if not src_path.exists():
         return slug, None, None, f"missing source {src}"
-    stale = lambda p: force or not p.exists() or p.stat().st_mtime < src_path.stat().st_mtime
+    still_path = ROOT / still if still else None
+    if still_path and not still_path.exists():
+        return slug, None, None, f"missing thumb_src {still}"
+    stale = lambda p, s=src_path: force or not p.exists() or p.stat().st_mtime < s.stat().st_mtime
 
     im = Image.open(src_path)
     n = getattr(im, "n_frames", 1)
     msg = []
 
-    if stale(poster):
-        if n > 1:
-            im.seek(min(n - 1, n // 4))  # a frame past any title card
-        frame = im.convert("RGB")
+    if stale(poster, still_path or src_path):
+        if still_path:
+            frame = Image.open(still_path).convert("RGB")
+        else:
+            if n > 1:
+                im.seek(min(n - 1, n // 4))  # a frame past any title card
+            frame = im.convert("RGB")
         resize(frame, POSTER_W).save(poster, "WEBP", quality=80, method=6)
         msg.append(f"poster {poster.stat().st_size // 1024}KB")
 
@@ -136,7 +146,9 @@ def main() -> int:
             continue
         slug = slug_of(p)
         posts[slug] = (p, text, m)
-        jobs.append((slug, src, args.force))
+        ms = re.search(r'^thumb_src:\s*"?([^"\n]+)"?\s*$', m.group(1), re.M)
+        still = ms.group(1).strip().split("?")[0].lstrip("/") if ms else None
+        jobs.append((slug, src, args.force, still))
 
     with ProcessPoolExecutor() as ex:
         for slug, poster, anim, msg in ex.map(build, jobs):
