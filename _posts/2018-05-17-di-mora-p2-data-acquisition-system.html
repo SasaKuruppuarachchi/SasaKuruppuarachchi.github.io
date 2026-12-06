@@ -193,7 +193,9 @@ thumb: "/assets/thumbs/di-mora-p2-data-acquisition-system.webp"
   <li><strong>Hardware:</strong> KiCad 9 schematics for the main control board (Teensy 3.6, two CAN transceivers, XTend
     radio, GPS, IMU), the wheel sensor board (Teensy 3.2, Hall wheel speed, damper position, AMG8833 tyre camera,
     brake-disc IR) and the power management board (LT3501 buck, two ACS713 current sensors). All three are laid out
-    and routed as two-layer boards, and pass KiCad's electrical and design rules checks.</li>
+    and routed as two-layer boards, and pass KiCad's electrical and design rules checks. Checking the module
+    footprints against the makers' datasheets caught three wrong sockets (the radio's was mirrored, which would have
+    swapped its power and ground), now fixed.</li>
   <li><strong>Wiring:</strong> the whole car's harness, drawn as nine sub-harnesses with lengths taken from the car
     CAD, the two CAN buses with their terminations, and a script that checks every harness pin against the
     boards.</li>
