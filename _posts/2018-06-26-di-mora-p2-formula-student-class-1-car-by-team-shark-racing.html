@@ -247,7 +247,8 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
   master switch, the side shutdown button, the inertia switch, the cockpit E-stop, the brake over-travel switch and
   the BSPD relay. Opening any of them drops the main relay and cuts ignition, fuel and the throttle motor. A script
   checks every harness pin against the boards it connects to. The ECU pins come from Haltech's published Elite 1500
-  wiring diagram; the engine's own connector pin orders still need checking against the Yamaha service manual.
+  wiring diagram, and the engine's sensors and couplers from Yamaha's MT-07 service manual, which also showed that the
+  engine has no cam sensor and reports the gear through one wire per gear.
 </p>
 <figure>
   <img src="{{ media }}recon_shutdown_circuit.webp" width="1800" height="805" loading="lazy" alt="Block diagram of the shutdown circuit: a fuse, then the side shutdown button, inertia switch, cockpit E-stop, brake over-travel switch and the ETC board's BSPD relay in series, ending at the main relay coil. Below it, the brake-light circuit and the start interlock.">
