@@ -255,6 +255,108 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
   <figcaption>The shutdown circuit, brake light and start interlock, from the 2026 harness reconstruction</figcaption>
 </figure>
 
+<h2>2026 mechanical CAD reconstruction (work in progress)</h2>
+<p>
+  The recovered 2018 assembly in the viewer above stops at the frame, engine, drivetrain, pedal box, seat and steering
+  rack. In December 2026 I started completing the rest of the car in CAD. Everything in this section is a
+  <strong>2026 reconstruction, not the team's 2018 design</strong>. It was rebuilt from our photos and videos of the car,
+  the recovered 2018 CAD and public part data, and none of it has been made or tested. The suspension pickup-point part
+  that the 2018 frame was laid out from is missing from the archive, so the hardpoints were inferred from the frame's
+  nodes and tabs.
+</p>
+<figure>
+  <img src="{{ media }}recon_mech_car_r34.webp" width="960" height="600" loading="lazy" alt="CAD render of the reconstructed car from the front right: gloss-black nose and cockpit shell, black sidepods, crimson space frame, black wheels with slick tyres, a two-element front wing under the nose and a tall rear wing with large endplates.">
+  <figcaption>The 2026 reconstruction with the latest body, from the front right</figcaption>
+</figure>
+<p>What has been modelled so far:</p>
+<ul>
+  <li><strong>Suspension:</strong> double wishbones in black 4130 tube with pushrods front and rear, 7075 aluminium rockers
+    and Öhlins TTX25 MkII dampers. At the front the dampers lie across the top of the nose; at the rear they sit across
+    the upper rear cross-member. There are no anti-roll bars, because none are visible in the photos.</li>
+  <li><strong>Corners:</strong> machined, black-anodised 7075 uprights, hubs and bearings, Wilwood calipers on floating
+    discs, OZ 13 × 7 magnesium centre-lock wheels and Hoosier 20.5 × 7.0-13 slicks.</li>
+  <li><strong>Steering:</strong> the column, its two universal joints and the quick-release shaft, rebuilt from parts the
+    team had suppressed in the 2018 assembly, plus the tie rods and the linkage to the uprights.</li>
+  <li><strong>Body:</strong> a gloss-black nose and cockpit shell, carbon sidepods with louvres and the radiator in the
+    right pod, a floor, the headrest, and the impact attenuator under the nose. The livery is redrawn: the shark shield,
+    the white 44, the gold, orange and maroon stripe band, and the sponsor names as plain text.</li>
+  <li><strong>Aero:</strong> a removable set of two-element front and rear wings with endplates and carbon stays.</li>
+  <li><strong>Engine bay:</strong> the intake plenum and runner from the throttle body, the coolant hoses, the dry-sump oil
+    tank and lines, and boxes for the gear control unit (GCU), its 48 V boost converter and a new clutch control unit
+    (CCU).</li>
+</ul>
+<div class="two-up">
+  <figure><img src="{{ media }}recon_mech_car_side.webp" width="960" height="600" loading="lazy" alt="Side view of the reconstructed car: low nose with the front wing ahead of the front wheel, sidepod, exposed engine bay in the crimson frame and the rear wing above the rear axle."><figcaption>Side view</figcaption></figure>
+  <figure><img src="{{ media }}recon_mech_nose_wing.webp" width="960" height="600" loading="lazy" alt="The nose and cockpit shell from the front left with the two-element front wing hung beneath it on rod stays, and the rear wing visible in the background."><figcaption>Nose shell and the removable front wing</figcaption></figure>
+</div>
+<figure>
+  <img src="{{ media }}recon_mech_rear_dampers_plenum.webp" width="960" height="600" loading="lazy" alt="Close-up of the rear of the engine bay: two gold Öhlins dampers with black springs lying across the rear frame, and above the engine a grey intake plenum fed by the throttle body.">
+  <figcaption>Rear dampers across the upper rear cross-member, and the intake plenum above the engine</figcaption>
+</figure>
+
+<h3>Coolant and dry sump</h3>
+<p>
+  The radiator sits in the right sidepod. Two 25 mm silicone hoses run from it, through the back wall of the pod, to the
+  cylinder head outlet and to the water pump. The dry-sump oil tank is a small vertical cylinder (about 0.7 litres) beside
+  the engine, with braided -10 lines to the scavenge pump and back to the engine, and a breather. The hose ports on the
+  engine and the tank's position are <strong>inferred from photos</strong>, not measured, and the hose routes were checked
+  for clearance against the frame tubes and the parts around them.
+</p>
+<figure>
+  <img src="{{ media }}recon_mech_coolant_drysump.webp" width="1400" height="900" loading="lazy" alt="The right side of the engine bay: blue coolant hoses leaving the right sidepod through its rear wall and running to the engine, with a green oil tank standing beside the engine between them.">
+  <figcaption>Blue coolant hoses from the right-sidepod radiator, and the green dry-sump tank</figcaption>
+</figure>
+
+<h3>Clutch by wire</h3>
+<p>
+  On the 2018 car the clutch was pulled by one of my <a href="{% post_url 2018-03-23-di-mora-p2-custom-solenoid-for-pedal-shift-transmission %}">custom
+  solenoids</a>. The reconstruction tries a modern alternative. A clutch control unit with a full H-bridge (four MOSFETs,
+  a gate driver and current sensing) and a microcontroller on CAN drives a small brushed DC motor. The motor turns a ball
+  screw, and a short cable from the screw pulls the clutch release lever on the engine. A linear position sensor on the
+  screw closes the loop, so the clutch can be held at any point for launches and released at a controlled rate, rather
+  than only fully in or fully out. The gear shift stays on solenoids, driven by the GCU from a 48 V boost converter. The
+  actuator sits beside the engine's left cover; the position of the release lever is estimated.
+</p>
+<figure>
+  <img src="{{ media }}recon_mech_gcu_ccu_clutch.webp" width="1400" height="900" loading="lazy" alt="The left side of the engine bay behind the main hoop: black control boxes on the firewall, the engine with its red air filter, the drive sprocket, and a grey cylindrical actuator running fore and aft beside the engine.">
+  <figcaption>The left side of the bay: the control boxes behind the firewall and the clutch actuator beside the engine</figcaption>
+</figure>
+
+<h3>Preliminary aerodynamics</h3>
+<p>
+  I checked the wings with a quick 2D panel method plus a vortex-lattice model, and then with steady RANS CFD in
+  OpenFOAM (half car, moving ground, rotating wheels, about 3.4 million cells). The CFD geometry is simplified: the
+  cockpit is closed, the driver is a sphere and an ellipsoid, the sidepods are solid and the suspension is left out.
+  <strong>These numbers are preliminary</strong>, and the run on the latest body is still going.
+</p>
+<ul class="facts">
+  <li class="fact"><p class="fact__k">Downforce at 60 km/h</p><p class="fact__v">236 N</p><p class="fact__s">ClA 1.39 m², about 945 N at 120 km/h</p></li>
+  <li class="fact"><p class="fact__k">Drag at 60 km/h</p><p class="fact__v">173 N</p><p class="fact__s">CdA 1.02 m², L/D 1.36</p></li>
+  <li class="fact"><p class="fact__k">Front axle share</p><p class="fact__v">68 %</p><p class="fact__s">of the downforce, against 47 % of the weight</p></li>
+</ul>
+<p>
+  The wings came within 15 % of the hand calculation: 151 N from the front wing and 128 N from the rear. The body and
+  the wheels lift a little, and most of the drag comes from the body, the open engine bay and the wheels. Two things
+  stood out. The front wing sits far ahead of the front axle, so the aero balance is well forward of the weight split
+  and the car would understeer at speed. And the rear wing's flap is stalled, because it sits in the wake of the
+  helmet, the main hoop and the airbox. Moving the wing 300 mm back reattaches the flow and raises the rear wing to
+  162 N.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}recon_aero_rw_baseline.webp" width="1320" height="770" loading="lazy" alt="CFD slice through the rear wing in its original position: pressure coefficient on top and velocity magnitude below, with a large low-speed region over the back half of the flap."><figcaption>Rear wing, original position: the flap is separated</figcaption></figure>
+  <figure><img src="{{ media }}recon_aero_rw_aft300.webp" width="1320" height="770" loading="lazy" alt="The same CFD slice with the rear wing moved 300 mm rearward: the flow stays attached over the flap."><figcaption>Rear wing 300 mm further back: the flow stays attached</figcaption></figure>
+</div>
+
+<h3>Still open</h3>
+<ul>
+  <li>FEA of the uprights, rockers and wishbone tabs. The parts are sized by hand calculations against the
+    cornering, braking and bump load cases so far, with no FEA results yet.</li>
+  <li>The final CFD on the updated body, a rear-wing position and angle study, and a fix for the forward aero balance.</li>
+  <li>Adding the CCU to the wiring harness and the CAN database, and updating the gear-controller firmware for the clutch
+    by wire.</li>
+  <li>Publishing the reconstructed CAD to the repository.</li>
+</ul>
+
 <h2>Videos</h2>
 <div class="video-container text-width">
 	<iframe
