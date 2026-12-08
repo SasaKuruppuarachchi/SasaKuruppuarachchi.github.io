@@ -152,6 +152,22 @@ review:
     project: "https://sasakuruppuarachchi.github.io/SAVIOR/"
     code: "https://github.com/SasaKuruppuarachchi/SAVIOR"
 
+  - title: "AGIptive-LIOM: Failure-Aware LiDAR-Inertial Odometry and Mapping for Quadrotors"
+    authors: "Sasanka Kuruppu Arachchige, Joni-Kristian Kämäräinen"
+    venue: "Submitted to RSS 2027"
+    year: 2026
+    type: conference
+    status: review
+    post: "agiptive-liom-failure-aware-lidar-inertial-odometry"
+
+  - title: "What Limits Learned Inertial Odometry on Quadrotors?"
+    authors: "Sasanka Kuruppu Arachchige, Joni-Kristian Kämäräinen"
+    venue: "Submitted to RSS 2027"
+    year: 2026
+    type: conference
+    status: review
+    post: "edge-io-calibrated-learned-inertial-odometry-across-quadrotor-platforms"
+
 prep:
   - title: "ManseRover: Cross-Domain Navigation from Scaled Real Data and Simulation (Tentative)"
     authors: "Sasanka Kuruppu Arachchige, Lauri Suomela, Abhimanyu Bhowmik, Joni-Kristian Kämäräinen"
@@ -160,22 +176,6 @@ prep:
     type: conference
     status: prep
     post: "earth-rover-challenge-iros-2026-champions"
-
-  - title: "EDGE-IO: Calibrated Learned Inertial Odometry Across Quadrotor Platforms"
-    authors: "Sasanka Kuruppu Arachchige, Joni-Kristian Kämäräinen"
-    venue: "In preparation"
-    year: 2026
-    type: conference
-    status: prep
-    post: "edge-io-calibrated-learned-inertial-odometry-across-quadrotor-platforms"
-
-  - title: "AGIptive-LIOM: Failure-Aware LiDAR-Inertial Odometry for Quadrotors"
-    authors: "Sasanka Kuruppu Arachchige"
-    venue: "In preparation"
-    year: 2026
-    type: conference
-    status: prep
-    post: "agiptive-liom-failure-aware-lidar-inertial-odometry"
 
   - title: "Neural System Identification"
     authors: "Sasanka Kuruppu Arachchige"
