@@ -255,106 +255,162 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
   <figcaption>The shutdown circuit, brake light and start interlock, from the 2026 harness reconstruction</figcaption>
 </figure>
 
-<h2>2026 mechanical CAD reconstruction (work in progress)</h2>
+<h2>2026 mechanical CAD reconstruction</h2>
 <p>
   The recovered 2018 assembly in the viewer above stops at the frame, engine, drivetrain, pedal box, seat and steering
-  rack. In December 2026 I started completing the rest of the car in CAD. Everything in this section is a
-  <strong>2026 reconstruction, not the team's 2018 design</strong>. It was rebuilt from our photos and videos of the car,
-  the recovered 2018 CAD and public part data, and none of it has been made or tested. The suspension pickup-point part
-  that the 2018 frame was laid out from is missing from the archive, so the hardpoints were inferred from the frame's
-  nodes and tabs.
+  rack. In December 2026 I completed the rest of the car in CAD and checked it with whole-car CFD and FEA. Everything in
+  this section is a <strong>2026 reconstruction, not the team's 2018 design</strong>. It was rebuilt from our photos and
+  videos of the car, the recovered 2018 CAD and public part data, and none of it has been made, weighed or tested. The
+  suspension pickup-point part that the 2018 frame was laid out from is missing from the archive, so the hardpoints were
+  inferred from the frame's nodes and tabs. Several parts are 2026 design decisions the 2018 car never had: it raced at
+  209 kg without wings, undertray or engine cover, with one radiator and a solenoid-pulled clutch.
 </p>
 <figure>
-  <img src="{{ media }}recon_mech_car_r34.webp" width="960" height="600" loading="lazy" alt="CAD render of the reconstructed car from the front right: gloss-black nose and cockpit shell, black sidepods, crimson space frame, black wheels with slick tyres, a two-element front wing under the nose and a tall rear wing with large endplates.">
-  <figcaption>The 2026 reconstruction with the latest body, from the front right</figcaption>
+  <video controls playsinline preload="none" poster="{{ media }}recon_demo_poster.jpg" aria-label="Demo of the reconstructed car: a turntable of the full car, then the frame and shear panels, front and rear suspension, steering, engine and transmission, the gear shifters, the data-acquisition system, the electrical harness and firewall, and the CFD and FEA results.">
+    <source src="{{ media }}recon_demo.mp4" type="video/mp4">
+  </video>
+  <figcaption>The reconstruction in about three minutes: the car, then each subsystem, then the CFD and FEA.</figcaption>
 </figure>
-<p>What has been modelled so far:</p>
-<ul>
-  <li><strong>Suspension:</strong> double wishbones in black 4130 tube with pushrods front and rear, 7075 aluminium rockers
-    and Öhlins TTX25 MkII dampers. At the front the dampers lie across the top of the nose; at the rear they sit across
-    the upper rear cross-member. There are no anti-roll bars, because none are visible in the photos.</li>
-  <li><strong>Corners:</strong> machined, black-anodised 7075 uprights, hubs and bearings, Wilwood calipers on floating
-    discs, OZ 13 × 7 magnesium centre-lock wheels and Hoosier 20.5 × 7.0-13 slicks.</li>
-  <li><strong>Steering:</strong> the column, its two universal joints and the quick-release shaft, rebuilt from parts the
-    team had suppressed in the 2018 assembly, plus the tie rods and the linkage to the uprights.</li>
-  <li><strong>Body:</strong> a gloss-black nose and cockpit shell, carbon sidepods with louvres and the radiator in the
-    right pod, a floor, the headrest, and the impact attenuator under the nose. The livery is redrawn: the shark shield,
-    the white 44, the gold, orange and maroon stripe band, and the sponsor names as plain text.</li>
-  <li><strong>Aero:</strong> a removable set of two-element front and rear wings with endplates and carbon stays.</li>
-  <li><strong>Engine bay:</strong> the intake plenum and runner from the throttle body, the coolant hoses, the dry-sump oil
-    tank and lines, and boxes for the gear control unit (GCU), its 48 V boost converter and a new clutch control unit
-    (CCU).</li>
-</ul>
-<div class="two-up">
-  <figure><img src="{{ media }}recon_mech_car_side.webp" width="960" height="600" loading="lazy" alt="Side view of the reconstructed car: low nose with the front wing ahead of the front wheel, sidepod, exposed engine bay in the crimson frame and the rear wing above the rear axle."><figcaption>Side view</figcaption></figure>
-  <figure><img src="{{ media }}recon_mech_nose_wing.webp" width="960" height="600" loading="lazy" alt="The nose and cockpit shell from the front left with the two-element front wing hung beneath it on rod stays, and the rear wing visible in the background."><figcaption>Nose shell and the removable front wing</figcaption></figure>
-</div>
 <figure>
-  <img src="{{ media }}recon_mech_rear_dampers_plenum.webp" width="960" height="600" loading="lazy" alt="Close-up of the rear of the engine bay: two gold Öhlins dampers with black springs lying across the rear frame, and above the engine a grey intake plenum fed by the throttle body.">
-  <figcaption>Rear dampers across the upper rear cross-member, and the intake plenum above the engine</figcaption>
+  <img src="{{ media }}recon_final_hero.webp" width="1600" height="900" loading="lazy" alt="CAD render of the finished reconstruction from a low front-left angle: black nose and sidepods, crimson space frame, black wheels with slicks, a two-element front wing low under the nose and a tall rear wing.">
+  <figcaption>The finished reconstruction with its aero package</figcaption>
 </figure>
-
-<h3>Coolant and dry sump</h3>
-<p>
-  The radiator sits in the right sidepod. Two 25 mm silicone hoses run from it, through the back wall of the pod, to the
-  cylinder head outlet and to the water pump. The dry-sump oil tank is a small vertical cylinder (about 0.7 litres) beside
-  the engine, with braided -10 lines to the scavenge pump and back to the engine, and a breather. The hose ports on the
-  engine and the tank's position are <strong>inferred from photos</strong>, not measured, and the hose routes were checked
-  for clearance against the frame tubes and the parts around them.
-</p>
-<figure>
-  <img src="{{ media }}recon_mech_coolant_drysump.webp" width="1400" height="900" loading="lazy" alt="The right side of the engine bay: blue coolant hoses leaving the right sidepod through its rear wall and running to the engine, with a green oil tank standing beside the engine between them.">
-  <figcaption>Blue coolant hoses from the right-sidepod radiator, and the green dry-sump tank</figcaption>
-</figure>
-
-<h3>Clutch by wire</h3>
-<p>
-  On the 2018 car the clutch was pulled by one of my <a href="{% post_url 2018-03-23-di-mora-p2-custom-solenoid-for-pedal-shift-transmission %}">custom
-  solenoids</a>. The reconstruction tries a modern alternative. A clutch control unit with a full H-bridge (four MOSFETs,
-  a gate driver and current sensing) and a microcontroller on CAN drives a small brushed DC motor. The motor turns a ball
-  screw, and a short cable from the screw pulls the clutch release lever on the engine. A linear position sensor on the
-  screw closes the loop, so the clutch can be held at any point for launches and released at a controlled rate, rather
-  than only fully in or fully out. The gear shift stays on solenoids, driven by the GCU from a 48 V boost converter. The
-  actuator sits beside the engine's left cover; the position of the release lever is estimated.
-</p>
-<figure>
-  <img src="{{ media }}recon_mech_gcu_ccu_clutch.webp" width="1400" height="900" loading="lazy" alt="The left side of the engine bay behind the main hoop: black control boxes on the firewall, the engine with its red air filter, the drive sprocket, and a grey cylindrical actuator running fore and aft beside the engine.">
-  <figcaption>The left side of the bay: the control boxes behind the firewall and the clutch actuator beside the engine</figcaption>
-</figure>
-
-<h3>Preliminary aerodynamics</h3>
-<p>
-  I checked the wings with a quick 2D panel method plus a vortex-lattice model, and then with steady RANS CFD in
-  OpenFOAM (half car, moving ground, rotating wheels, about 3.4 million cells). The CFD geometry is simplified: the
-  cockpit is closed, the driver is a sphere and an ellipsoid, the sidepods are solid and the suspension is left out.
-  <strong>These numbers are preliminary</strong>, and the run on the latest body is still going.
-</p>
 <ul class="facts">
-  <li class="fact"><p class="fact__k">Downforce at 60 km/h</p><p class="fact__v">236 N</p><p class="fact__s">ClA 1.39 m², about 945 N at 120 km/h</p></li>
-  <li class="fact"><p class="fact__k">Drag at 60 km/h</p><p class="fact__v">173 N</p><p class="fact__s">CdA 1.02 m², L/D 1.36</p></li>
-  <li class="fact"><p class="fact__k">Front axle share</p><p class="fact__v">68 %</p><p class="fact__s">of the downforce, against 47 % of the weight</p></li>
+  <li class="fact"><p class="fact__k">Mass</p><p class="fact__v">232 kg</p><p class="fact__s">with full fuel; 307 kg with a 75 kg driver, 46.4 % on the front axle, CoG 303 mm up</p></li>
+  <li class="fact"><p class="fact__k">Frame</p><p class="fact__v">SF ≥ 1.75</p><p class="fact__s">in bump, cornering, braking and acceleration; torsion about 1030 Nm/deg</p></li>
+  <li class="fact"><p class="fact__k">Aero at 60 km/h</p><p class="fact__v">286 N</p><p class="fact__s">downforce for 203 N of drag, L/D 1.41, 49 % on the front axle</p></li>
 </ul>
+<div class="two-up">
+  <figure><img src="{{ media }}recon_final_nowings.webp" width="1200" height="675" loading="lazy" alt="The reconstructed car without wings, from the front left: the nose, sidepods, frame and wheels, closer to how the car ran at Silverstone."><figcaption>Without the wings, closer to how it raced in 2018</figcaption></figure>
+  <figure><img src="{{ media }}recon_final_rear34.webp" width="1200" height="675" loading="lazy" alt="The reconstructed car from the rear right: the rear wing on its struts above the diffuser, the engine cover and the exhaust."><figcaption>From the rear: rear wing, engine cover and diffuser</figcaption></figure>
+</div>
+
+<h3>Chassis and suspension</h3>
 <p>
-  The wings came within 15 % of the hand calculation: 151 N from the front wing and 128 N from the rear. The body and
-  the wheels lift a little, and most of the drag comes from the body, the open engine bay and the wheels. Two things
-  stood out. The front wing sits far ahead of the front axle, so the aero balance is well forward of the weight split
-  and the car would understeer at speed. And the rear wing's flap is stalled, because it sits in the wake of the
-  helmet, the main hoop and the airbox. Moving the wing 300 mm back reattaches the flow and raises the rear wing to
-  162 N.
+  Double wishbones in 4130 tube with pushrods front and rear, 7075 aluminium twin-plate rockers and Öhlins TTX25 MkII
+  dampers. The corners are machined 7075 uprights and hubs, Wilwood calipers on floating discs, OZ 13 × 7 centre-lock
+  wheels and Hoosier slicks. Wheelbase 1638 mm, track 1200 mm front and 1160 mm rear. The frame gets riveted 2 mm floor
+  shear panels on welded tabs, so no holes go into the primary tubes, and five tubes have thicker walls where the
+  first FEA pass found low margins.
 </p>
 <div class="two-up">
-  <figure><img src="{{ media }}recon_aero_rw_baseline.webp" width="1320" height="770" loading="lazy" alt="CFD slice through the rear wing in its original position: pressure coefficient on top and velocity magnitude below, with a large low-speed region over the back half of the flap."><figcaption>Rear wing, original position: the flap is separated</figcaption></figure>
-  <figure><img src="{{ media }}recon_aero_rw_aft300.webp" width="1320" height="770" loading="lazy" alt="The same CFD slice with the rear wing moved 300 mm rearward: the flow stays attached over the flap."><figcaption>Rear wing 300 mm further back: the flow stays attached</figcaption></figure>
+  <figure><img src="{{ media }}recon_final_susp_front.webp" width="1200" height="675" loading="lazy" alt="Front suspension: wishbones, pushrods, rockers and the two Öhlins dampers lying across the top of the nose, with the uprights and brakes."><figcaption>Front suspension</figcaption></figure>
+  <figure><img src="{{ media }}recon_final_susp_rear.webp" width="1200" height="675" loading="lazy" alt="Rear suspension: wishbones and pushrods to rockers on the upper rear cross-member, with the dampers lying across it."><figcaption>Rear suspension</figcaption></figure>
 </div>
+<p>
+  I checked the frame as a beam model and the uprights with solid FEA in CalculiX, at the full 307 kg. The lowest safety
+  factors are 1.75 in bump and 1.85 in cornering for the frame, 1.81 for the front upright under braking and 2.36 for the
+  rear upright under acceleration; the rear pushrods have a buckling factor of 3.1. The torsional stiffness is an
+  estimate that assumes the floor panels work at half efficiency; it would need a torsion rig to confirm.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}recon_fea_frame_corner.webp" width="1650" height="605" loading="lazy" alt="Beam FEA of the frame in the 1.6 g cornering case: plan and side views coloured by stress, highest at the rear cross-members."><figcaption>Frame FEA, cornering case</figcaption></figure>
+  <figure><img src="{{ media }}recon_fea_upright_fr.webp" width="1760" height="605" loading="lazy" alt="Solid FEA of the front-right upright under braking, three views coloured by von Mises stress."><figcaption>Front upright under braking</figcaption></figure>
+</div>
+
+<h3>Steering, engine and shifting</h3>
+<p>
+  The steering column, its two universal joints and the quick-release shaft were rebuilt from parts the team had
+  suppressed in the 2018 assembly. They were then cleared against everything around them over the full rack travel,
+  bump and column rotation. The MT-07 engine keeps its dry sump; the reconstruction adds a 7.5 litre aluminium fuel
+  tank above the engine and a left-side two-into-one exhaust. The gear shift stays on solenoids driven by the GCU from
+  a 48 V boost converter. The clutch moves to a 2026 clutch-by-wire concept: a clutch control unit with a full H-bridge
+  drives a small DC motor and ball screw, with a position sensor closing the loop so the clutch can be held at any
+  point for launches. The clutch release force and stroke are still assumptions.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}recon_final_steering.webp" width="1200" height="675" loading="lazy" alt="The steering system on its own: the wheel and dash, the column with two universal joints, the rack, the tie rods and both uprights."><figcaption>Steering, from the wheel to the uprights</figcaption></figure>
+  <figure><img src="{{ media }}recon_final_engine.webp" width="1200" height="675" loading="lazy" alt="The MT-07 engine and transmission with the intake, exhaust, sprocket and drive shafts."><figcaption>Engine and transmission</figcaption></figure>
+</div>
+
+<h3>Electrical and firewall</h3>
+<p>
+  The 2026 harness is routed in 3D along the frame tubes, tied to them and kept clear of the driver: nine harnesses,
+  112 cables and about 81 m of path. Everything crosses the firewall through a single grommet. The firewall itself is
+  new: a sight-line check from both driver helmet zones finds no visible point of fuel, oil, coolant or exhaust.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}recon_final_electrical.webp" width="1200" height="675" loading="lazy" alt="The wiring harness in the frame: bundles running along the tubes from the dash and steering column back through the firewall to the engine bay."><figcaption>The harness along the frame tubes</figcaption></figure>
+  <figure><img src="{{ media }}recon_final_firewall.webp" width="1200" height="675" loading="lazy" alt="The firewall panels behind the seat, sealing the cockpit from the fuel tank, radiators and engine bay."><figcaption>The firewall behind the seat</figcaption></figure>
+</div>
+
+<h3>Aerodynamics</h3>
+<p>
+  The aero package is the part the 2018 car never ran: two-element front and rear wings, a full-length undertray with a
+  10° diffuser, and an engine cover. Each part stayed on the car only if a full-car CFD run showed a real gain. I ran
+  steady RANS in OpenFOAM (k-omega SST, about 8.5 million cells, rotating wheels, moving ground). Every figure below is
+  at 60 km/h.
+</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Step</th><th>Downforce</th><th>Drag</th><th>Front-axle share</th></tr></thead>
+  <tbody>
+    <tr><td>Whole car, first cover, flat rear floor</td><td>194 N</td><td>188 N</td><td>64 %</td></tr>
+    <tr><td>+ undertray and diffuser</td><td>244 N</td><td>193 N</td><td>55 %</td></tr>
+    <tr><td>+ lower engine cover</td><td>274 N</td><td>194 N</td><td>52 %</td></tr>
+    <tr><td>+ right sidepod outlet</td><td>278 N</td><td>191 N</td><td>54 %</td></tr>
+    <tr><td>Rules fixes, front wing raised, rear wing 50 mm aft, two shrouded radiators</td><td>275 N</td><td>202 N</td><td>42 %</td></tr>
+    <tr><td>Final car: front flap 2.5° steeper</td><td><strong>286 N</strong></td><td><strong>203 N</strong></td><td><strong>49 %</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><strong>The diffuser</strong> added 51 N of downforce for less than 5 N of drag. The floor runs 54.5 mm above the
+    ground, and the 10° ramp stays attached from the kick to the exit.</li>
+  <li><strong>The engine cover</strong> taught the most. The first version followed the main-hoop braces up to the rear
+    wing and put the wing in its wake: the rear wing lost 28 N, with the back half of the flap stalled. Nothing under the
+    roof needed that height, so I capped it just above the airbox, and the rear wing recovered: +30 N for 1 N of drag.</li>
+  <li><strong>The rules review</strong> changed the car late. The front wing had to go up 26 mm so that it cannot touch
+    the ground under hard braking, and lost 18 N away from the ground; the undertray made most of it back. The rear wing
+    moved 50 mm aft, and the diffuser strakes and endplates became 6 mm plates with rounded edges.</li>
+</ul>
+<p>
+  <strong>Balance.</strong> After the rules fixes only 42 % of the downforce was on the front axle, against 47 % of the
+  weight: stable, but the car would understeer at speed. Making the front flap 2.5° steeper, with the rear wing left
+  where it was, brought it to 49 % for 11 N more downforce and 2 N more drag. A bigger trim (3° of flap and the rear wing
+  back where it started) overshot to 53 %, and a small lip on the sidepod outlets gave no measurable cooling gain, so
+  neither was kept. The extra front load also means the front springs go from 150 to 160 lb/in, which keeps the front
+  wing at least 13 mm off the ground in a 1.6 g stop from 100 km/h.
+</p>
+<div class="two-up">
+  <figure><img src="{{ media }}recon_cfd_centre.webp" width="1320" height="880" loading="lazy" alt="CFD on the car's centreline: pressure coefficient on top and velocity magnitude below, showing suction under the floor and the wakes of the driver, roll hoop and rear wing."><figcaption>Centreline pressure and velocity on the final car</figcaption></figure>
+  <figure><img src="{{ media }}recon_cfd_underside.webp" width="1430" height="880" loading="lazy" alt="The underside of the floor and diffuser: pressure coefficient on top and streamwise skin friction below, with almost no reversed flow on the diffuser ramp."><figcaption>Under the floor: suction, and the diffuser ramp stays attached</figcaption></figure>
+</div>
+<p>
+  <strong>Cooling</strong> took the most iterations. With the radiator in a closed sidepod, only about 2 % of the
+  oncoming air went through the core; the flow plots showed it going around the core instead. The final car has a
+  sheet-metal shroud that seals each core to its pod, a larger tail outlet, a fan, and a second identical radiator in
+  the left pod. Each core now sees about 13 % of the oncoming air. By a standard heat-exchanger estimate the pair rejects
+  about 9.5-11.5 kW at endurance pace against the roughly 12 kW the MT-07 puts into its coolant: close, but marginal,
+  so the car also gets a 1.3 bar cap.
+</p>
+<figure>
+  <img src="{{ media }}recon_cfd_podflow.webp" width="1600" height="1100" loading="lazy" alt="Flow inside the right sidepod in plan and side views. Left: the pod with an outlet but no shroud, where the air flows around the radiator. Right: the final pod with the shroud and fan, where the air crosses the core.">
+  <figcaption>Inside the right sidepod. Left: outlet only, the air goes around the radiator. Right: the final shroud and fan, the air has to cross the core.</figcaption>
+</figure>
+<div class="two-up">
+  <figure><img src="{{ media }}recon_final_cooling.webp" width="1200" height="675" loading="lazy" alt="The cooling system on its own: the engine with blue coolant hoses running to two radiators, one in each sidepod, each with a shroud and fan."><figcaption>Twin radiators, shrouds and fans</figcaption></figure>
+  <figure><img src="{{ media }}recon_final_underside.webp" width="1200" height="675" loading="lazy" alt="The car from below: the flat undertray, the diffuser with its strakes, and the stays holding it to the frame."><figcaption>The undertray and diffuser from below</figcaption></figure>
+</div>
+<p>
+  <strong>How far to trust this:</strong> treat the absolute forces as ±15 %. There was one mesh level, no wind-tunnel
+  data, and the suspension links were left out of the CFD model. Differences between variants are more reliable, since
+  every run used the same mesh.
+</p>
+
+<h3>From the 2018 CAD to the final car</h3>
+<figure>
+  <a href="{{ media }}recon_design_progression.webp"><img src="{{ media }}recon_design_progression.webp" width="1700" height="2223" loading="lazy" alt="A poster of the reconstruction: the final car with its key numbers, the team's 2018 CAD as the starting point, six bodywork iterations matched to the 2018 photos, the final frame, suspension, cooling, powertrain and firewall, the electrical work, and the CFD and FEA results."></a>
+  <figcaption>The whole reconstruction on one page</figcaption>
+</figure>
 
 <h3>Still open</h3>
 <ul>
-  <li>FEA of the uprights, rockers and wishbone tabs. The parts are sized by hand calculations against the
-    cornering, braking and bump load cases so far, with no FEA results yet.</li>
-  <li>The final CFD on the updated body, a rear-wing position and angle study, and a fix for the forward aero balance.</li>
-  <li>Adding the CCU to the wiring harness and the CAN database, and updating the gear-controller firmware for the clutch
-    by wire.</li>
-  <li>Publishing the reconstructed CAD to the repository.</li>
+  <li>Cooling is marginal. The fans were modelled stopped, and there are no ride-height, pitch or yaw CFD points and no
+    mesh-independence study yet.</li>
+  <li>An engine-bay thermal check with the cover on. The 2018 cover was made but never fitted because the bay overheated.</li>
+  <li>A torsion-rig test of the frame with its panels, and the clutch release force and stroke for the clutch by wire.</li>
+  <li>The reconstructed mechanical CAD is not published; only the renders are.</li>
 </ul>
 
 <h2>Videos</h2>
