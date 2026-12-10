@@ -278,7 +278,7 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
 <ul class="facts">
   <li class="fact"><p class="fact__k">Mass</p><p class="fact__v">232 kg</p><p class="fact__s">with full fuel; 307 kg with a 75 kg driver, 46.4 % on the front axle, CoG 303 mm up</p></li>
   <li class="fact"><p class="fact__k">Frame</p><p class="fact__v">SF ≥ 1.75</p><p class="fact__s">in bump, cornering, braking and acceleration; torsion about 1030 Nm/deg</p></li>
-  <li class="fact"><p class="fact__k">Aero at 60 km/h</p><p class="fact__v">286 N</p><p class="fact__s">downforce for 203 N of drag, L/D 1.41, 49 % on the front axle</p></li>
+  <li class="fact"><p class="fact__k">Aero at 60 km/h</p><p class="fact__v">283 N</p><p class="fact__s">downforce for 201 N of drag, L/D 1.41, 50 % on the front axle</p></li>
 </ul>
 <div class="two-up">
   <figure><img src="{{ media }}recon_final_nowings.webp" width="1200" height="675" loading="lazy" alt="The reconstructed car without wings, from the front left: the nose, sidepods, frame and wheels, closer to how the car ran at Silverstone."><figcaption>Without the wings, closer to how it raced in 2018</figcaption></figure>
@@ -327,7 +327,8 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
 <p>
   The 2026 harness is routed in 3D along the frame tubes, tied to them and kept clear of the driver: nine harnesses,
   112 cables and about 81 m of path. Everything crosses the firewall through a single grommet. The firewall itself is
-  new: a sight-line check from both driver helmet zones finds no visible point of fuel, oil, coolant or exhaust.
+  new, and its top edge was lowered with the headrest to follow the 2018 car: a sight-line check from both driver helmet zones finds no
+  visible point of fuel, oil, coolant or exhaust.
 </p>
 <div class="two-up">
   <figure><img src="{{ media }}recon_final_electrical.webp" width="1200" height="675" loading="lazy" alt="The wiring harness in the frame: bundles running along the tubes from the dash and steering column back through the firewall to the engine bay."><figcaption>The harness along the frame tubes</figcaption></figure>
@@ -350,7 +351,8 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
     <tr><td>+ lower engine cover</td><td>274 N</td><td>194 N</td><td>52 %</td></tr>
     <tr><td>+ right sidepod outlet</td><td>278 N</td><td>191 N</td><td>54 %</td></tr>
     <tr><td>Rules fixes, front wing raised, rear wing 50 mm aft, two shrouded radiators</td><td>275 N</td><td>202 N</td><td>42 %</td></tr>
-    <tr><td>Final car: front flap 2.5° steeper</td><td><strong>286 N</strong></td><td><strong>203 N</strong></td><td><strong>49 %</strong></td></tr>
+    <tr><td>Front flap 2.5° steeper</td><td>286 N</td><td>203 N</td><td>49 %</td></tr>
+    <tr><td>Final car: headrest and firewall lowered to the 2018 line</td><td><strong>283 N</strong></td><td><strong>201 N</strong></td><td><strong>50 %</strong></td></tr>
   </tbody>
 </table>
 </div>
@@ -363,14 +365,21 @@ thumb: "/assets/thumbs/di-mora-p2-formula-student-class-1-car-by-team-shark-raci
   <li><strong>The rules review</strong> changed the car late. The front wing had to go up 26 mm so that it cannot touch
     the ground under hard braking, and lost 18 N away from the ground; the undertray made most of it back. The rear wing
     moved 50 mm aft, and the diffuser strakes and endplates became 6 mm plates with rounded edges.</li>
+  <li><strong>The headrest</strong> came from a photo of car 44 at Silverstone. On the real car the headrest and the top
+    of the firewall sit low between the main-hoop legs; in the CAD they stood about 160 mm higher, right in the rear
+    wing's inflow. I lowered both as far as the headrest rules allow for the tallest template driver. The rear wing gained
+    5 N of downforce and lost 2 N of drag; the whole car finished within run-to-run scatter of the previous step, with
+    3 N less drag overall and the balance 1.5 points further forward.</li>
 </ul>
 <p>
   <strong>Balance.</strong> After the rules fixes only 42 % of the downforce was on the front axle, against 47 % of the
   weight: stable, but the car would understeer at speed. Making the front flap 2.5° steeper, with the rear wing left
   where it was, brought it to 49 % for 11 N more downforce and 2 N more drag. A bigger trim (3° of flap and the rear wing
   back where it started) overshot to 53 %, and a small lip on the sidepod outlets gave no measurable cooling gain, so
-  neither was kept. The extra front load also means the front springs go from 150 to 160 lb/in, which keeps the front
-  wing at least 13 mm off the ground in a 1.6 g stop from 100 km/h.
+  neither was kept. After the headrest change the final car sits at 50 %, at the top of the 46-50 % target and within
+  the CFD scatter, so the flap trim stayed; taking 0.5° back off the flap is a trackside option if the car feels
+  nervous at speed. The extra front load also means the front springs go from 150 to 160 lb/in, which keeps the front
+  wing more than 12 mm off the ground in a 1.6 g stop from 100 km/h.
 </p>
 <div class="two-up">
   <figure><img src="{{ media }}recon_cfd_centre.webp" width="1320" height="880" loading="lazy" alt="CFD on the car's centreline: pressure coefficient on top and velocity magnitude below, showing suction under the floor and the wakes of the driver, roll hoop and rear wing."><figcaption>Centreline pressure and velocity on the final car</figcaption></figure>
