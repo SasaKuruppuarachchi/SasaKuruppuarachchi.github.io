@@ -1,0 +1,432 @@
+---
+layout: post
+title: "DI-MORA P2 in 2026: re-engineering a Formula Student car in CAD, CFD and FEA"
+date: 2026-12-18 12:00:00
+categories: ["Projects: Other", "TeamSHARK"]
+tags: ["Formula Student", "Team Shark Racing", "University of Moratuwa", "CAD", "CFD", "OpenFOAM", "FEA", "Aerodynamics", "Livery"]
+cover: "/assets/media/2026/12/di-mora-p2-2026/hero-front34.webp"
+abstract: "In 2026 I rebuilt Team SHARK Racing's 2018 Formula Student car in CAD and re-engineered it in simulation: whole-car CFD with a fair diffuser A/B test, FEA of a re-jointed frame and new suspension corners, and the 2018 livery. Nothing here has been built or tested."
+status: Finished
+visibility: Published
+thumb: "/assets/thumbs/di-mora-p2-2026-re-engineering.webp"
+---
+{%- assign media = "/assets/media/2026/12/di-mora-p2-2026/" -%}
+
+<figure>
+  <img src="{{ media }}hero-front34.webp" width="1600" height="900" alt="Render of the reconstructed DI-MORA P2 from the front left on a grey test pad: black body with yellow, orange and red stripes, race number 44, University of Moratuwa on the nose, a red tubular frame, a two-element front wing and a tall rear wing with a flame-coloured Yaka mask on top.">
+  <figcaption>DI-MORA P2 as reconstructed in 2026, in the 2018 unveiling livery (render)</figcaption>
+</figure>
+
+<p>
+  DI-MORA P2 is the car Team SHARK Racing raced at Formula Student UK 2018; its story, electronics and the recovered 2018
+  CAD are in <a href="{{ site.baseurl }}{% post_url 2018-06-26-di-mora-p2-formula-student-class-1-car-by-team-shark-racing %}">the 2018 car post</a>.
+  This post is the 2026 stage: I rebuilt the parts of the car that did not survive, put on the aero it was meant to have,
+  and re-engineered what would not hold up, in CAD, CFD and FEA. The numbers here replace the ones I posted on 10–11
+  December 2026, which came from an earlier, incomplete model of the car.
+</p>
+
+<p><em>Everything in this post is a 2026 reconstruction, done in CAD and in simulation. None of the 2026 parts has been
+built, weighed or tested on the car. Read every number as calculated or simulated.</em></p>
+
+<h2>What I rebuilt, and why</h2>
+<p>
+  DI-MORA P2 was scrutineered at 209 kg and raced at Formula Student UK 2018 without wings. Front and rear wings were
+  shown at the unveiling, and an engine cover was laid up but never fitted. In total the car drove about 300 km.
+</p>
+<p>
+  Eight years later most of the design data was gone. The frame, engine, drivetrain, pedal box, seat, steering rack
+  and dash survived as exact CAD. The suspension pickup file, the uprights, hubs and brakes, the bodywork and all the
+  aero did not.
+</p>
+<p>
+  In 2026 I rebuilt the car in CAD and asked: what would it take to run it properly, with the aero it was meant to
+  have? That meant:
+</p>
+<ul>
+  <li>rebuilding the missing parts from the 2018 files, photos and video;</li>
+  <li>checking the whole car against the FS 2018 rules;</li>
+  <li>putting the aero on in full-car CFD and keeping each part only if it shows a real gain;</li>
+  <li>re-designing the parts that would not survive, with finite-element analysis (FEA) and pass rules written before
+    each run.</li>
+</ul>
+<p>
+  One rule held throughout: the 2018 hardware that passed scrutineering stays as it is. The main hoop, front hoop and
+  their braces get no new welds and no holes. Where my analysis found a weakness in an original part, I recorded it
+  and did not redesign it.
+</p>
+
+<h2>Method</h2>
+<p>
+  <strong>CAD.</strong> The 2018 frame and drivetrain come straight from the recovered STEP files. The rest was drawn
+  new, from photos and from the frame nodes. The full CAD stays private; I publish renders only.
+</p>
+<p>
+  <strong>CFD.</strong> The CFD is steady RANS in OpenFOAM (simpleFoam, k-omega SST) on the whole car, with no symmetry
+  plane, because the radiators and exhaust are not symmetric. It has a moving ground, rotating wheels, both radiator
+  cores as porous zones and the fans as a momentum source. The wing surfaces are resolved to y+ of about 1 to 2. The
+  final mesh has 30.8 million cells, and a coarser 21.4 million cell mesh shows how much the result depends on cell
+  size. All figures are at 60 km/h.
+</p>
+<p>
+  The steady solver does not settle to one value: downforce and balance swing slowly over hundreds of iterations. So
+  every figure below is a mean over whole swings, not over a fixed window.
+</p>
+<p>
+  <strong>FEA.</strong> The frame is a 3D beam model of the 85 tubes of the 2018 frame. Joints, uprights, hubs and disc
+  carriers are solid models. The load cases are bump, cornering, braking and acceleration, plus abuse cases such as a
+  25 mm kerb strike at the grip limit. Fatigue uses a severe load mix: 1500 km per season, all corners at 1.6 g, with
+  stops, bumps and 100 abuse hits. The loads come from simulation, not from measurements.
+</p>
+<p>
+  <strong>Pass rules first.</strong> Every decision rule was written down before the run it judged. Targets were never
+  lowered to fit a part. When a rule did change, the change was logged and applied to the next run, not the one in
+  hand. The FEA targets for the new parts:
+</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Check</th><th>Target</th></tr></thead>
+  <tbody>
+    <tr><td>Service load, safety factor on yield</td><td>at least 1.5</td></tr>
+    <tr><td>Abuse load, safety factor on yield</td><td>at least 1.25</td></tr>
+    <tr><td>Fatigue life of new welds</td><td>at least 2 seasons (2 × 1500 km)</td></tr>
+    <tr><td>Old 2018 welds next to a new part</td><td>not worse than today</td></tr>
+    <tr><td>Every run</td><td>reactions balance the loads within 0.5 %, two meshes, every weld toe read</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Aero</h2>
+<p>
+  The aero package has two-element front and rear wings, a full-length undertray with a 10° diffuser, and an engine
+  cover with a low roof. The undertray runs at least 54.5 mm above the ground. The 3 mm higher front ride height raises
+  only its front end.
+</p>
+<p><strong>Final numbers.</strong> The final car, with the balance trim applied, at 60 km/h:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th></th><th>Final car</th></tr></thead>
+  <tbody>
+    <tr><td>Downforce</td><td>273 ± 6 N</td></tr>
+    <tr><td>Drag</td><td>200 ± 3 N</td></tr>
+    <tr><td>L/D</td><td>1.36</td></tr>
+    <tr><td>Front-axle share of downforce</td><td>48.5 ± 0.9 %</td></tr>
+    <tr><td>Front flap angle</td><td>CAD design angle (0° from as-built, chord 26.27°)</td></tr>
+    <tr><td>Rear flap angle</td><td>+3° from as-built</td></tr>
+  </tbody>
+</table>
+</div>
+<p>
+  The ± values are half the peak-to-peak swing of the solver, not a 95 % range. Scaled with speed squared, the
+  downforce at 120 km/h is about 1090 N.
+</p>
+<figure>
+  <img src="{{ media }}cfd-centreline-speed.webp" width="1600" height="740" loading="lazy" alt="CFD plot of air speed on the car's centreline, coloured from dark purple (still air) to yellow (faster than the car): fast air under the nose and floor, and slow wakes behind the driver's head, the roll hoop and the rear wing.">
+  <figcaption>Air speed on the centreline, final car, 60 km/h (CFD)</figcaption>
+</figure>
+<p>
+  Before the trim the car gave 264.5 N of downforce for 197 N of drag (L/D 1.34), with 45.1 % of the downforce on the
+  front axle. On the two meshes the balance differs by 1.2 to 1.7 points, so a balance change smaller than that is not significant.
+</p>
+
+<h3>The diffuser verdict</h3>
+<p>
+  My rule: an aero part stays only if CFD shows a real gain. For the diffuser I ran the same car twice on the same
+  (coarser) mesh. One run had the ramp, strakes and endplates. The other ended the undertray flat at the ramp start.
+  The pass rule, fixed before either run: gain minus both uncertainties at least 20 N, and L/D not lower.
+</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>60 km/h, same mesh</th><th>With diffuser</th><th>Flat floor</th></tr></thead>
+  <tbody>
+    <tr><td>Downforce</td><td>268.4 N</td><td>231.7 N</td></tr>
+    <tr><td>Drag</td><td>198.5 N</td><td>195.8 N</td></tr>
+    <tr><td>L/D</td><td>1.35</td><td>1.18</td></tr>
+    <tr><td>Front-axle share</td><td>46.3 %</td><td>51.9 %</td></tr>
+  </tbody>
+</table>
+</div>
+<p>
+  The gain is +36.9 N for +2.8 N of drag. Less 5.0 N for averaging and 3.9 N for the mesh, it is 27.9 N, above the
+  20 N line. It also passes on the later part of both runs (25.1 N). So the diffuser stays.
+</p>
+<p>
+  It also moves the balance 5.5 points rearward, and it weighs 3.15 kg. At 60 km/h, its gain after uncertainties
+  (27.9 N) is about equal to its own weight (31 N). The case for it is L/D and speed, since downforce grows with speed squared and mass does not.
+</p>
+<figure>
+  <img src="{{ media }}cfd-diffuser-ab.webp" width="1600" height="1200" loading="lazy" alt="Two plan views of the car's underside coloured by pressure coefficient, on the same colour scale where blue is suction. Top, with the diffuser: the suction under the floor carries on into the diffuser ramp at the rear. Bottom, with a flat floor: the rear end of the floor shows little suction.">
+  <figcaption>Pressure under the car, 60 km/h. <strong>Top: with the diffuser. Bottom: flat floor.</strong> Same colour scale; blue is suction.</figcaption>
+</figure>
+
+<h3>The balance trim</h3>
+<p>
+  The target is 48 ± 1 % front, and 45.1 % misses it by more than the mesh range. The trim run takes both front flaps
+  from −3 to 0 degrees and measures the slope. The decision rule was again set before the result. If the run lands
+  inside 47 to 49 %, that angle is final; if not, I interpolate between −3 and 0 degrees.
+</p>
+<p>
+  The run gave 48.5 % front, inside the band. So the front flaps stay at the CAD design angle (0° from as-built, chord
+  26.27°), and the rear flap runs at +3°. Each degree of front flap moves the balance by about 1.2 points. The band
+  centre, 48 %, would need −0.4°, which is finer than the flaps can be set. No fans-off run was made, so the balance
+  and the cooling figures rest on this fans-on run.
+</p>
+<figure>
+  <img src="{{ media }}cfd-floor.webp" width="1600" height="740" loading="lazy" alt="Plan view of the final car's underside coloured by pressure coefficient, blue for suction: strong suction under the front wing, moderate suction along the undertray and into the diffuser at the rear.">
+  <figcaption>Pressure under the final car, 60 km/h (CFD; blue is suction)</figcaption>
+</figure>
+<p>
+  <strong>Pitch.</strong> I also ran the car with the front axle 30 mm lower (about 1° nose down). The front axle gains
+  about 29 N, the rear loses about 12 N, and the front share rises to about 56 %: the floor under the nose starts to
+  work and the undertray unloads. Air flow through the radiators falls by about 10–20 % in that attitude; the cooling
+  figures are for a level car.
+</p>
+
+<h3>What I learned</h3>
+<ul>
+  <li><strong>The front wing mesh decides the balance.</strong> A coarse mesh at the flap gap hid how the flow over the
+    flap really behaved. The resolved mesh showed the separation properly, and that changed the balance. Two earlier
+    trims had been tuned against the coarse result. I found this on an earlier, incomplete geometry, comparing two
+    meshes of the same car.</li>
+  <li><strong>Check the CFD geometry against the CAD first.</strong> A surface comparison found that the nose underside
+    had been closed flat, up to 42 mm too low. Firewall plates, hoses and the hoop bends were missing. The skin
+    thickening had closed the louvre slots, and 250 to 485 cm² per side stood open around each radiator. I withdrew
+    every earlier absolute number and built one complete geometry before spending solver time.</li>
+  <li><strong>An A/B test is only as fair as its two sides.</strong> My first diffuser comparison showed +50.9 N. But
+    the diffuser side had a 21 mm blunt rear edge and the other side an old floor box. Run fairly, the gain is
+    +36.9 N.</li>
+  <li><strong>Rules first, results second.</strong> A rule written before the run kept me honest when a result was
+    close.</li>
+</ul>
+
+<h2>Cooling</h2>
+<p>
+  The 2018 car had one radiator, in the right sidepod. The 2026 car has two identical cores in parallel, one per pod,
+  each with a sealed shroud, a 225 mm puller fan and a chopped pod tail. The design need is about 12 kW of heat to the
+  coolant at endurance pace.
+</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Endurance average 54 km/h, 35 °C air</th><th>Heat rejected</th><th>Against 12 kW</th></tr></thead>
+  <tbody>
+    <tr><td>Coolant at 100 °C (standard cap)</td><td>about 10.7 kW</td><td>about 11 % short</td></tr>
+    <tr><td>Coolant at 110 °C (1.3 bar cap)</td><td>12.4 kW</td><td>met</td></tr>
+  </tbody>
+</table>
+</div>
+<p>
+  To reach 12 kW with 100 °C coolant, the cores would need about 25 % more air. So the 1.3 bar cap is the
+  specification. With it, 12 kW holds up to about 37 °C air. A 10 % reserve (13.2 kW) holds only up to about 31 °C air.
+  The diffuser does not change the core flow. All cooling figures come from the fans-on run.
+</p>
+<p>
+  For hot events, the next step is turning vanes ahead of the cores and behind the fans. A hand estimate gives them
+  5 to 8 % more flow for about 0.25 kg. Fan changes are the other option. Neither is built or proven in CFD yet.
+</p>
+
+<h2>Structure</h2>
+<p>
+  <strong>Frame.</strong> The 2018 frame gets bolted and bonded 2 mm aluminium floor shear panels on welded tabs, five tubes
+  with thicker walls, and new joints at the suspension pickups. Nothing is drilled through a primary tube.
+</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Calculated</th><th>2018 frame</th><th>2026 frame</th></tr></thead>
+  <tbody>
+    <tr><td>Torsional stiffness at the wheels</td><td>about 940 Nm/deg</td><td>about 1100 Nm/deg</td></tr>
+    <tr><td>Lowest tube safety factor, service</td><td>1.84</td><td>1.99</td></tr>
+    <tr><td>Lowest tube safety factor, abuse</td><td>2.24</td><td>2.18</td></tr>
+  </tbody>
+</table>
+</div>
+<p>
+  The safety factors are at the final mass (see below). With the joints modelled as rigid points instead, the abuse
+  factor is 1.86, the more cautious number. Both abuse values, 2.24 and 2.18, are far above the 1.25 abuse target.
+  None of these values has been checked on a torsion rig.
+</p>
+<p>
+  <strong>Joints set the limit.</strong> Nine pickup brackets, two rocker joints and two damper bridges were
+  re-designed, with sleeves where plain tabs failed the FEA check. Together they add about 4.2 kg. The lowest values in any joint:
+</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th></th><th>Service (target 1.5)</th><th>Abuse (target 1.25)</th><th>Life, seasons (target 2)</th></tr></thead>
+  <tbody>
+    <tr><td>New welds</td><td>1.64</td><td>1.65</td><td>2.43</td></tr>
+    <tr><td>Old 2018 welds</td><td>1.35</td><td>1.46</td><td>1.65</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The old welds below target are the same as today: the new parts do not make them worse.</p>
+<p>
+  <strong>Re-checked at the final mass.</strong> The joint and corner work made the car heavier than the mass the checks
+  were first run at (316.8 kg with driver, against 303.6 kg). So every check was run again at the final mass and with
+  the final springs. Most factors dropped by a few percent and still pass. Three things changed:
+</p>
+<ul>
+  <li>one front pickup bracket is reshaped, with its feet turned round the tube (service factor 1.52 to 1.78);</li>
+  <li>the end welds of one rear sleeve get a 4 mm leg instead of 3 mm (fatigue life 1.97 to 2.77 seasons);</li>
+  <li>the hubs and front disc carriers are swapped every 400 km instead of 500 km.</li>
+</ul>
+<p>The tables in this section are the final-mass values.</p>
+<p>
+  <strong>Material.</strong> All of this assumes 4130 steel at 360 MPa as welded, from the team's 2018 report. There is
+  no material certificate. Plain rule steel would lower every factor.
+</p>
+
+<h3>The new suspension corner</h3>
+<p>
+  No 2018 corner CAD survived, so I drew a new one around the OZ 13 inch magnesium centre-lock wheels and the Wilwood
+  GP200 calipers. I identified the calipers from a photo.
+</p>
+<ul>
+  <li><strong>Uprights:</strong> machined 7075-T6. Lowest factors 1.96 service and 1.36 abuse at the front, 1.75 and
+    2.37 at the rear.</li>
+  <li><strong>Bearings:</strong> SKF 7010 angular-contact pairs replace the 71910s I first drew. In a 1.6 g corner, the
+    old size gave a static safety factor of 1.4 to 1.6, below SKF's guideline of 2. The 7010 gives 3.15 to 3.45 at the
+    final mass.</li>
+  <li><strong>Hubs:</strong> 7075, shape D, with a waist behind a short centring collar. Several earlier shapes failed
+    the fatigue check at sharp shoulders and at the wheel seat.</li>
+  <li><strong>Disc carriers:</strong> a new bell shape with a 6 mm flange, 181 g front and 169 g rear.</li>
+  <li><strong>No anodising on new fatigue parts.</strong> Hard anodising costs 7075-T6 about 35 to 40 % of its fatigue
+    strength, and my fatigue curve has no allowance for it. The uprights and carriers get a conversion coat and paint.
+    The hubs stay bare.</li>
+</ul>
+<p>
+  <strong>Springs and ride height.</strong> The front wing runs low, and under hard braking and over bumps the nose dips
+  towards the track. So the springs were chosen for that clearance: 300 lb/in front and rear at the dampers, and the
+  front ride height raised by 3 mm through the pushrod length. In the worst aero case I checked, the front wing keeps
+  about 23 mm in a full stop at the grip limit (target 10 mm) and about 7 mm when braking and cornering together over a
+  10 mm bump (target 5 mm). The ride frequencies are 4.05 Hz front and 3.86 Hz rear. These are calculated values.
+</p>
+<p><strong>Life limits and dye checks.</strong> Some new parts pass with a life limit rather than an open release:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Part</th><th>Release</th><th>Inspection</th></tr></thead>
+  <tbody>
+    <tr><td>Hubs, front and rear</td><td>replace after 400 km of hard track use</td><td>dye check at 300 km, bearings off</td></tr>
+    <tr><td>Front disc carriers</td><td>replace with the hubs every 400 km</td><td>dye check at 300 km, with the hub face under them</td></tr>
+    <tr><td>Rear disc carriers</td><td>two seasons</td><td>dye check with the hubs at 300 km</td></tr>
+  </tbody>
+</table>
+</div>
+<p>
+  The hubs and front carriers are limited by fretting on the clamped faces. I used a fretting knock-down factor of 2.12
+  from a published 7075-T6 study, but I could only read its abstract. Applied to my local edge stress, it probably
+  counts the stress rise at the contact edge twice. Without the factor the front carrier is far inside its limit; with
+  it, the carrier reaches the limit at about 430 to 460 km. The true value lies in between. I kept the strict number,
+  which sets the 400 km interval, and this is the largest uncertainty in the corner. A season of 1500 km needs four
+  sets of hubs and front carriers.
+</p>
+<p>
+  The front carrier release carries two conditions. The clamped faces must be bare, clean and dry. And if a brake test
+  ever shows the front carrier above 130 °C, the release is void. Temperature strips go on both front carriers for the
+  first long run.
+</p>
+<p>
+  <strong>Head restraint.</strong> The 2026 head restraint has a small notch at each lower outer corner of the pad, and
+  its support plate has chamfered corners, so by calculation the shoulder straps clear it at 230 mm spacing, the widest the rule allows (T 4.5.4).
+  It still meets the size rule for the head restraint (T 4.7.2), also by calculation, and it is 6 g lighter.
+</p>
+
+<h2>Livery</h2>
+<figure>
+  <img src="{{ media }}hero-rear34.webp" width="1600" height="900" loading="lazy" alt="Render of the car from the rear right: the rear wing endplate carries the Sri Lanka flag and the dimo logo, the Southern Spars logo sits on the side, the open engine bay shows the engine and exhaust, and the diffuser strakes are visible under the rear.">
+  <figcaption>From the rear right: flag and sponsor marks on the rear wing endplates (render)</figcaption>
+</figure>
+<p>
+  The livery is the 2018 scheme, rebuilt from photos and video and mapped onto the 2026 body. Above the main stripe it
+  is gloss black; below it, clear-coated carbon. The stripes are yellow, orange and red, with a white pinstripe. The car
+  carries race number 44, the team's shark badge and the Sri Lanka flag on the rear wing endplates.
+</p>
+<p>
+  On the top of the rear wing sits a Yaka mask drawn for this reconstruction, 893 × 590 mm, filling 98 % of the span.
+</p>
+<p>
+  It comes in two states. The unveiling state is the default. The FSUK state adds the scrutineering and event stickers
+  seen at Silverstone.
+</p>
+<p>Two additions are new for 2026 and were not on the 2018 car:</p>
+<ul>
+  <li>the Yaka mask on the outer face of both front wing endplates, as a print-and-cut decal (227.5 × 152.7 mm);</li>
+  <li>"DI-MORA P2" in white on the underside of the rear wing, across flap and main plane, readable from behind
+    (795.9 × 188.3 mm).</li>
+</ul>
+<p>
+  The sponsor and event marks (dimo, Southern Spars, Formula Student / IMechE) are recreated 2018 marks, redrawn from
+  photos of the car.
+</p>
+<div class="gallery-grid">
+  <a href="{{ media }}side.webp"><img src="{{ media }}side.webp" width="1200" height="675" loading="lazy" alt="Side view of the car from the right: University of Moratuwa along the nose, race number 44 and the Formula Student mark on the sidepod, and the flag, dimo and Southern Spars marks on the rear wing endplate."></a>
+  <a href="{{ media }}top.webp"><img src="{{ media }}top.webp" width="1200" height="675" loading="lazy" alt="Top view of the car: the flame-coloured Yaka mask across the top of the rear wing, the open cockpit and seat inside the red frame, and race number 44 on the nose."></a>
+  <a href="{{ media }}front.webp"><img src="{{ media }}front.webp" width="1200" height="675" loading="lazy" alt="Head-on view of the car: the shark badge and race number 44 on the nose, dimo marks on the front wing, and the Yaka mask visible on the rear wing behind the roll hoop."></a>
+</div>
+<figure>
+  <video data-lazy data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="{{ media }}hero-front34.webp" aria-label="The reconstructed car turning through a full circle on a grey pad, showing the livery from every side.">
+    <source data-src="{{ media }}turntable.mp4" type="video/mp4">
+  </video>
+  <figcaption>The car all the way round, in the unveiling livery (render, 6 s loop)</figcaption>
+</figure>
+
+<h2>Mass</h2>
+<p>
+  The 2026 car comes to 241.8 kg without driver, with full fuel (4.87 L), oil and coolant. With a 75 kg driver it is
+  316.8 kg. This is a CAD estimate, not a weighing. The 2018 car weighed 209 kg at scrutineering. The difference is not
+  all real weight:
+</p>
+<ul>
+  <li>The 2026 car carries parts the 2018 car did not race with: wings, undertray and diffuser, a second radiator and an
+    engine cover.</li>
+  <li>About 3.7 kg are parts any build needs but the old CAD left out: brake lines and hoses, reservoirs, radiator
+    mounts.</li>
+  <li>The new corners add about 4.4 kg and the new frame joints about 4.2 kg.</li>
+  <li>The body shell is modelled 2 mm thick. A 1.2 mm layup would save about 2 kg.</li>
+</ul>
+<p>
+  The figure is CAD volume times density, not a weighing. Weld metal and brake fluid (together under 1 kg) are not in
+  it.
+</p>
+
+<h2>Calculated vs tested</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Item</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>2018 frame, engine, drivetrain, 209 kg, FSUK 2018 results</td><td>original, raced</td></tr>
+    <tr><td>All 2026 aero, cooling, frame and corner numbers</td><td>calculated or simulated</td></tr>
+    <tr><td>CFD</td><td>one turbulence model, one wall treatment, two mesh levels; no wind tunnel, no track data</td></tr>
+    <tr><td>FEA</td><td>loads from simulation; material assumed; no rig test, no strain gauges</td></tr>
+    <tr><td>Impact attenuator foam</td><td>shape from a photo; no test data, no crash claim</td></tr>
+    <tr><td>Whole-car fit</td><td>not clash-free: the dry-sump pump housing overlaps three frame tubes, already in the 2018 CAD; how the real pump was fitted is unknown</td></tr>
+    <tr><td>Rules check (FS 2018)</td><td>against my driver models, the reconstructed CAD misses three checks by calculation: helmet clearance (T 3.3.1(a)), a template dimension (T 3.3.4(c)) and the shoulder-strap angle to the 2018 harness bar (T 4.5.5: about 21–22° below horizontal, 20° allowed). The real car passed scrutineering in 2018, so its seat padding and driver position differed from my models. The 2018 seat, hoops and harness bar are unchanged</td></tr>
+  </tbody>
+</table>
+</div>
+<p>
+  None of this is certified for use on a vehicle. The CAD is a design study, not a set of drawings to build from.
+</p>
+
+<h2>Safety note</h2>
+<p>
+  <strong>The 2018 car should not be driven again before its old welds have been dye checked.</strong> My analysis of
+  the original wishbone nodes uses 2018 loads and assumes bare welds with no cracks. On that basis, three of them may
+  already have used up their fatigue life in the car's 300 km:
+</p>
+<ul>
+  <li>rear lower rear;</li>
+  <li>front lower front;</li>
+  <li>rear upper front.</li>
+</ul>
+<p>
+  On the average fatigue curve their estimated lives run from 190 km to 790 km. On the lower-bound curve they run from
+  75 km to 315 km. A crack is possible but not proven. These nodes need a dye check on both sides, with the weld legs
+  measured, before the car runs again and before any new part is fitted. One more original weld joins the dye checks:
+  the front-hoop foot weld next to a new front pickup bracket. Its calculated life is just over two seasons with a
+  2.5 mm weld leg and short of that with a 2.0 mm leg, so its leg is measured before the bracket goes on, and it is
+  included in the hubs' 300 km dye check. The frame steel needs confirming as 4130. The 2018 wheels should be checked
+  with their maker before they are used again.
+</p>
+
+<figure>
+  <img src="{{ media }}hero-front34-low.webp" width="1600" height="900" loading="lazy" alt="Low render of the car from the front left against a line of trees: University of Moratuwa along the black nose, the Yaka mask on the front wing endplate and the rear wing standing above the roll hoop.">
+  <figcaption>DI-MORA P2, 2026 reconstruction (render)</figcaption>
+</figure>
