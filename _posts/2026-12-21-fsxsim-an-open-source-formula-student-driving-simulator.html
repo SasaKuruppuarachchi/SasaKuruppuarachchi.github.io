@@ -47,7 +47,7 @@ thumb: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simulator.w
 </p>
 
 <figure>
-  <a href="{{ media }}system_overview.webp"><img src="{{ media }}system_overview.webp" width="1920" height="1200" loading="lazy" alt="FsxSim system overview: fsx-core runs the car at 1 kHz; Unreal, the GPU LiDAR, the ROS 2 bridge, the web launcher and the driver's rig connect to it."></a>
+  <a href="{{ media }}system_overview_2.webp"><img src="{{ media }}system_overview_2.webp" width="1920" height="1200" loading="lazy" alt="FsxSim system overview: fsx-core runs the car at 1 kHz; Unreal, the GPU LiDAR, the ROS 2 bridge, the web launcher and the driver's rig connect to it."></a>
   <figcaption>FsxSim system overview, December 2026.</figcaption>
 </figure>
 
@@ -92,7 +92,7 @@ thumb: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simulator.w
 
 <h2>For driverless software</h2>
 <ul>
-  <li><strong>ROS 2 bridge.</strong> It runs in Docker and speaks the FSDS interface, so existing driverless stacks run unchanged.</li>
+  <li><strong>ROS 2 bridge.</strong> It runs in Docker and speaks the FSDS interface, so FSDS stacks are meant to run unchanged. It has been tested so far only with FsxSim's own demo stack.</li>
   <li><strong>Cameras and LiDAR.</strong> Unreal draws the camera images. The LiDAR is a separate GPU program built on RGL.</li>
   <li><strong>Sensor rig editor.</strong> Sensors are placed on the car in the editor, which checks their positions against the FS Rules 2026.</li>
   <li><strong>Lockstep mode.</strong> The driverless stack and the simulator advance together.</li>
