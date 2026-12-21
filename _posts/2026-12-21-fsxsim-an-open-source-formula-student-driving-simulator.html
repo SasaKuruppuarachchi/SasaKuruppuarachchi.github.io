@@ -48,7 +48,7 @@ thumb: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simulator.w
 
 <figure>
   <a href="{{ media }}system_overview_2.webp"><img src="{{ media }}system_overview_2.webp" width="1920" height="1200" loading="lazy" alt="FsxSim system overview: fsx-core runs the car at 1 kHz; Unreal, the GPU LiDAR, the ROS 2 bridge, the web launcher and the driver's rig connect to it."></a>
-  <figcaption>FsxSim system overview, December 2026.</figcaption>
+  <figcaption>FsxSim system overview, 21 December 2026. The parts marked in progress there (moving suspension, the track generator and MCAP export) have been built since.</figcaption>
 </figure>
 
 <ul>
@@ -56,19 +56,41 @@ thumb: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simulator.w
   <li><strong>Driver in the loop.</strong> A steering wheel with force feedback from the rack force, pedals and paddles, procedural engine and tyre sound, and bass shakers.</li>
   <li><strong>Sensors.</strong> IMU, GNSS, wheel speeds, steering angle and cone detections, with noise, bias and delay.</li>
   <li><strong>Rules.</strong> Cones down or out with penalties, timing gates, and the competition's autonomous system: its states from Ready to Finished, the emergency brake, the remote stop and the data logger's CAN frames.</li>
-  <li><strong>Drawing.</strong> Unreal Engine 5.9 only draws. The core places the car through shared memory.</li>
+  <li><strong>Drawing.</strong> Unreal Engine 5.9 only draws. The core places the car through shared memory, and the
+  wishbones, pushrods, rockers, dampers, steering rack and drive shafts follow the physics' own suspension geometry.</li>
+  <li><strong>Tracks.</strong> A track generator makes random tracks to the Formula Student rules, and importers read
+  other simulators' track files.</li>
+  <li><strong>Recording.</strong> Videos can be recorded in real time while the car drives, at 1080p and 60 fps on an
+  RTX 3090.</li>
+  <li><strong>Runs.</strong> Runs can be exported as MCAP for Foxglove, not yet checked with Foxglove itself.</li>
   <li><strong>Launcher.</strong> A web page sets up sessions, sensor rigs and the wheel, and shows runs live.</li>
 </ul>
 <p>
-  Still in progress: moving suspension in the renders, a track generator with importers, and MCAP export for Foxglove.
+  Still in progress: separate driver mass and driver movement, decoupled (heave and roll) suspension, and hybrid drive
+  with front hub motors.
 </p>
 
 <h2>The cars</h2>
 <p>
   The <strong>DI-MORA P2</strong> is the University of Moratuwa Formula Student team's car, and one of FsxSim's built-in
   cars, pictured at the top of this page. It is shown with the team's permission. I wrote about the car itself in
-  <a href="{{ site.baseurl }}{% post_url 2026-12-18-di-mora-p2-2026-re-engineering %}">an earlier post</a>.
+  <a href="{{ site.baseurl }}{% post_url 2026-12-18-di-mora-p2-2026-re-engineering %}">an earlier post</a>. Its motion
+  and sound here are calculated by fsx-core with fitted parameters, not measured on the car. The driver is a simplified
+  figure made for FsxSim.
 </p>
+
+<figure>
+  <video controls playsinline preload="none" width="1280" height="720" poster="{{ media }}p2_hairpin.webp" aria-label="The DI-MORA P2 driving in FsxSim, seen from beside the track: a launch, a hairpin and a run along a cone course">
+    <source src="{{ media }}p2_drive_clip.mp4" type="video/mp4">
+  </video>
+  <figcaption>The DI-MORA P2 in FsxSim: launch, hairpin and course. The motion and the sound are calculated by fsx-core with fitted parameters, not measured; drawn in Unreal Engine 5.9.</figcaption>
+</figure>
+
+<div class="gallery-grid">
+  <a href="{{ media }}p2_hairpin.webp"><img src="{{ media }}p2_hairpin_t.webp" width="720" height="405" loading="lazy" alt="The DI-MORA P2 from the right in a bend between blue and yellow cones, with a driver in a white helmet at the wheel"></a>
+  <a href="{{ media }}p2_course.webp"><img src="{{ media }}p2_course_t.webp" width="720" height="405" loading="lazy" alt="The DI-MORA P2 from the front left on a cone course, with tyre marks on the tarmac and trees behind"></a>
+  <a href="{{ media }}p2_launch.webp"><img src="{{ media }}p2_launch_t.webp" width="720" height="405" loading="lazy" alt="The DI-MORA P2 at speed from the left, close to the camera, with the trees behind blurred by motion"></a>
+</div>
 
 <p>
   The <strong>Technion car</strong> is the car model from FSDS, used with the FSDS team's permission. Here it drives a
@@ -87,7 +109,7 @@ thumb: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simulator.w
   with sessions, lap timing and reset. The newest work is the car's sound, made in the physics core from the 1 kHz state,
   so a stalled frame in Unreal can't reach it. The first stages are built and tested in software: each engine pulse at
   its crank angle, the exhaust's resonances, intake, load and overrun pops, wind and rolling. They haven't been tuned by
-  ear on the rig yet.
+  ear on the rig yet. The intake sound can be placed at one of the driver's ears.
 </p>
 
 <h2>For driverless software</h2>
