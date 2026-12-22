@@ -1,14 +1,16 @@
 ---
 layout: post
-title: "FsxSim: An Open-Source Formula Student Driving Simulator (Teaser)"
+title: "FsxSim: An Open-Source Formula Student Driving and Driverless Simulator"
 date: 2026-12-21 06:00:00
 categories: ["Projects: Other", "Projects: Robotic"]
 tags: ["FsxSim", "Formula Student", "Driverless", "Driving Simulator", "Vehicle Dynamics", "Force Feedback", "ROS 2", "Unreal Engine", "LiDAR Simulation", "C++20"]
-cover: "/assets/media/2026/12/fsxsim/p2_hero.webp"
+cover: "/assets/media/2026/12/fsxsim/driverless_cover.gif"
+thumb_src: "/assets/media/2026/12/fsxsim/driverless_still.webp"
 abstract: "FsxSim is a Formula Student simulator I am developing for two kinds of driver: a person with a force-feedback wheel, and driverless software over ROS 2. The physics runs outside the game engine at a fixed 1 kHz, and an open-source release is planned."
 status: Ongoing
 visibility: Published
 thumb: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simulator.webp"
+thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simulator.anim.webp"
 ---
 {%- assign media = "/assets/media/2026/12/fsxsim/" -%}
 
@@ -137,6 +139,20 @@ thumb: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simulator.w
   <li><strong>Sensor rig editor.</strong> Sensors are placed on the car in the editor, which checks their positions against the FS Rules 2026.</li>
   <li><strong>Lockstep mode.</strong> The driverless stack and the simulator advance together.</li>
 </ul>
+
+<figure>
+  <video controls playsinline loop muted preload="none" width="1280" height="720" poster="{{ media }}driverless_still.webp" aria-label="The Technion car seen from behind on a cone course, beside the simulated camera image and a top-down LiDAR point cloud, with the detected cones boxed in blue and yellow">
+    <source src="{{ media }}driverless_run.mp4" type="video/mp4">
+  </video>
+  <figcaption>A driverless run in FsxSim: simulated camera and LiDAR, with cones detected in the point cloud. The demo stack drives on the true cone positions. Technion car model from FSDS, used with permission.</figcaption>
+</figure>
+
+<p class="small">
+  The cone detector here is a simple one, written for this clip, and is not part of FsxSim. It ran afterwards on the
+  recorded sensor data: it finds the cones in the simulated LiDAR point cloud, and the simulated camera's pixels give
+  their colour. Grey boxes are cones whose colour isn't confirmed yet. The scene is easy for it, with flat ground and
+  nothing but cones. The car doesn't drive on these detections.
+</p>
 
 <figure>
   <a href="{{ media }}ros2_run.webp"><img src="{{ media }}ros2_run.webp" width="1920" height="1080" loading="lazy" alt="Four panels from one run: a teal stand-in car on a cone course, the forward camera image, a LiDAR scan seen from above with cones in orange, and a track map beside a list of ROS 2 topics and their rates"></a>
