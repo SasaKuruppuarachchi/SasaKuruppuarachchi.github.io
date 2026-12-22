@@ -94,6 +94,23 @@ thumb: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simulator.w
 </div>
 
 <p>
+  On a 438 m cone course the P2 has done a flying lap in 26.35 s without touching a cone; the closest tyre came within
+  11 cm of one. The earlier driving line took 31.90 s with the same car. The number comes with limits. A computer driver
+  drove the lap. It knows the car's exact state and has no reaction time, so the lap shows the limit of the car and the
+  line, not what a person would do. The P2's grip and engine power are fitted to event times, not measured. The road is
+  flat, and nothing has been checked against the real car. The motion and the sound are calculated by fsx-core; the
+  sound is a procedural model, not a recording. Unreal draws the pictures, and the suspension arms follow the
+  calculated wheel travel.
+</p>
+
+<figure>
+  <video controls playsinline preload="none" width="1280" height="720" poster="{{ media }}p2_fast_lap_poster.webp" aria-label="A flying lap of the DI-MORA P2 on a cone course in FsxSim, from cameras beside the track and in the cockpit, with a lap timer and a track map, ending with a card that lists the limits of the result">
+    <source src="{{ media }}p2_fast_lap.mp4" type="video/mp4">
+  </video>
+  <figcaption>A 26.35 s lap of the cone course, driven by a computer driver at the limit of the simulated car. P2 parameters are fitted, not measured.</figcaption>
+</figure>
+
+<p>
   The <strong>Technion car</strong> is the car model from FSDS, used with the FSDS team's permission. Here it drives a
   recorded lap with the physics of FsxSim's generic car.
 </p>
