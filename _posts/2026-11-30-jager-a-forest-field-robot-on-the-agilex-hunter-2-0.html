@@ -146,6 +146,60 @@ thumb_anim: "/assets/thumbs/jager-a-forest-field-robot-on-the-agilex-hunter-2-0.
   the real robot yet, and the hub and steering dimensions still have to be measured.</em>
 </p>
 
+<h2>Would tracks be better? The Bunker Pro 2.0</h2>
+<p>
+  I also tried the same rig on a tracked base, the AgileX Bunker Pro 2.0, as a possible second robot. I ran it through
+  the same simulated obstacles:
+</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Largest obstacle cleared</th><th>Jager, standard wheels</th><th>Jager, 495 mm wheels</th><th>Bunker Pro 2.0</th></tr></thead>
+  <tbody>
+    <tr><td>Step</td><td>60 mm</td><td>90 mm</td><td>180 mm</td></tr>
+    <tr><td>Log</td><td>70 mm</td><td>120 mm</td><td>100 mm</td></tr>
+    <tr><td>Ditch</td><td>200 mm</td><td>300 mm</td><td>450 mm</td></tr>
+    <tr><td>Rock fields crossed</td><td>3 of 24</td><td>7 of 24</td><td>20 of 24</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  The tracks do best on steps, ditches and rocks. Jager with the bigger wheels does best on logs, and both of them finish
+  the obstacle course that stops the standard Jager.
+</p>
+<p>
+  These numbers depend on how strong the Bunker's motors are, and I have not found a published torque figure. The table
+  assumes 1200 N of drive force per side. With 552 N per side, the Bunker still crossed the 450 mm ditch but cleared no
+  step or log of 100 mm or more. The real figure has to come from AgileX before I can say which base is better. The log
+  result is the least certain, because it also changes with how the tracks are modelled.
+</p>
+
+<figure>
+  <video controls playsinline preload="none" width="1280" height="720" poster="{{ media }}jager_three_robots_course_poster.webp" aria-label="Simulation: three robots with the same sensor rig, Jager with standard wheels, Jager with 495 mm wheels and a tracked Bunker Pro 2.0, side by side over steps, logs, ditches and rock fields, ending with a results table">
+    <source src="{{ media }}jager_three_robots_course.mp4" type="video/mp4">
+  </video>
+  <figcaption>Simulation: Jager, Jager with 495 mm wheels and the Bunker Pro 2.0 on the same obstacle course.</figcaption>
+</figure>
+
+<figure>
+  <video controls playsinline preload="none" width="1280" height="720" poster="{{ media }}jager_bunker_pro_vs_hunter_poster.webp" aria-label="Simulation: the tracked Bunker Pro 2.0 carrying the Jager rig beside the standard wheeled Jager on steps, a ditch, rocks and a log, then the Bunker driving downhill through a pine forest">
+    <source src="{{ media }}jager_bunker_pro_vs_hunter.mp4" type="video/mp4">
+  </video>
+  <figcaption>Simulation: the Bunker Pro 2.0 with the Jager rig next to the standard Jager (labelled Hunter 2.0), then a drive through a pine forest.</figcaption>
+</figure>
+
+<div class="two-up">
+  <a href="{{ media }}jager_bunker_with_rig.webp"><img src="{{ media }}jager_bunker_with_rig_t.webp" width="720" height="405" loading="lazy" alt="Simulation: a white tracked robot carrying the Jager aluminium rig with its sensor mast, on dry ground in a pine forest"></a>
+  <a href="{{ media }}jager_three_robots.webp"><img src="{{ media }}jager_three_robots_t.webp" width="720" height="405" loading="lazy" alt="Simulation: the tracked robot, Jager with large wheels and Jager with standard wheels lined up in lanes at the start of an obstacle course"></a>
+</div>
+<p class="small">Simulation: the Jager rig on a Bunker Pro 2.0, and the three robots at the start of the course.</p>
+
+<p class="small">
+  <em>All results are from simulation, at a friction of 0.6 and a speed of 0.6 m/s, with one run per obstacle. I have
+  not tested a real Bunker Pro.</em>
+</p>
+
 <h2>Next</h2>
 <ul>
   <li>Build the frame, print the parts and wire the robot.</li>
@@ -156,4 +210,5 @@ thumb_anim: "/assets/thumbs/jager-a-forest-field-robot-on-the-agilex-hunter-2-0.
 
 <p class="small">
   Hunter 2.0 base model in the renders: <code>hunter_description</code> by MYBOTSHOP, used with permission.
+  Bunker Pro 2.0 model: AgileX Robotics.
 </p>
