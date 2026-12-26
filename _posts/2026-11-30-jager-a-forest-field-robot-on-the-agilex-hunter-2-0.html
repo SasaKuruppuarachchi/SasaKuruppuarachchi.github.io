@@ -23,7 +23,7 @@ thumb_anim: "/assets/thumbs/jager-a-forest-field-robot-on-the-agilex-hunter-2-0.
 
 <h2>Status</h2>
 <p>
-  Ongoing. The mechanical design is final, the frame and machined parts are out for quotation, and the printed parts are
+  Ongoing. The mechanical design is final, the frame is ordered, and the printed parts are
   sliced and waiting for printer time. The software runs end to end in simulation; the first contact with the real
   chassis will be listen-only on its CAN bus. This page is a teaser and will grow into a full project write-up as the
   robot comes together and goes into the forest.
@@ -97,10 +97,60 @@ thumb_anim: "/assets/thumbs/jager-a-forest-field-robot-on-the-agilex-hunter-2-0.
   <a href="{{ media }}jager_sim_imu.webp"><img src="{{ media }}jager_sim_imu_t.webp" width="720" height="351" loading="lazy" alt="Lidar top view next to plots of simulated yaw rate and specific force from the IMUs during an S-turn"></a>
 </div>
 
+<h2>Bigger wheels for rough ground</h2>
+<p>
+  On rough ground, the wheels are the limit. In simulation, the standard robot carrying the full rig gets stuck on an
+  80 mm step. So I tried 495 mm lug tyres on the same robot:
+</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Largest obstacle cleared</th><th>Standard wheels</th><th>495 mm wheels</th></tr></thead>
+  <tbody>
+    <tr><td>Step</td><td>60 mm</td><td>90 mm</td></tr>
+    <tr><td>Log</td><td>70 mm</td><td>120 mm</td></tr>
+    <tr><td>Ditch</td><td>200 mm</td><td>300 mm</td></tr>
+    <tr><td>Rock fields crossed</td><td>3 of 24</td><td>7 of 24</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  With the bigger wheels, Jager finishes the whole obstacle course. They do have a cost. The angled body panels must be
+  cut, steering has to be limited to 28°, and the slope it can climb steadily drops from about 17° to 8° (calculated).
+  I also trimmed two of the rig's side boxes to clear the tyres.
+</p>
+<p>The simulator now runs on Isaac Sim 6.3.</p>
+
+<figure>
+  <video controls playsinline preload="none" width="1280" height="720" poster="{{ media }}jager_bigger_wheels_poster.webp" aria-label="Simulation of Jager: a side box before and after its corner is trimmed to clear a large tyre, then two copies of the robot, one with standard and one with 495 mm wheels, driving over the same steps, logs, ditches and rock fields">
+    <source src="{{ media }}jager_bigger_wheels.mp4" type="video/mp4">
+  </video>
+  <figcaption>Simulation: the side box before and after the trim, then Jager with standard and with 495 mm wheels on the same obstacles.</figcaption>
+</figure>
+
+<div class="two-up">
+  <a href="{{ media }}jager_offroad.webp"><img src="{{ media }}jager_offroad_t.webp" width="720" height="405" loading="lazy" alt="Simulation: Jager with large lug tyres standing on dry ground in a pine forest"></a>
+  <a href="{{ media }}jager_log_120mm.webp"><img src="{{ media }}jager_log_120mm_t.webp" width="720" height="405" loading="lazy" alt="Simulation: two copies of Jager at a log on the ground; the one with bigger wheels is over it, the one with standard wheels is not"></a>
+</div>
+<p class="small">Simulation: Jager with 495 mm lug tyres. The bigger wheels get over a 120 mm log, the standard wheels do not.</p>
+
+<div class="two-up">
+  <a href="{{ media }}jager_side_box_before.webp"><img src="{{ media }}jager_side_box_before_t.webp" width="720" height="405" loading="lazy" alt="Close-up in simulation of an orange side box with a square corner touching the tread of a large tyre"></a>
+  <a href="{{ media }}jager_side_box_after.webp"><img src="{{ media }}jager_side_box_after_t.webp" width="720" height="405" loading="lazy" alt="The same close-up with the box corner cut at an angle, leaving a gap to the tyre"></a>
+</div>
+<p class="small">Simulation: full steering with the front axle tilted by 5°. The old box corner touches the tyre, the trimmed one clears it by 19 mm. The box is orange for this view only.</p>
+
+<p class="small">
+  <em>All results are from simulation, at a friction of 0.6 and a speed of 0.6 m/s. The wheels have not been fitted to
+  the real robot yet, and the hub and steering dimensions still have to be measured.</em>
+</p>
+
 <h2>Next</h2>
 <ul>
   <li>Build the frame, print the parts and wire the robot.</li>
   <li>First contact with the chassis: listen-only on CAN, then supervised drive tests to confirm the steering conventions.</li>
+  <li>Measure the real hub and steering, then order the bigger wheels.</li>
   <li>Calibrate the sensor suite, check the mast with a tap test against the model, and take Jager into the forest.</li>
 </ul>
 
