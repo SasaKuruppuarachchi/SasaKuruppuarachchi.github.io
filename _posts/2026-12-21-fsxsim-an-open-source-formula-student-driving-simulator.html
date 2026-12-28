@@ -15,8 +15,8 @@ thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simula
 {%- assign media = "/assets/media/2026/12/fsxsim/" -%}
 
 <figure>
-  <img src="{{ media }}p2_hero.webp" width="1920" height="1080" alt="Render of the DI-MORA P2 parked on tarmac between white lines, from the front left: a black Formula Student car with orange and yellow stripes, race number 44, University of Moratuwa on the nose, and a tall rear wing with a flame-coloured mask on top. The seat is empty.">
-  <figcaption>The DI-MORA P2 in FsxSim, rendered in Unreal Engine 5.9.</figcaption>
+  <img src="{{ media }}p2_n1_hero.webp" width="1920" height="804" alt="The DI-MORA P2 at speed, low from the front left in evening sun: a black car with University of Moratuwa along the nose and a driver in a white helmet, with cones and a grandstand blurred behind.">
+  <figcaption>The DI-MORA P2 in FsxSim, a frame from the cinematic film, rendered in Unreal Engine 5.9. Spectators: Microsoft Rocketbox avatars (MIT).</figcaption>
 </figure>
 
 <h2>Status</h2>
@@ -89,34 +89,26 @@ thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simula
   figure made for FsxSim.
 </p>
 
-<figure>
-  <video controls playsinline preload="none" width="1280" height="720" poster="{{ media }}p2_hairpin.webp" aria-label="The DI-MORA P2 driving in FsxSim, seen from beside the track: a launch, a hairpin and a run along a cone course">
-    <source src="{{ media }}p2_drive_clip.mp4" type="video/mp4">
-  </video>
-  <figcaption>The DI-MORA P2 in FsxSim: launch, hairpin and course. The motion and the sound are calculated by fsx-core with fitted parameters, not measured; drawn in Unreal Engine 5.9.</figcaption>
-</figure>
-
 <div class="gallery-grid">
-  <a href="{{ media }}p2_hairpin.webp"><img src="{{ media }}p2_hairpin_t.webp" width="720" height="405" loading="lazy" alt="The DI-MORA P2 from the right in a bend between blue and yellow cones, with a driver in a white helmet at the wheel"></a>
-  <a href="{{ media }}p2_course.webp"><img src="{{ media }}p2_course_t.webp" width="720" height="405" loading="lazy" alt="The DI-MORA P2 from the front left on a cone course, with tyre marks on the tarmac and trees behind"></a>
-  <a href="{{ media }}p2_launch.webp"><img src="{{ media }}p2_launch_t.webp" width="720" height="405" loading="lazy" alt="The DI-MORA P2 at speed from the left, close to the camera, with the trees behind blurred by motion"></a>
+  <a href="{{ media }}p2_n1_driverless.webp"><img src="{{ media }}p2_n1_driverless_t.webp" width="720" height="302" loading="lazy" alt="The DI-MORA P2 from above between blue and yellow cones, with an empty seat, and two marshals at the edge of the frame"></a>
+  <a href="{{ media }}p2_n1_course.webp"><img src="{{ media }}p2_n1_course_t.webp" width="720" height="302" loading="lazy" alt="The DI-MORA P2 from straight above between the cones, with a driver in a white helmet and the flame mask on the rear wing"></a>
+  <a href="{{ media }}p2_n1_launch.webp"><img src="{{ media }}p2_n1_launch_t.webp" width="720" height="302" loading="lazy" alt="The DI-MORA P2 from behind just after the start, between orange cones, with DI-MORA P2 written under the rear wing and a timing board on the left"></a>
 </div>
+<p class="small">The driverless run seen from above: the seat is empty, and the car follows a path from the true cone positions. Between the cones, from straight above. Just after the start, seen from behind. These are frames from the cinematic film, drawn at full quality; the simulator in use looks a little simpler. People: Microsoft Rocketbox avatars (MIT).</p>
 
 <p>
-  On a 438 m cone course the P2 has done a flying lap in 26.35 s without touching a cone; the closest tyre came within
-  11 cm of one. The earlier driving line took 31.90 s with the same car. The number comes with limits. A computer driver
-  drove the lap. It knows the car's exact state and has no reaction time, so the lap shows the limit of the car and the
-  line, not what a person would do. The P2's grip and engine power are fitted to event times, not measured. The road is
-  flat, and nothing has been checked against the real car. The motion and the sound are calculated by fsx-core; the
-  sound is a procedural model, not a recording. Unreal draws the pictures, and the suspension arms follow the
-  calculated wheel travel.
+  The video below shows a flying lap of the sprint course from the driver's eyes: 26.650 s, recorded live while the
+  simulator ran in real time. A computer drives, not a person. Its steering, throttle and brake were found by a search
+  that looks for the quickest way round, and the same inputs give the same lap every time. The road has the roughness
+  of smooth asphalt, and the tyres warm up as they work. The DI-MORA P2's values are fitted to its 2018 event times or
+  estimated, so this is what the simulated car can do, not a prediction for the real one.
 </p>
 
 <figure>
-  <video controls playsinline preload="none" width="1280" height="720" poster="{{ media }}p2_fast_lap_poster.webp" aria-label="A flying lap of the DI-MORA P2 on a cone course in FsxSim, from cameras beside the track and in the cockpit, with a lap timer and a track map, ending with a card that lists the limits of the result">
-    <source src="{{ media }}p2_fast_lap.mp4" type="video/mp4">
+  <video controls playsinline preload="none" width="1920" height="1080" poster="{{ media }}p2_fast_lap_n1_poster.webp" aria-label="A flying lap of the DI-MORA P2 on a cone course in FsxSim, seen from the driver's seat with the gloved hands on the wheel, a lap timer, speed, gear and a track map">
+    <source src="{{ media }}p2_fast_lap_n1.mp4" type="video/mp4">
   </video>
-  <figcaption>A 26.35 s lap of the cone course, driven by a computer driver at the limit of the simulated car. P2 parameters are fitted, not measured.</figcaption>
+  <figcaption>One flying lap from the driver's seat, 26.650 s, recorded live from the running simulator. The 30.552 s on the display is the lap before it, from a standing start. Driven by a computer; titles and sound were added afterwards, and the sound is calculated from the same lap. Crowd and marshals: Microsoft Rocketbox avatars (MIT).</figcaption>
 </figure>
 
 <p>
