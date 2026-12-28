@@ -41,6 +41,13 @@ thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simula
   <a href="https://www.tampereformulastudent.fi/" target="_blank" rel="noopener">Tampere Formula Student</a>.
 </p>
 
+<figure>
+  <video controls playsinline preload="none" width="1920" height="804" poster="{{ media }}cinematic-poster.webp" aria-label="A short film from FsxSim: a pit crew working on the DI-MORA P2, the car on an evening lap between cones, driving in the rain on wet tyres, and a driverless run with an empty seat, ending on the FsxSim logo">
+    <source src="{{ media }}cinematic.mp4" type="video/mp4">
+  </video>
+  <figcaption>FsxSim, in development: pit crew at work, an evening lap, rain on wet tyres, and a driverless run with an empty seat. The same engine and physics as the simulator, but each frame was drawn at full quality and some shots are in slow motion, so this is not a real-time recording. The car is the DI-MORA P2 of the University of Moratuwa, a test car here; its values are fitted or estimated. Rain grip is a value from published skidpad results, not a measurement of this car. In the driverless shots the car follows a path from the true cone positions. People: Microsoft Rocketbox avatars (MIT). FsxSim will be open source.</figcaption>
+</figure>
+
 <h2>How it fits together</h2>
 <p>
   FsxSim keeps the truth outside the game engine. One C++20 program, <strong>fsx-core</strong>, steps the car 1,000
