@@ -4,7 +4,7 @@ title: "DI-MORA P2 in 2026: re-engineering a Formula Student car in CAD, CFD and
 date: 2026-12-18 12:00:00
 categories: ["Projects: Other", "TeamSHARK"]
 tags: ["Formula Student", "Team Shark Racing", "University of Moratuwa", "CAD", "CFD", "OpenFOAM", "FEA", "Aerodynamics", "Livery"]
-cover: "/assets/media/2026/12/di-mora-p2-2026/hero-front34.webp"
+cover: "/assets/media/2026/12/di-mora-p2-2026/n1-hero-front34.webp"
 abstract: "In 2026 I rebuilt Team SHARK Racing's 2018 Formula Student car in CAD and re-engineered it in simulation: whole-car CFD with a fair diffuser A/B test, FEA of a re-jointed frame and new suspension corners, and the 2018 livery. Nothing here has been built or tested."
 status: Finished
 visibility: Published
@@ -14,8 +14,8 @@ thumb: "/assets/thumbs/di-mora-p2-2026-re-engineering.webp"
 {%- assign repo = "https://github.com/SasaKuruppuarachchi/di-mora-p2" -%}
 
 <figure>
-  <img src="{{ media }}hero-front34.webp" width="1600" height="900" alt="Render of the reconstructed DI-MORA P2 from the front left on a grey test pad: black body with yellow, orange and red stripes, race number 44, University of Moratuwa on the nose, a red tubular frame, a two-element front wing and a tall rear wing with a flame-coloured Yaka mask on top.">
-  <figcaption>DI-MORA P2 as reconstructed in 2026, in the 2018 unveiling livery (render)</figcaption>
+  <img src="{{ media }}n1-hero-front34.webp" width="1600" height="900" alt="Render of the reconstructed DI-MORA P2 from the front left on grey tarmac: black body with yellow, orange and red stripes, race number 44, University of Moratuwa along the nose with its rounder tip, and the flame-coloured mask on top of the tall rear wing.">
+  <figcaption>DI-MORA P2 as reconstructed in 2026: the 2018 car with the rounder N1 nose tip and the HR4 headrest. Rendered in Unreal Engine by <a href="{{ site.baseurl }}{% post_url 2026-12-21-fsxsim-an-open-source-formula-student-driving-simulator %}">FsxSim</a>.</figcaption>
 </figure>
 
 <p>
@@ -260,7 +260,7 @@ built, weighed or tested on the car. Read every number as calculated or simulate
 <p>The old welds below target are the same as today: the new parts do not make them worse.</p>
 <p>
   <strong>Re-checked at the final mass.</strong> The joint and corner work made the car heavier than the mass the checks
-  were first run at (316.8 kg with driver, against 303.6 kg). So every check was run again at the final mass and with
+  were first run at (316.8 kg with driver, against 303.6 kg). So every check was run again at the final mass (316.8 kg with driver) and with
   the final springs. Most factors dropped by a few percent and still pass. Three things changed:
 </p>
 <ul>
@@ -268,6 +268,9 @@ built, weighed or tested on the car. Read every number as calculated or simulate
   <li>the end welds of one rear sleeve get a 4 mm leg instead of 3 mm (fatigue life 1.97 to 2.77 seasons);</li>
   <li>the hubs and front disc carriers are swapped every 400 km instead of 500 km.</li>
 </ul>
+<p>
+  The finished car later came out 0.2 kg lighter (316.6 kg), so those checks are slightly conservative.
+</p>
 <p>The tables in this section are the final-mass values.</p>
 <p>
   <strong>Material.</strong> All of this assumes 4130 steel at 360 MPa as welded, from the team's 2018 report. There is
@@ -324,15 +327,29 @@ built, weighed or tested on the car. Read every number as calculated or simulate
   first long run.
 </p>
 <p>
-  <strong>Head restraint.</strong> The 2026 head restraint has a small notch at each lower outer corner of the pad, and
-  its support plate has chamfered corners, so by calculation the shoulder straps clear it at 230 mm spacing, the widest the rule allows (T 4.5.4).
-  It still meets the size rule for the head restraint (T 4.7.2), also by calculation, and it is 6 g lighter.
+  <strong>Nose tip.</strong> The nose now has a rounder tip (N1). In the FS 2018 T1.2.3 check its tip radius goes from
+  27.1 mm to 49.4 mm. It adds 86 g, and the livery was re-fitted to it.
 </p>
+<figure>
+  <img src="{{ media }}n1-nose-tip-profile.webp" width="1000" height="938" loading="lazy" style="max-width:460px;width:100%;height:auto;margin:0 auto;display:block" alt="Line drawing of the nose skin cut along the car's centre line: a thin grey curve for the 2018-based tip and a red curve for the rounder N1 tip, with a 100 mm scale bar.">
+  <figcaption>Centre-line section of the nose skin from the CAD: the 2018-based tip (grey) and the rounder N1 tip (red). The tip radius in the FS 2018 T1.2.3 check goes from 27.1 to 49.4 mm.</figcaption>
+</figure>
+<p>
+  <strong>Headrest.</strong> The car also has a lower, slimmer headrest (HR4), 301 g lighter than before. My own checks
+  show its 222.5 mm pad is shorter than the 280 mm the 2018 rules ask for, and for the tallest driver the helmet gap is
+  44.7 mm against the 25 mm limit, so it would need changes before scrutineering.
+</p>
+<div class="gallery-grid">
+  <a href="{{ media }}n1-driver-braking.webp"><img src="{{ media }}n1-driver-braking.webp" width="1200" height="675" loading="lazy" alt="Render of a driver in a white helmet seated in the car, seen from the front left over the number 44 and the nose."></a>
+  <a href="{{ media }}n1-driver-corner.webp"><img src="{{ media }}n1-driver-corner.webp" width="1200" height="675" loading="lazy" alt="Render of the driver in the cockpit from the right, hands on the wheel, with the headrest and roll hoop behind the helmet."></a>
+  <a href="{{ media }}n1-driver-close.webp"><img src="{{ media }}n1-driver-close.webp" width="1200" height="675" loading="lazy" alt="Close render of the driver's helmet in front of the headrest pad and the red roll hoop, with the rear wing behind."></a>
+</div>
+<p class="small">The driver in the car (FsxSim's own driver model). Rendered; the marshal in the last picture is a Microsoft Rocketbox avatar (MIT).</p>
 
 <h2>Livery</h2>
 <figure>
-  <img src="{{ media }}hero-rear34.webp" width="1600" height="900" loading="lazy" alt="Render of the car from the rear right: the rear wing endplate carries the Sri Lanka flag and the dimo logo, the Southern Spars logo sits on the side, the open engine bay shows the engine and exhaust, and the diffuser strakes are visible under the rear.">
-  <figcaption>From the rear right: flag and sponsor marks on the rear wing endplates (render)</figcaption>
+  <img src="{{ media }}n1-hero-rear34.webp" width="1600" height="900" loading="lazy" alt="Render of the car from the rear right: the Sri Lanka flag and dimo logo on the rear wing endplate, the open engine bay with the Yamaha MT-07 engine and exhaust, and the diffuser strakes under the rear.">
+  <figcaption>Rear three-quarter view: Yamaha MT-07 engine bay and rear wing. Rendered.</figcaption>
 </figure>
 <p>
   The livery is the 2018 scheme, rebuilt from photos and video and mapped onto the 2026 body. Above the main stripe it
@@ -357,21 +374,29 @@ built, weighed or tested on the car. Read every number as calculated or simulate
   photos of the car.
 </p>
 <div class="gallery-grid">
-  <a href="{{ media }}side.webp"><img src="{{ media }}side.webp" width="1200" height="675" loading="lazy" alt="Side view of the car from the right: University of Moratuwa along the nose, race number 44 and the Formula Student mark on the sidepod, and the flag, dimo and Southern Spars marks on the rear wing endplate."></a>
-  <a href="{{ media }}top.webp"><img src="{{ media }}top.webp" width="1200" height="675" loading="lazy" alt="Top view of the car: the flame-coloured Yaka mask across the top of the rear wing, the open cockpit and seat inside the red frame, and race number 44 on the nose."></a>
-  <a href="{{ media }}front.webp"><img src="{{ media }}front.webp" width="1200" height="675" loading="lazy" alt="Head-on view of the car: the shark badge and race number 44 on the nose, dimo marks on the front wing, and the Yaka mask visible on the rear wing behind the roll hoop."></a>
+  <a href="{{ media }}n1-side.webp"><img src="{{ media }}n1-side.webp" width="1200" height="675" loading="lazy" alt="Side view of the car from the right: University of Moratuwa along the nose, race number 44 and the Formula Student mark on the sidepod, and the flag and dimo marks on the rear wing endplate, with marshals in yellow vests far behind."></a>
+  <a href="{{ media }}n1-top.webp"><img src="{{ media }}n1-top.webp" width="1200" height="675" loading="lazy" alt="Top view of the car: the flame-coloured Yaka mask across the top of the rear wing, the open cockpit and seat inside the red frame, and race number 44 on the nose."></a>
+  <a href="{{ media }}n1-front.webp"><img src="{{ media }}n1-front.webp" width="1200" height="675" loading="lazy" alt="Head-on view of the car: the shark badge and race number 44 on the rounder nose, dimo marks on the front wing, and the flame mask on the rear wing behind the roll hoop, with two marshals in the background."></a>
 </div>
+<p class="small">Right side, top and front. Rendered; the marshals are Microsoft Rocketbox avatars (MIT).</p>
 <figure>
   <video data-lazy data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="{{ media }}hero-front34.webp" aria-label="The reconstructed car turning through a full circle on a grey pad, showing the livery from every side.">
     <source data-src="{{ media }}turntable.mp4" type="video/mp4">
   </video>
-  <figcaption>The car all the way round, in the unveiling livery (render, 6 s loop)</figcaption>
+  <figcaption>The car all the way round, in the unveiling livery, with the earlier nose (render, 6 s loop)</figcaption>
+</figure>
+
+<figure>
+  <video controls playsinline preload="none" width="1920" height="804" poster="{{ media }}cinematic-poster.webp" aria-label="A short film of the DI-MORA P2 in FsxSim: a pit crew at work, the car on an evening lap between cones, driving in the rain on wet tyres, and a driverless run with an empty seat, ending on the FsxSim logo">
+    <source src="{{ media }}cinematic.mp4" type="video/mp4">
+  </video>
+  <figcaption>A short film of the car in FsxSim: pit crew at work, an evening lap, rain on wet tyres, and a driverless run with no one in the seat. Each frame was rendered at full quality, some shots in slow motion; it is not a real-time recording. The car's values are fitted to 2018 event times or estimated, not measured; the film's "a fifth of the grip" in the rain is the simulator's wet-tyre value, not a measurement of this car. Crowd and crew: Microsoft Rocketbox avatars (MIT). FsxSim is in development and will be open source.</figcaption>
 </figure>
 
 <h2>Mass</h2>
 <p>
-  The 2026 car comes to 241.8 kg without driver, with full fuel (4.87 L), oil and coolant. With a 75 kg driver it is
-  316.8 kg. This is a CAD estimate, not a weighing. The 2018 car weighed 209 kg at scrutineering. The difference is not
+  The 2026 car comes to 241.6 kg without driver, with full fuel (4.87 L), oil and coolant. With a 75 kg driver it is
+  316.6 kg. The rounder nose tip added 86 g; the new headrest saved 301 g. This is a CAD estimate, not a weighing. The 2018 car weighed 209 kg at scrutineering. The difference is not
   all real weight:
 </p>
 <ul>
@@ -440,6 +465,6 @@ built, weighed or tested on the car. Read every number as calculated or simulate
 </ul>
 
 <figure>
-  <img src="{{ media }}hero-front34-low.webp" width="1600" height="900" loading="lazy" alt="Low render of the car from the front left against a line of trees: University of Moratuwa along the black nose, the Yaka mask on the front wing endplate and the rear wing standing above the roll hoop.">
-  <figcaption>DI-MORA P2, 2026 reconstruction (render)</figcaption>
+  <img src="{{ media }}n1-hero-front34-low.webp" width="1600" height="900" loading="lazy" alt="Low render of the car from the front left against a line of trees: University of Moratuwa along the black nose with its rounder tip, the mask decal on the front wing endplate, and the rear wing standing above the roll hoop.">
+  <figcaption>Low front view of the new nose tip. Rendered in Unreal Engine by FsxSim; car: University of Moratuwa.</figcaption>
 </figure>
