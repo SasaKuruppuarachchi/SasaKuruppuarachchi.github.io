@@ -16,7 +16,7 @@ thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simula
 
 <figure>
   <img src="{{ media }}p2_n1_hero.webp" width="1920" height="804" alt="The DI-MORA P2 at speed, low from the front left in evening sun: a black car with University of Moratuwa along the nose and a driver in a white helmet, with cones and a grandstand blurred behind.">
-  <figcaption>The DI-MORA P2 in FsxSim, a frame from the cinematic film, rendered in Unreal Engine 5.9. Spectators: Microsoft Rocketbox avatars (MIT).</figcaption>
+  <figcaption>The DI-MORA P2 in FsxSim, a frame drawn for an earlier cut of the cinematic film, rendered in Unreal Engine 5.9. Spectators: Microsoft Rocketbox avatars (MIT).</figcaption>
 </figure>
 
 <h2>Status</h2>
@@ -42,10 +42,10 @@ thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simula
 </p>
 
 <figure>
-  <video controls playsinline preload="none" width="1920" height="804" poster="{{ media }}cinematic-poster.webp" aria-label="A short film from FsxSim: a pit crew working on the DI-MORA P2, the car on an evening lap between cones, driving in the rain on wet tyres, and a driverless run with an empty seat, ending on the FsxSim logo">
-    <source src="{{ media }}cinematic.mp4" type="video/mp4">
+  <video controls playsinline preload="none" width="1920" height="804" poster="{{ media }}trailer-poster.webp" aria-label="The FsxSim trailer: the DI-MORA P2 built part by part, laps between cones, marshals, rain on wet tyres, a driverless run with an empty seat and FsxSim's own car, ending on the FsxSim logo">
+    <source src="{{ media }}trailer.mp4" type="video/mp4">
   </video>
-  <figcaption>FsxSim, in development: pit crew at work, an evening lap, rain on wet tyres, and a driverless run with an empty seat. The same engine and physics as the simulator, but each frame was drawn at full quality and some shots are in slow motion, so this is not a real-time recording. The car is the DI-MORA P2 of the University of Moratuwa, a test car here; its values are fitted or estimated. Rain grip is a value from published skidpad results, not a measurement of this car. In the driverless shots the car follows a path from the true cone positions. People: Microsoft Rocketbox avatars (MIT). FsxSim will be open source.</figcaption>
+  <figcaption>The FsxSim trailer (90 s, with sound). It uses the same engine and physics as the simulator, but each frame was drawn at full quality and some shots are in slow motion, so this is not a real-time recording. Cars: the DI-MORA P2 of the University of Moratuwa, and the Technion car model from FSDS, used with permission, in FsxSim's colours. Their values are fitted or estimated, and rain grip is a value from published skidpad results, not a measurement. In the driverless shots the car follows a path from the true cone positions. The sound is calculated by the simulator, not recorded, and hasn't been checked against a real car; the music was made for FsxSim. People: Microsoft Rocketbox avatars (MIT). FsxSim is in development and will be open source.</figcaption>
 </figure>
 
 <h2>How it fits together</h2>
@@ -69,8 +69,8 @@ thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simula
   wishbones, pushrods, rockers, dampers, steering rack and drive shafts follow the physics' own suspension geometry.</li>
   <li><strong>Tracks.</strong> A track generator makes random tracks to the Formula Student rules, and importers read
   other simulators' track files.</li>
-  <li><strong>Recording.</strong> Videos can be recorded in real time while the car drives, at 1080p and 60 fps on an
-  RTX 3090.</li>
+  <li><strong>Recording.</strong> Videos can be recorded in real time while the car drives, at up to 2560x1440 and 60 fps
+  on one RTX 3090.</li>
   <li><strong>Runs.</strong> Runs can be exported as MCAP for Foxglove, not yet checked with Foxglove itself.</li>
   <li><strong>Launcher.</strong> A web page sets up sessions, sensor rigs and the wheel, and shows runs live.</li>
 </ul>
@@ -79,6 +79,26 @@ thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simula
   heave and roll springs, and a hybrid drive with front hub motors and torque vectoring. So far these run on FsxSim's
   generic car with estimated parameters.
 </p>
+
+<h2>What's new, December 2026</h2>
+<p>The showcase below was recorded live from the running simulator. New in it:</p>
+<ul>
+  <li><strong>Drivers.</strong> The hands stay closed on the wheel and turn with it, matched to film of real drivers.</li>
+  <li><strong>An electric car.</strong> The car in FsxSim's own colours is now electric. The motor, chain, differential, battery and cables are drawn in the rear bay, and it has its own motor sound, traction control and regeneration under braking. The dash and display show battery and power.</li>
+  <li><strong>Around the car.</strong> Walls stop the car, tyres have a temperature and smoke, it can rain with wet tyres, and there are a pit crew, marshals and spectators.</li>
+</ul>
+<p>
+  The electric car is the Technion car model from FSDS in FsxSim's livery. Three of its figures, 260 kg, 81 hp and
+  120 km/h, are published for the 2023 Technion car; everything else is estimated. It is not the Technion team's data,
+  and the motor bay is FsxSim's own layout, not theirs.
+</p>
+
+<figure>
+  <video controls playsinline preload="none" width="1280" height="720" poster="{{ media }}showcase-poster.webp" aria-label="What is new in FsxSim: marshals and a pit crew, moving suspension, the dash, drivers' hands on the wheel, walls, tyre smoke and temperature, the electric drive in the rear bay, rain on wet tyres, an evening scene and a driverless run">
+    <source src="{{ media }}showcase.mp4" type="video/mp4">
+  </video>
+  <figcaption>What is new in FsxSim (2 min 31 s, with sound), recorded in real time from the running simulator at 60 frames a second on one RTX 3090. Titles, captions and music were added afterwards. Computer drivers, not people; the spin was driven on purpose, with traction control off and 0.9 of the grip. In the driverless scene the path comes from the true cone positions. The sound is calculated by the simulator, not recorded, and hasn't been checked against a real car. Cars: DI-MORA P2, University of Moratuwa; Technion car model from FSDS, used with permission, in FsxSim's colours. People: Microsoft Rocketbox avatars (MIT).</figcaption>
+</figure>
 
 <h2>The cars</h2>
 <p>
@@ -94,26 +114,27 @@ thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simula
   <a href="{{ media }}p2_n1_course.webp"><img src="{{ media }}p2_n1_course_t.webp" width="720" height="302" loading="lazy" alt="The DI-MORA P2 from straight above between the cones, with a driver in a white helmet and the flame mask on the rear wing"></a>
   <a href="{{ media }}p2_n1_launch.webp"><img src="{{ media }}p2_n1_launch_t.webp" width="720" height="302" loading="lazy" alt="The DI-MORA P2 from behind just after the start, between orange cones, with DI-MORA P2 written under the rear wing and a timing board on the left"></a>
 </div>
-<p class="small">The driverless run seen from above: the seat is empty, and the car follows a path from the true cone positions. Between the cones, from straight above. Just after the start, seen from behind. These are frames from the cinematic film, drawn at full quality; the simulator in use looks a little simpler. People: Microsoft Rocketbox avatars (MIT).</p>
+<p class="small">The driverless run seen from above: the seat is empty, and the car follows a path from the true cone positions. Between the cones, from straight above. Just after the start, seen from behind. These are frames drawn at full quality for an earlier cut of the cinematic film; the simulator in use looks a little simpler. People: Microsoft Rocketbox avatars (MIT).</p>
 
 <p>
-  The video below shows a flying lap of the sprint course from the driver's eyes: 26.650 s, recorded live while the
-  simulator ran in real time. A computer drives, not a person. Its steering, throttle and brake were found by a search
+  The video below shows a flying lap of the 438 m sprint course from the driver's eyes: 26.650 s without touching a
+  cone, recorded live while the simulator ran in real time. A computer drives, not a person. Its steering, throttle and brake were found by a search
   that looks for the quickest way round, and the same inputs give the same lap every time. The road has the roughness
   of smooth asphalt, and the tyres warm up as they work. The DI-MORA P2's values are fitted to its 2018 event times or
   estimated, so this is what the simulated car can do, not a prediction for the real one.
 </p>
 
 <figure>
-  <video controls playsinline preload="none" width="1920" height="1080" poster="{{ media }}p2_fast_lap_n1_poster.webp" aria-label="A flying lap of the DI-MORA P2 on a cone course in FsxSim, seen from the driver's seat with the gloved hands on the wheel, a lap timer, speed, gear and a track map">
-    <source src="{{ media }}p2_fast_lap_n1.mp4" type="video/mp4">
+  <video controls playsinline preload="none" width="1280" height="720" poster="{{ media }}on_the_edge_drivers_view-poster.webp" aria-label="On the edge: a flying lap of the DI-MORA P2 on a cone course in FsxSim, seen from the driver's seat with the gloved hands turning the wheel, a lap timer, speed, gear and a track map">
+    <source src="{{ media }}on_the_edge_drivers_view.mp4" type="video/mp4">
   </video>
-  <figcaption>One flying lap from the driver's seat, 26.650 s, recorded live from the running simulator. The 30.552 s on the display is the lap before it, from a standing start. Driven by a computer; titles and sound were added afterwards, and the sound is calculated from the same lap. Crowd and marshals: Microsoft Rocketbox avatars (MIT).</figcaption>
+  <figcaption>On the edge, from the driver's seat: one flying lap, 26.650 s on the 438 m sprint course with no cone touched, recorded in real time from the running simulator at 60 frames a second on one RTX 3090. The timer at the start belongs to the lap before, from a standing start. A computer drives at the limit of the simulated car, not a person. Titles and music were added afterwards, and the sound is calculated from the same lap. Crowd and marshals: Microsoft Rocketbox avatars (MIT).</figcaption>
 </figure>
 
 <p>
   The <strong>Technion car</strong> is the car model from FSDS, used with the FSDS team's permission. Here it drives a
-  recorded lap with the physics of FsxSim's generic car.
+  recorded lap with the physics of FsxSim's generic car. In FsxSim's own colours it is also the electric car in the
+  showcase above.
 </p>
 
 <div class="gallery-grid">
