@@ -1,0 +1,120 @@
+---
+layout: post
+title: "PhysicsGURU: A Free 3D Virtual Physics Lab for A/L Students"
+date: 2027-01-01 20:00:00 +0200
+categories: ["Projects: Other"]
+tags: ["PhysicsGURU", "Physics Education", "Virtual Lab", "A/L Physics", "Sri Lanka", "TypeScript", "React", "three.js", "React Three Fiber", "PWA"]
+cover: "/assets/media/2027/01/physicsguru/cover.gif"
+thumb_src: "/assets/media/2027/01/physicsguru/hero_spectrometer.webp"
+abstract: "A free 3D virtual physics lab for Sri Lankan G.C.E. Advanced Level students, in the browser on a phone or computer. Students set up the apparatus, take the readings, draw the graph and work out the result themselves. Launched on 1 January 2027."
+status: Finished
+visibility: Published
+thumb: "/assets/thumbs/physicsguru-a-free-3d-virtual-physics-lab-for-al-students.webp"
+thumb_anim: "/assets/thumbs/physicsguru-a-free-3d-virtual-physics-lab-for-al-students.anim.webp"
+---
+{%- assign media = "/assets/media/2027/01/physicsguru/" -%}
+{%- assign app = "https://physicsguru.edu.lk" -%}
+<style>
+  .pg-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 1.2em 0 1.6em; }
+  .pg-portrait { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 1.6em 0; }
+  .pg-portrait figure { margin: 0; flex: 0 1 300px; }
+  .pg-portrait video { width: 100%; height: auto; }
+  .pg-credits { display: flex; align-items: center; gap: 18px; margin: 1.6em 0; }
+  .pg-credits img { width: 96px; height: 96px; flex: none; }
+</style>
+
+<figure>
+  <img src="{{ media }}hero_spectrometer.webp" width="1600" height="772" alt="PhysicsGURU's spectrometer on a lab bench: a telescope and collimator on a graduated turntable with a glass prism on the table, lit by a yellow lamp.">
+  <figcaption>The spectrometer and prism in PhysicsGURU, a screen from the app.</figcaption>
+</figure>
+
+<p class="pg-links">
+  <a class="btn btn--primary" href="{{ app }}" target="_blank" rel="noopener">Open PhysicsGURU</a>
+</p>
+
+<p>
+  <strong>PhysicsGURU</strong> is a free 3D virtual physics lab for Sri Lankan G.C.E. Advanced Level students. It runs in
+  the browser on a phone or a computer, can be installed like an app, and works offline after the first download. There
+  is no account, no advertising, and it is free for life. It launched publicly on 1 January 2027.
+</p>
+<p>
+  Ranjan Jayarathna came up with the concept and wrote the educational content; I designed and built the app.
+</p>
+
+<h2>Doing the practical yourself</h2>
+<p>
+  The app has practicals across the A/L syllabus topics: measurement, mechanics, waves, light, heat, fields, electricity
+  and matter. In each one the student does the work: set up the apparatus, take readings from the scales (with parallax
+  and reading errors, as on a real bench), draw the graph, and calculate the result and its error. There is a practice mode
+  with graded hints, and an exam mode. PhysicsGURU prepares students for the real laboratory; it doesn't replace it.
+</p>
+
+<figure>
+  <video controls playsinline preload="none" width="1920" height="1080" poster="{{ media }}walkthrough-poster.webp" aria-label="One practical in PhysicsGURU, the specific heat capacity of a solid by the method of mixtures: setting up the apparatus, weighing on a beam balance, heating the sample and dropping it into the water, reading the thermometer, drawing the cooling-correction graph and working out the answer and its error">
+    <source src="{{ media }}walkthrough.mp4" type="video/mp4">
+  </video>
+  <figcaption>One practical from start to finish, speeded up: the specific heat capacity of a solid by the method of mixtures (84 s, with sound). The film was made in December 2026 and shows an earlier topic list.</figcaption>
+</figure>
+
+<div class="gallery-grid">
+  <a href="{{ media }}vernier_calliper.webp"><img src="{{ media }}vernier_calliper_t.webp" width="720" height="347" loading="lazy" alt="A vernier calliper on a bench beside a wooden rod, a tube and a beaker, with the note: today you find sizes and volumes"></a>
+  <a href="{{ media }}resonance_tube.webp"><img src="{{ media }}resonance_tube_t.webp" width="720" height="347" loading="lazy" alt="A resonance tube in water with a tuning fork above it and a question: raise it to twice this length, what will you hear? Even louder, just as loud, almost silent"></a>
+  <a href="{{ media }}ripple_tank.webp"><img src="{{ media }}ripple_tank_t.webp" width="720" height="347" loading="lazy" alt="A ripple tank with light passing through the waves onto the floor, and the note: every crest is a lens, a bright band"></a>
+</div>
+<p class="small">A vernier calliper, a resonance tube and a ripple tank, screens from the current app.</p>
+
+<h2>Inside the apparatus</h2>
+<p>
+  Each practical has a short 3D theory film and a longer animation that goes inside the apparatus: heat flowing from a hot
+  metal into water, electrons moving through a wire, light rays. "What if...?" experiments let students
+  change one thing and see what happens, and "What went wrong?" cases give them a strange result and ask them to find
+  the mistake.
+</p>
+
+<div class="gallery-grid">
+  <a href="{{ media }}heat_into_water.webp"><img src="{{ media }}heat_into_water_t.webp" width="720" height="347" loading="lazy" alt="Inside a calorimeter: arrows show heat flowing from a hot metal sample into the water, labelled sample 100 to 69 °C and water 28 to 31 °C"></a>
+  <a href="{{ media }}melting_ice.webp"><img src="{{ media }}melting_ice_t.webp" width="720" height="347" loading="lazy" alt="Ice melting in a calorimeter of water, with arrows for the heat flow, labelled ice 0 °C and water 35 to 34 °C"></a>
+  <a href="{{ media }}inside_the_wire.webp"><img src="{{ media }}inside_the_wire_t.webp" width="720" height="347" loading="lazy" alt="Electrons and ions inside a heated wire, with a question: heat the wire, its resistance falls, stays or rises?"></a>
+</div>
+<p class="small">Hot metal giving its heat to the water, ice melting in the calorimeter, and electrons and ions inside a heated wire, with a question for the student.</p>
+
+<div class="pg-portrait">
+  <figure>
+    <video controls playsinline preload="none" width="1080" height="1920" poster="{{ media }}inside_the_wire_portrait-poster.webp" aria-label="A short theory film inside a metal wire, showing why its resistance rises with temperature">
+      <source src="{{ media }}inside_the_wire_portrait.mp4" type="video/mp4">
+    </video>
+    <figcaption>Why a metal's resistance rises with temperature (19 s, with sound, not drawn to scale).</figcaption>
+  </figure>
+  <figure>
+    <video controls playsinline preload="none" width="1080" height="1920" poster="{{ media }}melting_ice_portrait-poster.webp" aria-label="A short theory film of ice melting in water, showing why it stays at 0 °C">
+      <source src="{{ media }}melting_ice_portrait.mp4" type="video/mp4">
+    </video>
+    <figcaption>Why melting ice stays at 0 °C (23 s, with sound).</figcaption>
+  </figure>
+</div>
+<p class="small">Two of the short theory films, made for phones in December 2026.</p>
+
+<h2>Languages and access</h2>
+<p>
+  The app can be used in mixed Sinhala and English (the default in Sri Lanka), in full Sinhala, or
+  in English. It is designed to run on low-end Android phones.
+</p>
+
+<h2>How it is built</h2>
+<ul>
+  <li><strong>Stack.</strong> TypeScript, React, three.js and React Three Fiber, delivered as a progressive web app on Cloudflare Pages.</li>
+  <li><strong>Physics.</strong> A separate, deterministic simulation with a fixed time step. The 3D view only draws its state.</li>
+  <li><strong>Sound.</strong> The effect sounds are calculated in code.</li>
+  <li><strong>Tests.</strong> About 3,800 unit tests and about 650 browser tests.</li>
+</ul>
+
+<div class="pg-credits">
+  <img src="{{ media }}logo.webp" width="512" height="512" loading="lazy" alt="The PhysicsGURU logo">
+  <p>
+    Concept and educational content by Ranjan Jayarathna. Created by Sasanka Kuruppu Arachchige.
+  </p>
+</div>
+
+<p class="pg-links">
+  <a class="btn btn--primary" href="{{ app }}" target="_blank" rel="noopener">Try it at physicsguru.edu.lk</a>
+</p>
