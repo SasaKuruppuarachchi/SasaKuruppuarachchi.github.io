@@ -100,6 +100,13 @@ thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simula
   <figcaption>What is new in FsxSim (2 min 31 s, with sound), recorded in real time from the running simulator at 60 frames a second on one RTX 3090. Titles, captions and music were added afterwards. Computer drivers, not people; the spin was driven on purpose, with traction control off and 0.9 of the grip. In the driverless scene the path comes from the true cone positions. The sound is calculated by the simulator, not recorded, and hasn't been checked against a real car. Cars: DI-MORA P2, University of Moratuwa; Technion car model from FSDS, used with permission, in FsxSim's colours. People: Microsoft Rocketbox avatars (MIT).</figcaption>
 </figure>
 
+<p>Since the showcase was recorded:</p>
+<ul>
+  <li><strong>Real tracks.</strong> Two real Finnish tracks with their real hills: the Lentola kart track (1.09 km) and Ahvenisto in Hämeenlinna. They contain data from the National Land Survey of Finland, 12/2026 (CC BY 4.0).</li>
+  <li><strong>Ideal lap.</strong> A search for a car's ideal lap.</li>
+  <li><strong>Wheel set-up.</strong> A guided set-up for the wheel and pedals, not yet tested on a real wheel.</li>
+</ul>
+
 <h2>The cars</h2>
 <p>
   The <strong>DI-MORA P2</strong> is the University of Moratuwa Formula Student team's car, and one of FsxSim's built-in
@@ -160,18 +167,25 @@ thumb_anim: "/assets/thumbs/fsxsim-an-open-source-formula-student-driving-simula
   <li><strong>Lockstep mode.</strong> The driverless stack and the simulator advance together.</li>
 </ul>
 
+<p>
+  The film below was recorded live in one take on 31 December 2026, in real time, not rendered afterwards. The car
+  drives only on its simulated sensors: LiDAR, motion sensor, wheel speeds and steering angle. It doesn't get its true
+  position or the true cone positions. It uses the competition start: it waits for the GO signal, drives and finishes.
+  It drives three laps of a cone course in 47.3 s, 31.8 s and 29.5 s without hitting a cone. The first lap is slow
+  because the car doesn't know the course yet: it builds a map while it drives, then plans a faster line. The driving
+  software runs on ROS 2 and is connected to the simulator the way it would be to a real car.
+</p>
+
 <figure>
-  <video controls playsinline loop muted preload="none" width="1280" height="720" poster="{{ media }}driverless_still.webp" aria-label="The Technion car seen from behind on a cone course, beside the simulated camera image and a top-down LiDAR point cloud, with the detected cones boxed in blue and yellow">
-    <source src="{{ media }}driverless_run.mp4" type="video/mp4">
+  <video controls playsinline preload="none" width="2560" height="720" poster="{{ media }}driverless_lichtblick-poster.webp" aria-label="A driverless run in FsxSim: on the left the car in FsxSim's colours drives between blue and yellow cones with a lap timer and an empty-seat driverless display; on the right the Lichtblick viewer shows LiDAR points, the cones found, the planned path, the commands and the state of the autonomous system">
+    <source src="{{ media }}driverless_lichtblick.mp4" type="video/mp4">
   </video>
-  <figcaption>A driverless run in FsxSim: simulated camera and LiDAR, with cones detected in the point cloud. The demo stack drives on the true cone positions. Technion car model from FSDS, used with permission.</figcaption>
+  <figcaption>A driverless run in FsxSim, recorded live (1 min 56 s, with sound). Left: the simulator. Right: what the software sees, in the Lichtblick viewer: the LiDAR points, the cones it found, the planned path, its commands and the state of the autonomous system. The plots also show the true values for comparison; the software doesn't receive them. Technion car model from FSDS, used with permission, in FsxSim's colours. People: Microsoft Rocketbox avatars (MIT). Viewer: Lichtblick (MPL-2.0). A <a href="{{ media }}driverless_lichtblick_phone.mp4">version for phones</a> has the simulator above and the viewer below.</figcaption>
 </figure>
 
 <p class="small">
-  The cone detector here is a simple one, written for this clip, and is not part of FsxSim. It ran afterwards on the
-  recorded sensor data: it finds the cones in the simulated LiDAR point cloud, and the simulated camera's pixels give
-  their colour. Grey boxes are cones whose colour isn't confirmed yet. The scene is easy for it, with flat ground and
-  nothing but cones. The car doesn't drive on these detections.
+  Before this film, the same software drove 8 of 8 live runs on two courses without hitting a cone, with four generic
+  cars on a dry track. All of this is simulation: no real car has been driven with it.
 </p>
 
 <figure>
